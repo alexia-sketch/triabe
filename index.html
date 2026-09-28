@@ -1,0 +1,2477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía Orientador Vocacional</title>
+<meta name="description" content="Guía del Club de IA y Análisis de Datos: ruta, roles, algoritmo e investigación del proyecto Orientador Vocacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: cuaderno de cuadrícula. Índice fijo a la izquierda y columna de lectura a la derecha; la ruta se dibuja como un plano de metro. */
+:root{
+  --paper:#f5f7fb; --paper-2:#e9edf6; --card:#ffffff;
+  --ink:#141a33; --ink-2:#434a69; --ink-3:#686e8e;
+  --rule:#dbe0ec; --grid:rgba(35,64,200,.055);
+  --pen:#2340c8; --pen-strong:#1a2f99; --pen-wash:rgba(35,64,200,.08); --on-pen:#ffffff;
+  --marker:#fff06b;
+  --s1:#2340c8; --s2:#eb6834;
+  --good:#0ca30c; --warn:#fab219; --serious:#ec835a;
+  --good-ink:#0a6b0a; --warn-ink:#7a5200; --serious-ink:#a3441f;
+  --good-wash:rgba(12,163,12,.10); --warn-wash:rgba(250,178,25,.18); --serious-wash:rgba(236,131,90,.16);
+  --shadow:0 1px 2px rgba(20,26,51,.06),0 10px 28px -16px rgba(20,26,51,.25);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1223; --paper-2:#141a33; --card:#171d38;
+    --ink:#eef1fb; --ink-2:#b9bfdc; --ink-3:#8f95b5;
+    --rule:#29305a; --grid:rgba(142,162,255,.05);
+    --pen:#8ea2ff; --pen-strong:#b4c1ff; --pen-wash:rgba(142,162,255,.12); --on-pen:#0e1223;
+    --marker:rgba(255,222,40,.30);
+    --s1:#5f7cf5; --s2:#e0612f;
+    --good-ink:#5ad65a; --warn-ink:#ffc94d; --serious-ink:#ff9d78;
+    --good-wash:rgba(12,163,12,.20); --warn-wash:rgba(250,178,25,.16); --serious-wash:rgba(236,131,90,.20);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1223; --paper-2:#141a33; --card:#171d38;
+  --ink:#eef1fb; --ink-2:#b9bfdc; --ink-3:#8f95b5;
+  --rule:#29305a; --grid:rgba(142,162,255,.05);
+  --pen:#8ea2ff; --pen-strong:#b4c1ff; --pen-wash:rgba(142,162,255,.12); --on-pen:#0e1223;
+  --marker:rgba(255,222,40,.30);
+  --s1:#5f7cf5; --s2:#e0612f;
+  --good-ink:#5ad65a; --warn-ink:#ffc94d; --serious-ink:#ff9d78;
+  --good-wash:rgba(12,163,12,.20); --warn-wash:rgba(250,178,25,.16); --serious-wash:rgba(236,131,90,.20);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  font:17px/1.62 var(--f-body);-webkit-font-smoothing:antialiased;
+}
+a{color:var(--pen);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--pen-strong)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.35rem);font-weight:800}
+h3{font-size:1.28rem;font-weight:700}
+h4{font-size:1.05rem;font-weight:700}
+p{margin:0;max-width:68ch}
+ul,ol{margin:0;padding-left:1.25em}
+li{max-width:66ch}
+li+li{margin-top:.35em}
+strong{font-weight:700}
+mark{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .08em}
+code,kbd{font-family:var(--f-mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--rule);border-radius:6px;padding:.05em .35em}
+.mono{font-family:var(--f-mono)}
+.muted{color:var(--ink-3)}
+.small{font-size:.9rem}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--pen)}
+.hand{font-family:var(--f-hand);font-weight:600;color:var(--s2);font-size:1.45rem;line-height:1}
+.stack{display:flex;flex-direction:column;gap:14px}
+.stack-lg{display:flex;flex-direction:column;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- barra superior ---------- */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:10px max(16px,3vw);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.brand svg{flex:none}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
+.brand span{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.spacer{flex:1}
+.btn{font:600 .92rem/1 var(--f-body);display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--pen);color:var(--pen)}
+.btn.primary{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+.btn.primary:hover{background:var(--pen-strong);border-color:var(--pen-strong);color:var(--on-pen)}
+.btn.sm{padding:7px 11px;font-size:.84rem}
+.icon-btn{width:40px;height:40px;padding:0;justify-content:center}
+.chipnav{display:none;position:relative;overflow-x:auto;gap:6px;padding:0 max(16px,3vw) 10px;scrollbar-width:none}
+.chipnav::-webkit-scrollbar{display:none}
+.chipnav a{flex:none;font:600 .82rem/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);text-decoration:none}
+.chipnav a.active{background:var(--pen);border-color:var(--pen);color:var(--on-pen)}
+
+/* ---------- estructura ---------- */
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:56px;max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw);padding-block:28px 96px}
+.toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+.toc p{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.toc ol{list-style:none;padding:0;margin:0;border-left:1px solid var(--rule)}
+.toc li{margin:0;max-width:none}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--ink-2);text-decoration:none;font-size:.93rem;line-height:1.3}
+.toc a:hover{color:var(--pen)}
+.toc a.active{border-left-color:var(--pen);color:var(--ink);font-weight:700}
+main{min-width:0}
+.sec{padding-block:64px 8px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:22px}
+.sec:first-of-type{border-top:0}
+.sec-head{display:flex;flex-direction:column;gap:10px}
+.lead{font-size:1.12rem;color:var(--ink-2)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 .74rem/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);white-space:nowrap}
+.chip.pen{background:var(--pen-wash);border-color:transparent;color:var(--pen)}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--pen-wash);border-radius:var(--r);padding:14px 16px}
+.note .ico{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pen);color:var(--on-pen);font:700 .9rem/1 var(--f-mono)}
+.note.warn{background:var(--warn-wash)}
+.note.warn .ico{background:var(--warn);color:#141a33}
+
+/* ---------- portada ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:28px 40px}
+.hero h1{font-size:clamp(2.6rem,1.4rem + 5vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:.98}
+.hero h1 em{font-style:normal;color:var(--pen)}
+.hero .lead{font-size:1.2rem;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:12px 14px 12px 0;display:flex;flex-direction:column;gap:2px}
+.facts div+div{padding-left:14px;border-left:1px solid var(--rule)}
+.facts dt{font:600 .7rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.facts dd{margin:0;font-family:var(--f-display);font-weight:700;font-size:1.02rem;line-height:1.2}
+.nowbox{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.nowbox p{max-width:52ch}
+.hexfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hexfig svg{width:100%;max-width:340px;height:auto}
+.hexfig figcaption{font-family:var(--f-mono);font-size:.78rem;color:var(--ink-3);text-align:center}
+.hex-grid{fill:none;stroke:var(--rule);stroke-width:1}
+.hex-axis{stroke:var(--rule);stroke-width:1}
+.hex-shape{fill:var(--s1);fill-opacity:.14;stroke:var(--s1);stroke-width:2.5;stroke-linejoin:round}
+.hex-dot{fill:var(--s1);stroke:var(--card);stroke-width:2}
+.hex-lbl{font:700 15px var(--f-display);fill:var(--ink)}
+.hex-sub{font:500 10.5px var(--f-mono);fill:var(--ink-3)}
+
+/* ---------- pasos de la idea ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:st;list-style:none;padding:0}
+.steps li{max-width:none;margin:0;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;position:relative}
+.steps li::before{counter-increment:st;content:counter(st);font:800 1.5rem/1 var(--f-display);color:var(--pen)}
+.steps b{font-family:var(--f-display);font-size:1.05rem}
+.steps span{color:var(--ink-2);font-size:.95rem;line-height:1.45}
+.result-mock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+.result-mock .rm-title{font:700 1.2rem/1.2 var(--f-display)}
+.result-mock .rm-pct{font:800 2rem/1 var(--f-display);color:var(--pen);text-align:right}
+.result-mock .rm-meta{color:var(--ink-2);font-size:.95rem}
+.result-mock .rm-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+/* ---------- estados (semáforo) ---------- */
+.pill{display:inline-flex;align-items:center;gap:6px;font:700 .8rem/1 var(--f-body);padding:6px 10px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.pill i{font-style:normal;font-family:var(--f-mono);font-weight:700}
+.pill.good{background:var(--good-wash);color:var(--good-ink)}
+.pill.warn{background:var(--warn-wash);color:var(--warn-ink)}
+.pill.serious{background:var(--serious-wash);color:var(--serious-ink)}
+.pill.neutral{background:var(--paper-2);color:var(--ink-2)}
+
+/* ---------- checklist ---------- */
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.checklist li{max-width:none;margin:0;border-top:1px solid var(--rule)}
+.checklist li:first-child{border-top:0}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;cursor:pointer}
+.checklist input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--pen);cursor:pointer}
+.checklist input:checked + span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--ink-3)}
+.checklist small{display:block;color:var(--ink-3);font-size:.86rem;margin-top:2px}
+.progress{display:flex;align-items:center;gap:12px}
+.progress .bar{flex:1;height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.progress .bar i{display:block;height:100%;width:0;background:var(--s1);border-radius:99px;transition:width .3s}
+.progress output{font:600 .85rem/1 var(--f-mono);color:var(--ink-2);white-space:nowrap}
+
+/* ---------- agenda ---------- */
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{max-width:none;display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule);margin:0}
+.agenda li:first-child{border-top:0}
+.agenda time{font:600 .85rem/1.6 var(--f-mono);color:var(--pen)}
+
+/* ---------- cajas para copiar ---------- */
+.copybox{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.copybox-h{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px 10px 16px;border-bottom:1px solid var(--rule);background:var(--paper-2)}
+.copybox-h b{font-family:var(--f-display);font-size:1rem}
+.copybox pre{margin:0;padding:16px;white-space:pre-wrap;word-wrap:break-word;font:14.5px/1.6 var(--f-mono);color:var(--ink);max-height:420px;overflow:auto}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{font:600 .8rem/1 var(--f-body);border:0;background:transparent;color:var(--ink-2);padding:7px 11px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pen);color:var(--on-pen)}
+
+/* ---------- tablas ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-top:1px solid var(--rule)}
+thead th{border-top:0;font:600 .72rem/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);background:var(--paper-2);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono)}
+tr.is-now td{background:var(--pen-wash)}
+tr.is-now td:first-child{box-shadow:inset 3px 0 0 var(--pen)}
+tr.gap td{color:var(--ink-3);font-style:italic;background:var(--paper-2)}
+
+/* ---------- plano de la ruta ---------- */
+.map-wrap{overflow-x:auto;padding:8px 4px 4px}
+.map-wrap svg{display:block;width:100%;min-width:760px;height:auto}
+.m-line{fill:none;stroke:var(--s1);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.m-branch{fill:none;stroke:var(--s2);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.m-future{fill:none;stroke:var(--ink-3);stroke-width:5;stroke-dasharray:2 12;stroke-linecap:round}
+.m-st{fill:var(--card);stroke:var(--ink);stroke-width:3.5}
+.m-st.big{stroke-width:5}
+.m-st.open{stroke:var(--ink-3);stroke-dasharray:4 4}
+.m-code{font:600 10.5px var(--f-mono);fill:var(--ink-3);letter-spacing:.06em}
+.m-name{font:700 15px var(--f-display);fill:var(--ink)}
+.m-when{font:600 11px var(--f-mono);fill:var(--ink-2)}
+.m-month{font:500 11px var(--f-mono);fill:var(--ink-3)}
+.m-hand{font:600 19px var(--f-hand);fill:var(--s2)}
+.m-gap{fill:var(--card)}
+.m-link{cursor:pointer}
+.m-link:hover .m-name,.m-link:focus .m-name{fill:var(--pen)}
+.m-link:hover .m-st,.m-link:focus .m-st{stroke:var(--pen)}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.88rem;color:var(--ink-2);padding:0 4px}
+.map-legend span{display:inline-flex;align-items:center;gap:8px}
+.map-legend i{display:inline-block;width:26px;height:6px;border-radius:9px}
+.swipe{display:none;font:600 .78rem/1 var(--f-mono);color:var(--ink-3)}
+
+/* ---------- fichas de fase ---------- */
+.phases{display:flex;flex-direction:column;gap:18px}
+.phase{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:22px 24px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;scroll-margin-top:90px}
+.phase:target{box-shadow:0 0 0 3px var(--pen-wash),var(--shadow);border-color:var(--pen)}
+.roundel{width:56px;height:56px;border-radius:50%;border:5px solid var(--s1);background:var(--card);display:grid;place-items:center;font:800 1.35rem/1 var(--f-display);color:var(--ink)}
+.roundel.branch{border-color:var(--s2)}
+.roundel.start{border-color:var(--ink)}
+.phase-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.phase-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.phase-top h3{font-size:1.4rem}
+.phase .goal{font-size:1.04rem;color:var(--ink-2)}
+.weeks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.weeks li{max-width:none;margin:0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px dashed var(--rule)}
+.weeks li:first-child{border-top:0}
+.weeks .wk{font:600 .8rem/1.9 var(--f-mono);color:var(--pen);white-space:nowrap}
+.weeks b{font-family:var(--f-display)}
+.phase-foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:1px solid var(--rule);padding-top:14px}
+.phase-foot div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.phase-foot dt{font:600 .68rem/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.phase-foot dd{margin:0;font-size:.93rem;line-height:1.4}
+
+/* ---------- roles ---------- */
+.role{display:flex;flex-direction:column;gap:10px}
+.role h3{font-size:1.15rem}
+.role .who{font:600 .74rem/1.2 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.role ul{font-size:.95rem;color:var(--ink-2)}
+.role .chip,.level .chip{align-self:flex-start}
+
+/* ---------- pestañas ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--rule);padding-bottom:0}
+.tabs button{font:700 .95rem/1 var(--f-body);background:transparent;border:0;border-bottom:3px solid transparent;color:var(--ink-2);padding:12px 12px 11px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pen)}
+.tabs button:hover{color:var(--pen)}
+.tabpanel{padding-top:20px;display:flex;flex-direction:column;gap:20px}
+
+/* ---------- encuesta ---------- */
+.qblock{display:flex;flex-direction:column;gap:0}
+.qblock h4{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:14px 0 6px;font-weight:600}
+.q{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.q .n{font:700 .9rem/1.6 var(--f-mono);color:var(--pen)}
+.q p{max-width:none}
+.q .opts{color:var(--ink-2);font-size:.92rem;margin-top:4px}
+.q .row{margin-top:6px}
+
+/* ---------- calculadora y cifras ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;align-items:start}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:.95rem}
+.field input[type=number]{font:600 1.1rem/1 var(--f-mono);padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat .k{font:600 .7rem/1.25 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.stat .v{font:800 1.9rem/1.05 var(--f-display);color:var(--ink)}
+.stat .d{font-size:.86rem;color:var(--ink-2);line-height:1.35}
+
+/* ---------- código ---------- */
+.code{background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;overflow-x:auto}
+.code pre{margin:0;padding:14px 16px;font:13.5px/1.6 var(--f-mono);color:var(--ink)}
+
+/* ---------- diagrama del algoritmo ---------- */
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig figcaption{font-size:.92rem;color:var(--ink-2);max-width:72ch}
+.diagram-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:12px}
+.diagram-wrap svg{display:block;width:100%;min-width:820px;height:auto;color:var(--ink)}
+.d-box{fill:var(--card);stroke:var(--rule);stroke-width:1.5}
+.d-box.key{fill:var(--pen-wash);stroke:var(--s1)}
+.d-box.db{fill:var(--card);stroke:var(--s2)}
+.d-t{font:700 14px var(--f-display);fill:var(--ink)}
+.d-s{font:500 11.5px var(--f-body);fill:var(--ink-2)}
+.d-n{font:700 11px var(--f-mono);fill:var(--pen)}
+.d-arrow{stroke:var(--ink-3);stroke-width:1.6;fill:none}
+.d-arrow.db{stroke:var(--s2)}
+.d-lbl{font:600 10.5px var(--f-mono);fill:var(--ink-3)}
+.d-head{fill:var(--ink-3)}
+.d-head.db{fill:var(--s2)}
+
+/* ---------- RIASEC ---------- */
+.riasec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dim{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px}
+.dim .L{grid-row:span 3;width:40px;height:40px;border-radius:10px;background:var(--pen-wash);color:var(--pen);display:grid;place-items:center;font:800 1.2rem/1 var(--f-display)}
+.dim b{font-family:var(--f-display);font-size:1.02rem}
+.dim span{font-size:.9rem;color:var(--ink-2);line-height:1.4}
+.dim em{font-style:normal;font-size:.84rem;color:var(--ink-3);line-height:1.4}
+
+/* ---------- comparación antes/ahora ---------- */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.versus .card{display:flex;flex-direction:column;gap:10px}
+.versus ul{font-size:.95rem;color:var(--ink-2)}
+.versus .after{border-color:var(--s1);box-shadow:0 0 0 1px var(--s1) inset}
+
+/* ---------- simulador ---------- */
+.sim{display:grid;grid-template-columns:330px minmax(0,1fr);gap:0;overflow:hidden}
+.sim-ctrl{padding:20px;border-right:1px solid var(--rule);background:var(--paper);display:flex;flex-direction:column;gap:16px}
+.sim-out{padding:20px 22px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets button{font:600 .8rem/1 var(--f-body);padding:8px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer}
+.presets button[aria-pressed="true"]{border-color:var(--pen);color:var(--pen);background:var(--pen-wash)}
+.slider{display:flex;flex-direction:column;gap:4px}
+.slider .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.slider label{font-weight:700;font-size:.93rem}
+.slider label small{font-weight:400;color:var(--ink-3);font-size:.8rem}
+.slider output{font:600 .88rem/1 var(--f-mono);color:var(--pen);min-width:3ch;text-align:right}
+.slider input{width:100%;accent-color:var(--pen);margin:2px 0}
+.ctrl-group{display:flex;flex-direction:column;gap:12px;padding-top:14px;border-top:1px solid var(--rule)}
+.toggle{display:flex;gap:10px;align-items:center;font-size:.93rem;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--pen)}
+.sim-summary{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center}
+.radar svg{width:100%;height:auto;display:block}
+.r-grid{fill:none;stroke:var(--rule);stroke-width:1}
+.r-lbl{font:700 12px var(--f-display);fill:var(--ink)}
+.r-you{fill:var(--s1);fill-opacity:.16;stroke:var(--s1);stroke-width:2;stroke-linejoin:round}
+.r-top{fill:none;stroke:var(--s2);stroke-width:2;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:4px;border-radius:4px;display:inline-block}
+.code-tag{font:800 1.5rem/1 var(--f-display);letter-spacing:.12em}
+.path-box{background:var(--pen-wash);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.results{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.res{max-width:none;margin:0;display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule);align-items:start}
+.res:first-child{border-top:0}
+.res .rk{font:700 .95rem/1.5 var(--f-mono);color:var(--ink-3)}
+.res .nm{font:700 1.04rem/1.3 var(--f-display)}
+.res .meta{font-size:.86rem;color:var(--ink-2);margin-top:2px}
+.res .why{font-size:.86rem;color:var(--ink-2);margin-top:6px}
+.res .why b{color:var(--ink)}
+.res .jobs{font-size:.86rem;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.res .jobs b{color:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.bar-row,.bar-axis{display:grid;grid-template-columns:112px minmax(0,1fr) 112px;gap:12px;align-items:center}
+.bar-row .bl{font-weight:700;font-size:.93rem}
+.bar-row .bt{position:relative;height:16px;background-image:linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--rule)}
+.bar-row .bt i{position:absolute;left:0;top:1px;bottom:1px;background:var(--s1);border-radius:0 4px 4px 0}
+.bar-row .bt i.range{background:color-mix(in srgb,var(--s1) 40%,transparent);border-radius:4px}
+.bar-row .bv{font:600 .86rem/1.2 var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.bar-axis .ticks{position:relative;height:14px;font:500 .72rem/1 var(--f-mono);color:var(--ink-3)}
+.bar-axis .ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+tr.group th{background:var(--paper);font:600 .74rem/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--pen)}
+td.pay{white-space:nowrap}
+@media (max-width:760px){
+  .jobs-table,.jobs-table tbody{display:block}
+  .jobs-table thead{display:none}
+  .jobs-table tr{display:block;padding:12px 14px;border-top:1px solid var(--rule)}
+  .jobs-table td{display:block;padding:3px 0;border:0}
+  .jobs-table td.pay{white-space:normal}
+  .jobs-table tr.group{padding:0}
+  .jobs-table tr.group th{display:block;padding:10px 14px;border:0}
+}
+.res .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.aff{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.aff .pct{font:800 1.35rem/1 var(--f-display);text-align:right}
+.aff .track{height:8px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.aff .track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--s1)}
+.calc-detail summary{cursor:pointer;font-weight:700;color:var(--pen)}
+.calc-detail .table-wrap{margin-top:12px}
+.flat-warn{display:none}
+.flat .flat-warn{display:flex}
+
+/* ---------- glosario y FAQ ---------- */
+.search{font:1rem var(--f-body);padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink);width:100%;max-width:420px}
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0}
+.gloss div{padding:12px 0;border-top:1px solid var(--rule);min-width:0}
+.gloss dt{font-family:var(--f-display);font-weight:700}
+.gloss dd{margin:2px 0 0;color:var(--ink-2);font-size:.94rem}
+details.faq{border-top:1px solid var(--rule)}
+details.faq:last-of-type{border-bottom:1px solid var(--rule)}
+details.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font:700 1.05rem/1.35 var(--f-display)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font:400 1.5rem/1 var(--f-mono);color:var(--pen)}
+details.faq[open] summary::after{content:"−"}
+details.faq > div{padding:0 0 18px;color:var(--ink-2);display:flex;flex-direction:column;gap:10px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.links .card{display:flex;flex-direction:column;gap:8px}
+.links ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.links li{margin:0}
+.links a{font-weight:700}
+.links li span{display:block;font-size:.88rem;color:var(--ink-2)}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.level{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.level.cur{border-color:var(--s1);box-shadow:0 0 0 1px var(--s1) inset}
+.level b{font-family:var(--f-display);font-size:1.1rem}
+.level p{font-size:.92rem;color:var(--ink-2)}
+footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;color:var(--ink-3);font-size:.88rem;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sim{grid-template-columns:minmax(0,1fr)}
+  .sim-ctrl{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media (max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{display:none}
+  .chipnav{display:flex}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hexfig svg{max-width:240px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .grid2,.grid3,.versus,.links,.gloss,.calc,.riasec{grid-template-columns:minmax(0,1fr)}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .phase{grid-template-columns:minmax(0,1fr);padding:18px}
+  .roundel{width:48px;height:48px;font-size:1.15rem}
+  .phase-foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .sim-summary{grid-template-columns:minmax(0,1fr)}
+  .radar{max-width:260px}
+  .res{grid-template-columns:24px minmax(0,1fr)}
+  .res .aff{grid-column:2}
+  .aff .pct{text-align:left}
+  .swipe{display:block}
+  .brand span{display:none}
+  .agenda li{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media (max-width:480px){
+  .bar-row,.bar-axis{grid-template-columns:minmax(0,1fr) 92px;gap:4px 10px}
+  .bar-row .bl{grid-column:1/-1}
+  .bar-axis > span:first-child,.bar-axis .t-mid{display:none}
+  .steps,.levels,.grid4{grid-template-columns:minmax(0,1fr)}
+  .phase-foot{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#inicio" aria-label="Orientador Vocacional, ir al inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <polygon points="15,2 26.3,8.5 26.3,21.5 15,28 3.7,21.5 3.7,8.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
+        <polygon points="15,6 23,11 21,19.5 15,25 7,20 9.5,12" fill="var(--s1)" fill-opacity=".22" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <b>Orientador Vocacional</b>
+      <span>Guía del club</span>
+    </a>
+    <div class="spacer"></div>
+    <button class="btn icon-btn" id="themeBtn" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A7 7 0 0 1 12 3z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <nav class="chipnav" id="chipnav" aria-label="Secciones">
+    <a href="#inicio">Inicio</a>
+    <a href="#idea">La idea</a>
+    <a href="#semana-0">Semana 0</a>
+    <a href="#ruta">La ruta</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#investigacion">Investigación</a>
+    <a href="#algoritmo">Algoritmo</a>
+    <a href="#datos">Base de datos</a>
+    <a href="#claude">Claude</a>
+    <a href="#horizonte">Horizonte</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#glosario">Glosario</a>
+    <a href="#faq">Dudas</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="Índice">
+    <p>Índice</p>
+    <ol id="toc">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#idea">La idea en un minuto</a></li>
+      <li><a href="#semana-0">Semana 0: antes de empezar</a></li>
+      <li><a href="#ruta">La ruta, fase a fase</a></li>
+      <li><a href="#equipo">Piezas, roles y forma de trabajar</a></li>
+      <li><a href="#investigacion">Kit de investigación</a></li>
+      <li><a href="#algoritmo">El algoritmo</a></li>
+      <li><a href="#datos">Base de datos, salidas y sueldos</a></li>
+      <li><a href="#claude">Sesiones con Claude</a></li>
+      <li><a href="#horizonte">Horizonte: más cursos y más centros</a></li>
+      <li><a href="#recursos">Recursos y fuentes</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ol>
+  </aside>
+
+  <main>
+    <!-- ================= INICIO ================= -->
+    <section class="sec" id="inicio" aria-labelledby="t-inicio" style="padding-top:12px">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Club de IA y Análisis de Datos · Curso 2026-27</p>
+          <h1 id="t-inicio" style="margin-top:12px">Orientador <em>Vocacional</em></h1>
+          <p class="lead">La guía del club: qué vamos a construir, cómo lo haremos semana a semana y dónde consultar cualquier duda. Léela entera una vez y vuelve a ella cada semana.</p>
+          <dl class="facts">
+            <div><dt>Equipo</dt><dd>3–4 personas</dd></div>
+            <div><dt>Cada semana</dt><dd>30 min</dd></div>
+            <div><dt>Duración</dt><dd>~20 semanas</dd></div>
+            <div><dt>Resultado</dt><dd>Informe + web</dd></div>
+          </dl>
+          <div class="nowbox">
+            <p><span class="eyebrow" id="nowEyebrow">Semana 0 · 28 sep – 2 oct</span><br><span id="nowText">Hablamos bien el proyecto entre nosotros, decidimos cómo lo haremos y se lo contamos a un profe.</span></p>
+            <a class="btn primary" href="#semana-0" id="nowLink">Ver la Semana 0 →</a>
+          </div>
+        </div>
+        <figure class="hexfig" aria-labelledby="hexcap">
+          <svg id="heroHex" viewBox="-150 -150 300 300" role="img" aria-label="Hexágono RIASEC con un perfil de intereses de ejemplo que va cambiando">
+            <g id="heroHexGrid"></g>
+            <polygon id="heroHexShape" class="hex-shape" points=""/>
+            <g id="heroHexDots"></g>
+            <g id="heroHexLabels"></g>
+          </svg>
+          <figcaption id="hexcap">Hexágono RIASEC · perfil de ejemplo <span class="mono" id="heroCode" style="color:var(--pen);font-weight:600">I·S·C</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= LA IDEA ================= -->
+    <section class="sec" id="idea" aria-labelledby="t-idea">
+      <div class="sec-head">
+        <p class="eyebrow">La idea en un minuto</p>
+        <h2 id="t-idea">Una web que ayuda a decidir qué estudiar, basada en datos reales</h2>
+        <p class="lead">Un solo enlace, sin instalar nada. El estudiante responde, el algoritmo compara su perfil con estudios reales y la web le explica qué le encaja y por qué.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Responde</b><span>30–40 preguntas sobre intereses, asignaturas, valores y preferencias (unos 10 minutos).</span></li>
+        <li><b>Se calcula su perfil</b><span>Las respuestas se convierten en seis números: su perfil de intereses RIASEC, más sus valores.</span></li>
+        <li><b>Se compara con estudios reales</b><span>20–25 opciones de Bachillerato, FP y grados, cada una con su propio perfil y sus datos oficiales.</span></li>
+        <li><b>Recibe y entiende</b><span>Top 5 con % de afinidad, nota de corte, salidas y sueldo, el camino para llegar y las razones de cada recomendación.</span></li>
+      </ol>
+      <div class="grid2">
+        <div class="card stack">
+          <p class="eyebrow">Vista previa de un resultado · ejemplo</p>
+          <div class="result-mock">
+            <div>
+              <div class="rm-title">Enfermería</div>
+              <div class="rm-meta">UB · Campus Clínic · pública · Barcelona</div>
+            </div>
+            <div class="rm-pct">91%</div>
+            <div class="rm-row">
+              <span class="chip">Nota de corte 2026: 11,404</span>
+              <span class="pill warn"><i>≈</i> Ajustada con un 11,2</span>
+            </div>
+            <div class="rm-row small" style="color:var(--ink-2)">Encaja por <strong style="color:var(--ink)">&nbsp;Ayudar&nbsp;</strong> y <strong style="color:var(--ink)">&nbsp;Investigar</strong>. Camino: Bachillerato de Ciencias y Tecnología.</div>
+          </div>
+        </div>
+        <div class="card stack">
+          <p class="eyebrow">Por qué empezamos por los datos</p>
+          <p>El proyecto nace del curso de análisis de datos e IA de la UPF. Por eso no inventamos las preguntas a ojo: primero <mark>recogemos datos reales de 4º de ESO</mark>, los analizamos en un <mark>informe de investigación</mark> con gráficos y después diseñamos la web a partir de lo que digan.</p>
+          <p class="muted small">Así tenemos dos resultados en vez de uno: el informe (que ya tiene valor por sí solo) y la web.</p>
+        </div>
+      </div>
+      <div class="card stack">
+        <p class="eyebrow">Hacia dónde vamos</p>
+        <div class="grid3">
+          <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Este curso</b><p>Presentar la web y el informe al equipo directivo y publicarla en el Classroom de Orientación Educativa para 4º de ESO.</p></div>
+          <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Siguiente paso</b><p>Adaptarla por niveles para que sirva de 1º de ESO a Bachillerato, con un selector de curso al entrar.</p></div>
+          <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Objetivo lejano</b><p>Si funciona, enviarla a otros institutos de Barcelona como un kit listo para usar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEMANA 0 ================= -->
+    <section class="sec" id="semana-0" aria-labelledby="t-s0">
+      <div class="sec-head">
+        <p class="eyebrow">Antes de empezar · Semana 0 · 28 sep – 2 oct</p>
+        <h2 id="t-s0">Esta semana: entender el proyecto, decidir cómo lo hacemos y hablar con un profe</h2>
+        <p class="lead">Todavía no es una fase: es preparar el terreno. Sin espacio, sin permisos y sin webs desbloqueadas no podemos empezar, así que esto va primero.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="stack">
+        <div class="card stack">
+          <h3>Reunión de arranque (30 min, en el patio)</h3>
+          <ol class="agenda">
+            <li><time>0–5′</time><span>La fundadora presenta la idea con esta guía, sobre todo la ruta.</span></li>
+            <li><time>5–12′</time><span>Ronda de dudas. Cada persona dice qué le apetece más: datos, investigación, diseño o algoritmo.</span></li>
+            <li><time>12–22′</time><span>Tomamos las decisiones de la lista de la derecha.</span></li>
+            <li><time>22–30′</time><span>Preparamos la charla con el profe y repartimos las tareas de la Semana 1.</span></li>
+          </ol>
+          <p class="muted small">Antes de la reunión, cada persona lee esta guía (15 minutos). Así la reunión sirve para decidir, no para explicar.</p>
+        </div>
+          <div class="card stack">
+            <h3>Hablar con un profe: qué pedir</h3>
+            <p><strong>A quién:</strong> al tutor o tutora, a quien dé Tecnología o Digitalización, o directamente al Departamento de Orientación, que es quien gestiona el Classroom donde queremos publicar. Lo ideal es que una misma persona nos acompañe todo el curso como <mark>persona de referencia</mark>.</p>
+            <ul>
+              <li><strong>Cuándo presentarle el proyecto</strong> con más calma (unos 10 minutos) y, más adelante, al equipo directivo.</li>
+              <li><strong>Confirmar el espacio:</strong> nos quedamos un día a la semana en el aula de arriba a la hora del patio.</li>
+              <li><strong>Desbloquear webs en los Chromebooks.</strong> Normalmente lo gestiona la coordinación digital (TIC/TAC) del instituto. Llevamos la lista hecha.</li>
+              <li><strong>Permiso para la encuesta</strong> en el Classroom de Orientación Educativa y, si puede ser, 10 minutos de tutoría para que 4º la responda en clase.</li>
+              <li><strong>La cuenta de Claude.</strong> Las condiciones de Claude piden ser mayor de edad, así que las sesiones se hacen con la cuenta del profe o de otro adulto responsable, con esa persona presente.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card stack">
+          <div class="row" style="justify-content:space-between">
+            <h3>Lista de la Semana 0</h3>
+          </div>
+          <div class="progress"><div class="bar"><i id="s0bar"></i></div><output id="s0count">0 de 12</output></div>
+          <ul class="checklist" data-list="s0">
+            <li><label><input type="checkbox" id="s0-1"><span>Todos han leído la guía<small>Antes de la reunión de arranque.</small></span></label></li>
+            <li><label><input type="checkbox" id="s0-2"><span>Día fijo del club en la hora del patio</span></label></li>
+            <li><label><input type="checkbox" id="s0-3"><span>Roles repartidos<small>Ver «Piezas, roles y forma de trabajar».</small></span></label></li>
+            <li><label><input type="checkbox" id="s0-4"><span>Carpeta compartida en Google Drive y «Diario del proyecto» creado</span></label></li>
+            <li><label><input type="checkbox" id="s0-5"><span>Grupo de chat del club</span></label></li>
+            <li><label><input type="checkbox" id="s0-6"><span>Idioma de la web decidido: catalán, castellano o ambos</span></label></li>
+            <li><label><input type="checkbox" id="s0-7"><span>Lista de ideas de nombre para la web<small>Se decide más adelante, en la Fase 5.</small></span></label></li>
+            <li><label><input type="checkbox" id="s0-8"><span>Elegido a qué profe se lo contamos y quién habla</span></label></li>
+            <li><label><input type="checkbox" id="s0-9"><span>Conversación con el profe hecha</span></label></li>
+            <li><label><input type="checkbox" id="s0-10"><span>Fecha para presentarle el proyecto con calma</span></label></li>
+            <li><label><input type="checkbox" id="s0-11"><span>Lista de webs entregada para desbloquear en los Chromebooks</span></label></li>
+            <li><label><input type="checkbox" id="s0-12"><span>Acordado con qué cuenta de adulto se harán las sesiones con Claude</span></label></li>
+          </ul>
+          <p class="muted small">Las marcas se guardan solo en este navegador.</p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="copybox" id="guionBox">
+          <div class="copybox-h">
+            <b>Guion para el profe</b>
+            <div class="row" style="gap:8px">
+              <div class="seg" role="group" aria-label="Idioma del guion">
+                <button type="button" data-lang="es" aria-pressed="true">Castellano</button>
+                <button type="button" data-lang="ca" aria-pressed="false">Català</button>
+              </div>
+              <button class="btn sm" type="button" data-copy="guionText">Copiar</button>
+            </div>
+          </div>
+          <pre id="guionText"></pre>
+        </div>
+        <div class="copybox">
+          <div class="copybox-h">
+            <b>Webs que pedimos desbloquear</b>
+            <button class="btn sm" type="button" data-copy="websText">Copiar</button>
+          </div>
+<pre id="websText">WEBS QUE NECESITA EL CLUB DE IA Y ANÁLISIS DE DATOS
+
+Herramientas
+- claude.ai · construir la web (con la cuenta del profe)
+- github.com y github.io · publicar la guía y la web del club
+- docs.google.com · Forms, Sheets y Docs (encuesta, datos, informe)
+- colab.research.google.com · análisis de datos con Python (opcional)
+- datawrapper.de · gráficos para el informe
+- canva.com · póster e infografía
+
+Datos oficiales
+- universitats.gencat.cat · notas de corte (Canal Universitats)
+- accesuniversitat.gencat.cat · acceso a la universidad
+- triaeducativa.gencat.cat · Bachillerato y FP
+- preinscripcio.gencat.cat · oferta de Bachillerato y FP
+- aqu.cat · inserción laboral y sueldos por titulación
+- ciencia.gob.es · QEDU, datos de grados de toda España
+
+Universidades (información de cada grado)
+- ub.edu · uab.cat · upc.edu · upf.edu · udg.edu</pre>
+        </div>
+      </div>
+      <div class="note">
+        <span class="ico">i</span>
+        <p><strong>Entregable de la Semana 0:</strong> un «Acta de arranque» de una página en el Drive con las decisiones tomadas, los roles y la fecha para presentar el proyecto al profe. Es la primera entrada del Diario del proyecto.</p>
+      </div>
+    </section>
+
+    <!-- ================= LA RUTA ================= -->
+    <section class="sec" id="ruta" aria-labelledby="t-ruta">
+      <div class="sec-head">
+        <p class="eyebrow">La ruta, fase a fase</p>
+        <h2 id="t-ruta">Ocho fases, de octubre a marzo</h2>
+        <p class="lead">Cada fase termina con un entregable que sirve por sí solo. Si algo se retrasa, se corre todo una semana: para eso hay dos semanas de colchón en marzo. Pulsa una estación para ir a su ficha.</p>
+      </div>
+
+      <div class="panel" style="padding:16px 12px 14px">
+        <p class="swipe" style="padding:0 6px 6px">Desliza el plano →</p>
+        <div class="map-wrap">
+          <svg viewBox="0 52 1000 198" role="img" aria-label="Plano de la ruta: Semana 0, luego las fases 0 a 3 en línea, la base de datos (fase 4) en paralelo desde la fase 2 hasta unirse en la fase 5, después validación, lanzamiento y el horizonte futuro">
+            <path class="m-line" d="M40,120 H840"/>
+            <path class="m-branch" d="M400,120 L470,190 H550 L620,120"/>
+            <path class="m-future" d="M858,120 H948"/>
+            <rect class="m-gap" x="551" y="110" width="9" height="20"/>
+            <text class="m-code" x="556" y="104" text-anchor="middle">NAVIDAD</text>
+            <a class="m-link" href="#semana-0" aria-label="Semana 0, antes de empezar">
+              <text class="m-code" x="28" y="78">SEMANA 0</text>
+              <text class="m-name" x="28" y="98">Arranque</text>
+              <circle class="m-st big" cx="40" cy="120" r="11"/>
+              <text class="m-when" x="28" y="150">28 sep – 2 oct</text>
+            </a>
+            <text class="m-hand" x="26" y="180">empieza aquí</text>
+            <a class="m-link" href="#fase-0" aria-label="Fase 0, encuesta">
+              <text class="m-code" x="150" y="78" text-anchor="middle">FASE 0</text>
+              <text class="m-name" x="150" y="98" text-anchor="middle">Encuesta</text>
+              <circle class="m-st" cx="150" cy="120" r="9"/>
+              <text class="m-when" x="150" y="150" text-anchor="middle">S1–S3</text>
+              <text class="m-month" x="150" y="165" text-anchor="middle">oct</text>
+            </a>
+            <a class="m-link" href="#fase-1" aria-label="Fase 1, informe de investigación">
+              <text class="m-code" x="260" y="78" text-anchor="middle">FASE 1</text>
+              <text class="m-name" x="260" y="98" text-anchor="middle">Informe</text>
+              <circle class="m-st" cx="260" cy="120" r="9"/>
+              <text class="m-when" x="260" y="150" text-anchor="middle">S4–S6</text>
+              <text class="m-month" x="260" y="165" text-anchor="middle">oct–nov</text>
+            </a>
+            <a class="m-link" href="#fase-2" aria-label="Fase 2, cuestionario final">
+              <text class="m-code" x="370" y="78" text-anchor="middle">FASE 2</text>
+              <text class="m-name" x="370" y="98" text-anchor="middle">Cuestionario</text>
+              <circle class="m-st" cx="370" cy="120" r="9"/>
+              <text class="m-when" x="370" y="150" text-anchor="middle">S7–S9</text>
+              <text class="m-month" x="370" y="165" text-anchor="middle">nov–dic</text>
+            </a>
+            <a class="m-link" href="#fase-3" aria-label="Fase 3, algoritmo">
+              <text class="m-code" x="480" y="78" text-anchor="middle">FASE 3</text>
+              <text class="m-name" x="480" y="98" text-anchor="middle">Algoritmo</text>
+              <circle class="m-st" cx="480" cy="120" r="9"/>
+              <text class="m-when" x="480" y="150" text-anchor="middle">S10–S11</text>
+              <text class="m-month" x="480" y="165" text-anchor="middle">dic</text>
+            </a>
+            <a class="m-link" href="#fase-4" aria-label="Fase 4, base de datos, en paralelo">
+              <circle class="m-st" cx="510" cy="190" r="9"/>
+              <text class="m-code" x="510" y="222" text-anchor="middle">FASE 4 · S8–S12 · EN PARALELO</text>
+              <text class="m-name" x="510" y="241" text-anchor="middle">Base de datos</text>
+            </a>
+            <a class="m-link" href="#fase-5" aria-label="Fase 5, construcción de la web">
+              <text class="m-code" x="620" y="78" text-anchor="middle">FASE 5</text>
+              <text class="m-name" x="620" y="98" text-anchor="middle">Web</text>
+              <circle class="m-st big" cx="620" cy="120" r="12"/>
+              <text class="m-when" x="638" y="150" text-anchor="start">S12–S15</text>
+              <text class="m-month" x="638" y="165" text-anchor="start">ene–feb</text>
+            </a>
+            <a class="m-link" href="#fase-6" aria-label="Fase 6, validación">
+              <text class="m-code" x="730" y="78" text-anchor="middle">FASE 6</text>
+              <text class="m-name" x="730" y="98" text-anchor="middle">Validación</text>
+              <circle class="m-st" cx="730" cy="120" r="9"/>
+              <text class="m-when" x="730" y="150" text-anchor="middle">S16–S17</text>
+              <text class="m-month" x="730" y="165" text-anchor="middle">feb</text>
+            </a>
+            <a class="m-link" href="#fase-7" aria-label="Fase 7, presentación y lanzamiento">
+              <text class="m-code" x="840" y="78" text-anchor="middle">FASE 7</text>
+              <text class="m-name" x="840" y="98" text-anchor="middle">Lanzamiento</text>
+              <circle class="m-st big" cx="840" cy="120" r="13"/>
+              <circle class="m-st" cx="840" cy="120" r="5" style="stroke-width:2.5"/>
+              <text class="m-when" x="840" y="150" text-anchor="middle">S18</text>
+              <text class="m-month" x="840" y="165" text-anchor="middle">feb–mar</text>
+            </a>
+            <a class="m-link" href="#horizonte" aria-label="Horizonte, más cursos y más centros">
+              <text class="m-code" x="955" y="78" text-anchor="middle">DESPUÉS</text>
+              <text class="m-name" x="955" y="98" text-anchor="middle">Horizonte</text>
+              <circle class="m-st open" cx="955" cy="120" r="9"/>
+              <text class="m-when" x="955" y="150" text-anchor="middle">curso 27-28</text>
+            </a>
+          </svg>
+        </div>
+        <div class="map-legend">
+          <span><i style="background:var(--s1)"></i>Ruta principal</span>
+          <span><i style="background:var(--s2)"></i>En paralelo: base de datos (se une a la web)</span>
+          <span><i style="background:repeating-linear-gradient(90deg,var(--ink-3) 0 3px,transparent 3px 9px)"></i>Horizonte (futuro)</span>
+        </div>
+      </div>
+
+      <details class="card" id="calendario">
+        <summary style="cursor:pointer;font:700 1.08rem/1.3 var(--f-display)">Calendario semana a semana <span class="muted small" style="font-family:var(--f-body);font-weight:400">· la fila marcada es la semana de hoy según el calendario</span></summary>
+        <div class="table-wrap" style="margin-top:14px">
+          <table>
+            <thead><tr><th>Semana</th><th>Fechas</th><th>Qué toca</th></tr></thead>
+            <tbody id="calBody">
+              <tr data-start="2026-09-28"><td class="mono">S0</td><td>28 sep – 2 oct</td><td>Antes de empezar: reunión de arranque, decisiones y hablar con el profe</td></tr>
+              <tr data-start="2026-10-05"><td class="mono">S1</td><td>5 – 9 oct</td><td>Fase 0 · Diseñar la encuesta y prueba piloto</td></tr>
+              <tr data-start="2026-10-12"><td class="mono">S2</td><td>12 – 16 oct</td><td>Fase 0 · Publicar la encuesta (Classroom y tutorías)</td></tr>
+              <tr data-start="2026-10-19"><td class="mono">S3</td><td>19 – 23 oct</td><td>Fase 0 · Cerrar, exportar y limpiar los datos</td></tr>
+              <tr data-start="2026-10-26"><td class="mono">S4</td><td>26 – 30 oct</td><td>Fase 1 · Análisis y gráficos</td></tr>
+              <tr data-start="2026-11-02"><td class="mono">S5</td><td>2 – 6 nov</td><td>Fase 1 · Redactar el informe</td></tr>
+              <tr data-start="2026-11-09"><td class="mono">S6</td><td>9 – 13 nov</td><td>Fase 1 · Revisar, conclusiones y póster</td></tr>
+              <tr data-start="2026-11-16"><td class="mono">S7</td><td>16 – 20 nov</td><td>Fase 2 · Dimensiones del cuestionario</td></tr>
+              <tr data-start="2026-11-23"><td class="mono">S8</td><td>23 – 27 nov</td><td>Fase 2 · Escribir las preguntas · Fase 4 · Plantilla y reparto</td></tr>
+              <tr data-start="2026-11-30"><td class="mono">S9</td><td>30 nov – 4 dic</td><td>Fase 2 · Catálogo de estudios · Fase 4 · Investigar</td></tr>
+              <tr data-start="2026-12-07"><td class="mono">S10</td><td>7 – 11 dic</td><td>Fase 3 · Prototipo en Sheets y sesión con Claude · Fase 4 · Investigar</td></tr>
+              <tr data-start="2026-12-14"><td class="mono">S11</td><td>14 – 18 dic</td><td>Fase 3 · Casos de prueba y ajustes · Fase 4 · Investigar</td></tr>
+              <tr class="gap" data-start="2026-12-21" data-days="21"><td class="mono">—</td><td>21 dic – 8 ene</td><td>Vacaciones de Navidad (aprox.: mirad el calendario del instituto)</td></tr>
+              <tr data-start="2027-01-11"><td class="mono">S12</td><td>11 – 15 ene</td><td>Fase 5 · Sesión A: cuestionario funcionando · Fase 4 · Perfiles y revisión</td></tr>
+              <tr data-start="2027-01-18"><td class="mono">S13</td><td>18 – 22 ene</td><td>Fase 5 · Sesión B: algoritmo conectado</td></tr>
+              <tr data-start="2027-01-25"><td class="mono">S14</td><td>25 – 29 ene</td><td>Fase 5 · Sesión C: base de datos y semáforo</td></tr>
+              <tr data-start="2027-02-01"><td class="mono">S15</td><td>1 – 5 feb</td><td>Fase 5 · Sesión D: diseño, «Cómo funciona» y privacidad</td></tr>
+              <tr data-start="2027-02-08"><td class="mono">S16</td><td>8 – 12 feb</td><td>Fase 6 · Pruebas con usuarios</td></tr>
+              <tr data-start="2027-02-15"><td class="mono">S17</td><td>15 – 19 feb</td><td>Fase 6 · Validación y arreglos</td></tr>
+              <tr data-start="2027-02-22"><td class="mono">S18</td><td>22 – 26 feb</td><td>Fase 7 · Presentación a dirección y lanzamiento</td></tr>
+              <tr class="gap" data-start="2027-03-01" data-days="14"><td class="mono">—</td><td>1 – 12 mar</td><td>Colchón: dos semanas de margen por si algo se retrasa</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small" style="margin-top:10px" id="calNow"></p>
+      </details>
+
+      <div class="phases">
+        <article class="phase" id="fase-0">
+          <div class="roundel">0</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Encuesta exploratoria</h3><span class="chip pen">S1–S3 · octubre</span></div>
+            <p class="goal">Recoger datos reales de 4º de ESO antes de diseñar nada.</p>
+            <ul class="weeks">
+              <li><span class="wk">S1</span><div><b>Diseñar y probar.</b> Partimos del borrador del Kit de investigación y lo adaptamos. Prueba piloto con 3–5 personas de fuera del club y corregimos lo que no se entienda.</div></li>
+              <li><span class="wk">S2</span><div><b>Publicar.</b> El profe la publica en el Classroom de Orientación. Pedimos a los tutores 10 minutos de tutoría para responderla en clase: es la mejor forma de conseguir muchas respuestas. Fijamos un objetivo con la calculadora de muestra.</div></li>
+              <li><span class="wk">S3</span><div><b>Cerrar y limpiar.</b> Cerramos el formulario, lo pasamos a Google Sheets, quitamos respuestas vacías o de broma y escribimos el diccionario de datos (qué significa cada columna).</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Hoja de datos limpia, número de respuestas y % de participación</dd></div>
+              <div><dt>Herramientas</dt><dd>Google Forms, Google Sheets</dd></div>
+              <div><dt>Claude</dt><dd>No hace falta</dd></div>
+              <div><dt>Quién</dt><dd>Todos diseñan; Datos y análisis hace el seguimiento</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-1">
+          <div class="roundel">1</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Informe de investigación</h3><span class="chip pen">S4–S6 · oct–nov</span></div>
+            <p class="goal">Convertir los datos en un mini trabajo de investigación profesional, con gráficos y conclusiones, que demuestre que la web hace falta.</p>
+            <ul class="weeks">
+              <li><span class="wk">S4</span><div><b>Analizar.</b> Porcentajes, medias y tablas cruzadas. De 6 a 8 gráficos claros en Sheets o Datawrapper. Extra: descubrir perfiles de estudiantes con clustering en Colab.</div></li>
+              <li><span class="wk">S5</span><div><b>Redactar.</b> Cada persona escribe una parte del informe siguiendo la estructura del Kit: introducción, metodología, resultados y discusión.</div></li>
+              <li><span class="wk">S6</span><div><b>Revisar y comunicar.</b> Revisión cruzada, conclusiones («qué significa esto para nuestra web») y un póster o infografía de una página.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Informe v1 (6–10 páginas) y póster de una página</dd></div>
+              <div><dt>Herramientas</dt><dd>Sheets, Datawrapper, Colab (opcional), Docs, Canva</dd></div>
+              <div><dt>Claude</dt><dd>Puntual: agrupar respuestas abiertas, código y revisión, declarado en el informe</dd></div>
+              <div><dt>Quién</dt><dd>Datos y análisis + Investigación; todos revisan</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-2">
+          <div class="roundel">2</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Cuestionario final</h3><span class="chip pen">S7–S9 · nov–dic</span></div>
+            <p class="goal">Diseñar las preguntas de la web a partir de lo que dijeron los datos.</p>
+            <ul class="weeks">
+              <li><span class="wk">S7</span><div><b>Dimensiones.</b> Seis intereses RIASEC, asignaturas, valores laborales y preferencias prácticas (pública o privada, ciudad, duración), ajustadas con las conclusiones del informe.</div></li>
+              <li><span class="wk">S8</span><div><b>Preguntas.</b> De 30 a 40 preguntas en lenguaje de 4º: unas 4 por cada dimensión RIASEC, escala del 1 al 5 y 2 pares de control para detectar respuestas al azar.</div></li>
+              <li><span class="wk">S9</span><div><b>Catálogo.</b> Elegimos los 20–25 resultados de la v1 (modalidades de Bachillerato, ciclos de FP y grados), empezando por lo que más pidió 4º en la encuesta.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Doc «Cuestionario v1» y lista de 20–25 resultados</dd></div>
+              <div><dt>Herramientas</dt><dd>Google Docs, Google Sheets</dd></div>
+              <div><dt>Claude</dt><dd>Opcional: comprobar que las preguntas se entienden y no tienen sesgos</dd></div>
+              <div><dt>Quién</dt><dd>Diseño y comunicación redacta; todos revisan</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-3">
+          <div class="roundel">3</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Algoritmo</h3><span class="chip pen">S10–S11 · diciembre</span></div>
+            <p class="goal">Tener el algoritmo funcionando en una hoja de cálculo antes de programarlo.</p>
+            <ul class="weeks">
+              <li><span class="wk">S10</span><div><b>Prototipo en Sheets.</b> Cada respuesta suma a su dimensión, se calcula el perfil y la afinidad con cada estudio con la fórmula de correlación (explicada en «El algoritmo»). Sesión con Claude para revisar el sistema.</div></li>
+              <li><span class="wk">S11</span><div><b>Casos de prueba.</b> De 8 a 10 «personas ficticias» con el resultado que esperaríamos. Comprobamos, ajustamos pesos y apuntamos cada cambio en el diario.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Hoja «Algoritmo v1» y tabla de casos de prueba (esperado vs. obtenido)</dd></div>
+              <div><dt>Herramientas</dt><dd>Google Sheets</dd></div>
+              <div><dt>Claude</dt><dd>Sí: sesión 1, revisar el sistema de puntuación</dd></div>
+              <div><dt>Quién</dt><dd>Datos y análisis con la fundadora</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-4">
+          <div class="roundel branch">4</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Base de datos de estudios</h3><span class="chip pen">S8–S12 · en paralelo</span></div>
+            <p class="goal">Datos reales y con fuente de cada estudio del catálogo. Se hace a la vez que las fases 2 y 3.</p>
+            <ul class="weeks">
+              <li><span class="wk">S8</span><div><b>Plantilla y reparto.</b> Creamos la hoja con los campos de la sección «Base de datos» y cada persona se queda 5 o 6 estudios.</div></li>
+              <li><span class="wk">S9–S11</span><div><b>Investigar.</b> Notas de corte, centros, pública o privada, sueldo e inserción laboral. Siempre con la fuente y la fecha de consulta.</div></li>
+              <li><span class="wk">S12</span><div><b>Perfiles y revisión.</b> Dos o tres personas puntúan por separado el perfil RIASEC de cada estudio y hacemos la media. Revisión cruzada de todos los datos.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Base de datos v1: 20–25 estudios × 16 campos, revisada</dd></div>
+              <div><dt>Herramientas</dt><dd>Google Sheets y las fuentes oficiales de «Recursos»</dd></div>
+              <div><dt>Claude</dt><dd>No hace falta</dd></div>
+              <div><dt>Quién</dt><dd>Investigación coordina; todos investigan</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-5">
+          <div class="roundel">5</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">S12–S15 · ene–feb</span></div>
+            <p class="goal">La web v1 funcionando. Una sesión, un objetivo.</p>
+            <ul class="weeks">
+              <li><span class="wk">S12 · A</span><div><b>Cuestionario funcionando.</b> Portada, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador.</div></li>
+              <li><span class="wk">S13 · B</span><div><b>Algoritmo conectado.</b> Hexágono con el perfil y top 5 con % de afinidad.</div></li>
+              <li><span class="wk">S14 · C</span><div><b>Base de datos dentro.</b> Centros, notas de corte, semáforo, camino para llegar y las razones de cada recomendación.</div></li>
+              <li><span class="wk">S15 · D</span><div><b>Acabado.</b> Diseño visual, página «Cómo funciona», aviso de privacidad, modo «¿y si…?» e idioma.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Web v1: enlace y copia del archivo en el Drive</dd></div>
+              <div><dt>Herramientas</dt><dd>Claude, con la cuenta del profe o de un adulto</dd></div>
+              <div><dt>Claude</dt><dd>Sí: sesiones A, B, C y D</dd></div>
+              <div><dt>Quién</dt><dd>La fundadora construye; el resto prepara el contenido de cada sesión</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-6">
+          <div class="roundel">6</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Validación y pulido</h3><span class="chip pen">S16–S17 · febrero</span></div>
+            <p class="goal">Demostrar con datos que la web funciona y arreglar lo que no.</p>
+            <ul class="weeks">
+              <li><span class="wk">S16</span><div><b>Pruebas con usuarios.</b> De 5 a 8 estudiantes de fuera del club la usan mientras miramos sin ayudar y apuntamos dónde se atascan. Al final, formulario de satisfacción.</div></li>
+              <li><span class="wk">S17</span><div><b>Validación y arreglos.</b> Estudiantes de Bachillerato y exalumnos que ya han elegido hacen el test: ¿sale lo que estudian en su top 5? Orientación la revisa. Arreglamos y cerramos la v1.1.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Web v1.1 y una página de validación con las métricas (anexo del informe)</dd></div>
+              <div><dt>Herramientas</dt><dd>Forms, Sheets y Claude</dd></div>
+              <div><dt>Claude</dt><dd>Sí: una sesión de arreglos</dd></div>
+              <div><dt>Quién</dt><dd>Todos</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="phase" id="fase-7">
+          <div class="roundel">7</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Presentación y lanzamiento</h3><span class="chip pen">S18 · feb–mar</span></div>
+            <p class="goal">Presentar el proyecto a dirección y publicarlo para 4º antes de la preinscripción de primavera.</p>
+            <ul class="weeks">
+              <li><span class="wk">S18</span><div><b>Demo de 5–7 minutos.</b> El problema (datos del informe) → la solución (la web en directo) → cómo funciona → la validación → la privacidad → los siguientes pasos.</div></li>
+              <li><span class="wk">Después</span><div><b>Publicar.</b> Enlace en el Classroom de Orientación Educativa. Las dos semanas de colchón de marzo cubren cualquier retraso.</div></li>
+            </ul>
+            <dl class="phase-foot">
+              <div><dt>Entregable</dt><dd>Presentación, enlace público e informe final</dd></div>
+              <div><dt>Herramientas</dt><dd>Presentaciones de Google o Canva, la web y el informe</dd></div>
+              <div><dt>Claude</dt><dd>No hace falta</dd></div>
+              <div><dt>Quién</dt><dd>Todos presentan una parte</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= EQUIPO ================= -->
+    <section class="sec" id="equipo" aria-labelledby="t-equipo">
+      <div class="sec-head">
+        <p class="eyebrow">Piezas, roles y forma de trabajar</p>
+        <h2 id="t-equipo">Seis piezas independientes y cuatro roles</h2>
+        <p class="lead">Las piezas 0, I, A, B y C se trabajan en Docs, Forms y Sheets, fuera de las sesiones con Claude. Así, cuando llega la sesión, no gastamos mensajes pensando: llegamos con el contenido listo.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pieza</th><th>Qué es</th><th>Fase</th><th>Quién la lleva</th></tr></thead>
+          <tbody>
+            <tr><td><b>0 · Encuesta exploratoria</b></td><td>Cuestionario corto y anónimo a 4º de ESO para recoger datos reales</td><td class="mono">0</td><td>Todos la diseñan</td></tr>
+            <tr><td><b>I · Informe de investigación</b></td><td>Mini trabajo de investigación con gráficos, conclusiones y fuentes</td><td class="mono">1</td><td>Datos y análisis + Investigación</td></tr>
+            <tr><td><b>A · Cuestionario final</b></td><td>Preguntas, dimensiones y tipo de respuesta de la web</td><td class="mono">2</td><td>Diseño y comunicación</td></tr>
+            <tr><td><b>B · Algoritmo</b></td><td>Cómo las respuestas se convierten en recomendaciones</td><td class="mono">3</td><td>Datos y análisis</td></tr>
+            <tr><td><b>C · Base de datos</b></td><td>Estudios, centros, notas de corte, sueldos y perfiles</td><td class="mono">4</td><td>Investigación y contenidos</td></tr>
+            <tr><td><b>D · Web</b></td><td>Diseño y funcionamiento: cómo se ve, cómo pasa de pregunta en pregunta y cómo muestra el resultado</td><td class="mono">5</td><td>La fundadora, con Claude</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid4">
+        <div class="card role">
+          <span class="who">Coordinación</span>
+          <h3>La fundadora</h3>
+          <ul>
+            <li>Visión, calendario y diario</li>
+            <li>Contacto con profes y dirección</li>
+            <li>Construye la web con Claude</li>
+          </ul>
+          <span class="chip">Pieza D</span>
+        </div>
+        <div class="card role">
+          <span class="who">Rol</span>
+          <h3>Datos y análisis</h3>
+          <ul>
+            <li>Encuesta, limpieza y gráficos</li>
+            <li>Prototipo del algoritmo en Sheets</li>
+            <li>Casos de prueba y métricas</li>
+          </ul>
+          <span class="chip">Piezas 0 · I · B</span>
+        </div>
+        <div class="card role">
+          <span class="who">Rol</span>
+          <h3>Investigación y contenidos</h3>
+          <ul>
+            <li>Fuentes oficiales y base de datos</li>
+            <li>Redacción del informe</li>
+            <li>Que cada dato tenga fuente</li>
+          </ul>
+          <span class="chip">Piezas I · C</span>
+        </div>
+        <div class="card role">
+          <span class="who">Rol</span>
+          <h3>Diseño y comunicación</h3>
+          <ul>
+            <li>Preguntas claras del cuestionario</li>
+            <li>Nombre, colores, póster</li>
+            <li>Presentación final</li>
+          </ul>
+          <span class="chip">Piezas A · D</span>
+        </div>
+      </div>
+      <p class="muted small">Si somos tres, la fundadora se queda también Diseño y comunicación, y la redacción del cuestionario se reparte. Los roles dicen quién coordina cada pieza, no quién la hace sola: todos revisan y prueban todo.</p>
+
+      <div class="grid2">
+        <div class="card stack">
+          <h3>El ritual de cada semana</h3>
+          <ol class="agenda">
+            <li><time>Antes</time><span>En casa, 10 minutos: mirar en el calendario qué toca y traer hecha la tarea pequeña que te tocó.</span></li>
+            <li><time>0–5′</time><span>Repaso rápido de la semana anterior.</span></li>
+            <li><time>5–25′</time><span>Trabajo: un objetivo por sesión.</span></li>
+            <li><time>25–30′</time><span>Apuntar en el Diario del proyecto y repartir la tarea de la semana siguiente.</span></li>
+            <li><time>Después</time><span>Todo en la carpeta del Drive con nombres claros («encuesta-v2», «informe-v1»), nunca solo en el móvil de alguien.</span></li>
+          </ol>
+        </div>
+        <div class="copybox">
+          <div class="copybox-h">
+            <b>Plantilla del Diario del proyecto</b>
+            <button class="btn sm" type="button" data-copy="diarioText">Copiar</button>
+          </div>
+<pre id="diarioText">DIARIO DEL PROYECTO · Orientador Vocacional
+
+FECHA:
+QUIÉN HA VENIDO:
+FASE Y SEMANA: (p. ej. Fase 0 · S2)
+
+QUÉ HEMOS HECHO:
+-
+
+DECISIONES (y por qué):
+-
+
+PROBLEMAS O DUDAS:
+-
+
+PRÓXIMA SEMANA (quién hace qué):
+- </pre>
+        </div>
+      </div>
+      <div class="note">
+        <span class="ico">i</span>
+        <p>El diario no es burocracia: al final será la metodología del informe y la historia que contaremos en la presentación a dirección («decidimos X porque los datos decían Y»).</p>
+      </div>
+    </section>
+
+    <!-- ================= KIT DE INVESTIGACIÓN ================= -->
+    <section class="sec" id="investigacion" aria-labelledby="t-inv">
+      <div class="sec-head">
+        <p class="eyebrow">Kit de investigación · Fases 0 y 1</p>
+        <h2 id="t-inv">De la encuesta a un informe de investigación de verdad</h2>
+        <p class="lead">Lo que da mérito al club: antes de construir, investigamos. Aquí está el borrador de la encuesta, cómo analizar los datos y cómo escribir el informe.</p>
+      </div>
+
+      <div class="panel" style="padding:6px 22px 24px">
+        <div class="tabs" role="tablist" aria-label="Kit de investigación">
+          <button role="tab" id="tab-enc" aria-selected="true" aria-controls="pan-enc" type="button">Borrador de encuesta</button>
+          <button role="tab" id="tab-ana" aria-selected="false" aria-controls="pan-ana" type="button" tabindex="-1">Análisis y gráficos</button>
+          <button role="tab" id="tab-inf" aria-selected="false" aria-controls="pan-inf" type="button" tabindex="-1">Estructura del informe</button>
+        </div>
+
+        <!-- Encuesta -->
+        <div class="tabpanel" role="tabpanel" id="pan-enc" aria-labelledby="tab-enc">
+          <div class="row" style="justify-content:space-between">
+            <p style="max-width:60ch">Punto de partida para la Semana 1: 17 preguntas, unos 5 minutos. Cada pregunta sirve para algo concreto: el <b>informe</b>, el <b>algoritmo</b> o el <b>catálogo</b> de estudios.</p>
+            <button class="btn sm" type="button" data-copy="encuestaText">Copiar la encuesta entera</button>
+          </div>
+
+          <div class="qblock">
+            <h4>Bloque 1 · Tu situación</h4>
+            <div class="q"><span class="n">1</span><div><p>¿Tienes claro qué quieres hacer el curso que viene?</p><p class="opts">Opción única: Sí, lo tengo claro · Tengo una idea, pero dudo · No tengo ni idea</p><div class="row"><span class="chip">Informe</span></div></div></div>
+            <div class="q"><span class="n">2</span><div><p>¿Qué te planteas hacer después de 4º?</p><p class="opts">Opción única: Bachillerato de Ciencias y Tecnología · Bachillerato de Humanidades y Ciencias Sociales · Bachillerato de Artes · Bachillerato General · Ciclo de grado medio (FP) · Todavía no lo sé · Otra</p><div class="row"><span class="chip">Informe</span><span class="chip">Catálogo</span></div></div></div>
+            <div class="q"><span class="n">3</span><div><p>¿Cuánto sabes sobre las opciones que tienes después de 4º?</p><p class="opts">Escala: 1 (nada) a 5 (mucho)</p><div class="row"><span class="chip">Informe</span></div></div></div>
+            <div class="q"><span class="n">4</span><div><p>¿Qué es lo que más te preocupa al elegir? (máximo 2)</p><p class="opts">Casillas: Equivocarme · No saber qué se me da bien · No llegar a la nota · Que no tenga salida laboral · Lo que opinen mi familia o mis amigos · No conocer bien las opciones · Nada, lo tengo claro</p><div class="row"><span class="chip">Informe</span></div></div></div>
+            <div class="q"><span class="n">5</span><div><p>¿Dónde te has informado hasta ahora?</p><p class="opts">Casillas: Tutoría u Orientación del instituto · Familia · Amigos · Redes sociales · Webs oficiales · Jornadas de puertas abiertas o ferias · En ningún sitio</p><div class="row"><span class="chip">Informe</span></div></div></div>
+
+            <h4>Bloque 2 · Tus intereses · cuadrícula del 1 (nada) al 5 (muchísimo): ¿cuánto te gustaría…?</h4>
+            <div class="q"><span class="n">6</span><div><p>…arreglar, construir o trabajar con las manos, con máquinas o al aire libre?</p><div class="row"><span class="chip pen">R · Hacer</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">7</span><div><p>…investigar, experimentar o resolver problemas de ciencias o de mates?</p><div class="row"><span class="chip pen">I · Investigar</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">8</span><div><p>…crear: dibujar, diseñar, escribir, hacer música o vídeos?</p><div class="row"><span class="chip pen">A · Crear</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">9</span><div><p>…ayudar, enseñar o cuidar a otras personas?</p><div class="row"><span class="chip pen">S · Ayudar</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">10</span><div><p>…liderar un proyecto, convencer a otros o montar un negocio?</p><div class="row"><span class="chip pen">E · Emprender</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">11</span><div><p>…organizar información, datos, números o documentos?</p><div class="row"><span class="chip pen">C · Organizar</span><span class="chip">Algoritmo</span></div></div></div>
+
+            <h4>Bloque 3 · Asignaturas</h4>
+            <div class="q"><span class="n">12</span><div><p>¿En qué asignaturas sacas mejores notas? (máximo 3)</p><p class="opts">Casillas: Matemáticas · Lengua catalana · Lengua castellana · Inglés · Biología y Geología · Física y Química · Geografía e Historia · Tecnología o Digitalización · Economía · Latín · Música · Expresión artística · Educación Física</p><div class="row"><span class="chip">Informe</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">13</span><div><p>¿Qué asignaturas te gustan más? (máximo 3)</p><p class="opts">Casillas: la misma lista que la pregunta 12</p><div class="row"><span class="chip">Informe</span></div></div></div>
+
+            <h4>Bloque 4 · Tu futuro</h4>
+            <div class="q"><span class="n">14</span><div><p>¿Cuánto te importa cada cosa en tu futuro trabajo?</p><p class="opts">Cuadrícula del 1 al 5: Ganar mucho dinero · Estabilidad · Que me apasione · Ayudar a la sociedad · Tener tiempo libre · Crear cosas nuevas · Trabajar en otros países</p><div class="row"><span class="chip">Informe</span><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">15</span><div><p>¿Dónde te gustaría estudiar después?</p><p class="opts">Opción única: En Barcelona o cerca · En otra zona de Cataluña · Fuera de Cataluña · En el extranjero · Me da igual</p><div class="row"><span class="chip">Algoritmo</span></div></div></div>
+            <div class="q"><span class="n">16</span><div><p>¿Usarías una web que te recomendara estudios según tus gustos? ¿Qué te gustaría que tuviera?</p><p class="opts">Opción única: Sí · Quizás · No. Y una respuesta abierta opcional.</p><div class="row"><span class="chip">Informe</span></div></div></div>
+            <div class="q"><span class="n">17</span><div><p>(Opcional) ¿Qué te gustaría estudiar o en qué te gustaría trabajar?</p><p class="opts">Respuesta corta</p><div class="row"><span class="chip">Catálogo</span></div></div></div>
+          </div>
+
+          <div class="grid2">
+            <div class="card stack">
+              <h3>Buenas prácticas</h3>
+              <ul>
+                <li><strong>Anónima de verdad:</strong> sin nombre, sin correo y sin grupo (4º A, B…), porque en grupos pequeños se podría reconocer a alguien. En Forms, «Recopilar direcciones de correo» desactivado.</li>
+                <li><strong>La misma escala</strong> y en el mismo sentido en todo: 1 = nada, 5 = mucho.</li>
+                <li><strong>Preguntas neutras:</strong> «¿Cuánto te preocupa…?», nunca «¿Verdad que te agobia…?».</li>
+                <li><strong>Siempre una salida:</strong> «Todavía no lo sé» u «Otra».</li>
+                <li><strong>Prueba piloto:</strong> si alguien duda al leer una pregunta, se reescribe.</li>
+                <li>Si queremos comparar por género, que sea una pregunta opcional con «Prefiero no decirlo». Nunca se usará en el algoritmo.</li>
+              </ul>
+            </div>
+            <div class="copybox">
+              <div class="copybox-h">
+                <b>Texto de presentación del formulario</b>
+                <button class="btn sm" type="button" data-copy="introText">Copiar</button>
+              </div>
+<pre id="introText">Somos el Club de IA y Análisis de Datos del instituto. Estamos investigando cómo decidimos en 4º de ESO qué estudiar después, para crear una web de orientación basada en datos reales.
+
+La encuesta es anónima (no pedimos nombre ni correo), voluntaria y dura unos 5 minutos. Con los resultados haremos un informe que compartiremos con Orientación.
+
+¡Gracias por ayudarnos!</pre>
+            </div>
+          </div>
+
+          <div class="card stack" id="muestra">
+            <h3>¿Cuántas respuestas necesitamos?</h3>
+            <div class="calc">
+              <div class="stack">
+                <div class="field"><label for="moeN">Alumnos de 4º de ESO en el instituto</label><input type="number" id="moeN" min="10" max="2000" value="120" inputmode="numeric"></div>
+                <div class="field"><label for="moeRes">Respuestas conseguidas (o esperadas)</label><input type="number" id="moeRes" min="1" max="2000" value="80" inputmode="numeric"></div>
+                <p class="muted small">Margen de error al 95 % de confianza, con corrección para poblaciones pequeñas. Es el dato que va en la metodología del informe.</p>
+              </div>
+              <div class="stack">
+                <div class="stats">
+                  <div class="stat"><span class="k">Participación</span><span class="v" id="moePart">67 %</span><span class="d" id="moePartD">80 de 120</span></div>
+                  <div class="stat"><span class="k">Margen de error</span><span class="v" id="moeMoe">±6,4 %</span><span class="d">en cualquier porcentaje</span></div>
+                  <div class="stat"><span class="k">Para ±5 %</span><span class="v" id="moeNeed">92</span><span class="d">respuestas necesarias</span></div>
+                </div>
+                <p class="path-box" id="moeExample">Si el 60 % responde que duda, en todo 4º el valor real estará casi seguro entre el 54 % y el 66 %.</p>
+              </div>
+            </div>
+          </div>
+<pre id="encuestaText" hidden>ENCUESTA EXPLORATORIA · 4º DE ESO (anónima, unos 5 minutos)
+
+BLOQUE 1 · TU SITUACIÓN
+1. ¿Tienes claro qué quieres hacer el curso que viene? (opción única)
+   Sí, lo tengo claro / Tengo una idea, pero dudo / No tengo ni idea
+2. ¿Qué te planteas hacer después de 4º? (opción única)
+   Bachillerato de Ciencias y Tecnología / Bachillerato de Humanidades y Ciencias Sociales / Bachillerato de Artes / Bachillerato General / Ciclo de grado medio (FP) / Todavía no lo sé / Otra
+3. ¿Cuánto sabes sobre las opciones que tienes después de 4º? (escala 1 = nada a 5 = mucho)
+4. ¿Qué es lo que más te preocupa al elegir? (máximo 2)
+   Equivocarme / No saber qué se me da bien / No llegar a la nota / Que no tenga salida laboral / Lo que opinen mi familia o mis amigos / No conocer bien las opciones / Nada, lo tengo claro
+5. ¿Dónde te has informado hasta ahora? (casillas)
+   Tutoría u Orientación del instituto / Familia / Amigos / Redes sociales / Webs oficiales / Jornadas de puertas abiertas o ferias / En ningún sitio
+
+BLOQUE 2 · TUS INTERESES (cuadrícula: 1 = nada, 5 = muchísimo). ¿Cuánto te gustaría…
+6. …arreglar, construir o trabajar con las manos, con máquinas o al aire libre? [R · Hacer]
+7. …investigar, experimentar o resolver problemas de ciencias o de mates? [I · Investigar]
+8. …crear: dibujar, diseñar, escribir, hacer música o vídeos? [A · Crear]
+9. …ayudar, enseñar o cuidar a otras personas? [S · Ayudar]
+10. …liderar un proyecto, convencer a otros o montar un negocio? [E · Emprender]
+11. …organizar información, datos, números o documentos? [C · Organizar]
+
+BLOQUE 3 · ASIGNATURAS
+12. ¿En qué asignaturas sacas mejores notas? (máximo 3)
+    Matemáticas / Lengua catalana / Lengua castellana / Inglés / Biología y Geología / Física y Química / Geografía e Historia / Tecnología o Digitalización / Economía / Latín / Música / Expresión artística / Educación Física
+13. ¿Qué asignaturas te gustan más? (máximo 3; la misma lista)
+
+BLOQUE 4 · TU FUTURO
+14. ¿Cuánto te importa cada cosa en tu futuro trabajo? (cuadrícula 1 a 5)
+    Ganar mucho dinero / Estabilidad / Que me apasione / Ayudar a la sociedad / Tener tiempo libre / Crear cosas nuevas / Trabajar en otros países
+15. ¿Dónde te gustaría estudiar después? (opción única)
+    En Barcelona o cerca / En otra zona de Cataluña / Fuera de Cataluña / En el extranjero / Me da igual
+16. ¿Usarías una web que te recomendara estudios según tus gustos? (Sí / Quizás / No)
+    ¿Qué te gustaría que tuviera? (respuesta abierta, opcional)
+17. (Opcional) ¿Qué te gustaría estudiar o en qué te gustaría trabajar? (respuesta corta)</pre>
+        </div>
+
+        <!-- Análisis -->
+        <div class="tabpanel" role="tabpanel" id="pan-ana" aria-labelledby="tab-ana" hidden>
+          <p>Primero escribimos las hipótesis (lo que creemos que va a salir) y después miramos los datos. Si los datos dicen lo contrario, también es un resultado, y de los buenos.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Hipótesis</th><th>Preguntas</th><th>Qué calculamos</th><th>Gráfico</th></tr></thead>
+              <tbody>
+                <tr><td>Más de la mitad de 4º no tiene claro qué hacer</td><td class="mono">P1</td><td>% de cada respuesta</td><td>Barras horizontales</td></tr>
+                <tr><td>Quien está más informado duda menos</td><td class="mono">P1 × P3</td><td>Tabla cruzada</td><td>Barras apiladas al 100 %</td></tr>
+                <tr><td>Lo que nos gusta y lo que se nos da bien no siempre coincide</td><td class="mono">P12 · P13</td><td>% por asignatura en cada pregunta</td><td>Puntos conectados (uno por asignatura)</td></tr>
+                <tr><td>La vocación pesa más que el sueldo</td><td class="mono">P14</td><td>Media de cada valor, ordenadas</td><td>Barras ordenadas</td></tr>
+                <tr><td>En 4º hay 3 o 4 perfiles de estudiantes</td><td class="mono">P6–P11</td><td>Clustering k-means</td><td>Un hexágono por perfil</td></tr>
+                <tr><td>Nos informamos más por redes que por fuentes oficiales</td><td class="mono">P5</td><td>% de cada fuente</td><td>Barras ordenadas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid2">
+            <div class="card stack">
+              <h3>Reglas de un buen gráfico</h3>
+              <ul>
+                <li>El título dice la conclusión: «El 62 % de 4º duda sobre qué estudiar», no «Pregunta 1».</li>
+                <li>Debajo, siempre la <i>n</i> (número de respuestas) y la fuente.</li>
+                <li>Barras ordenadas de mayor a menor y eje desde 0.</li>
+                <li>Nada de 3D ni de quesitos con muchos trozos: mejor barras.</li>
+                <li>Un color para todo y otro solo para lo que queremos destacar.</li>
+                <li>Porcentajes con contexto: «62 % (58 de 94)».</li>
+              </ul>
+            </div>
+            <div class="card stack">
+              <h3>Herramientas</h3>
+              <ul>
+                <li><strong>Google Sheets:</strong> tablas dinámicas y gráficos. Con esto ya se puede hacer todo el informe.</li>
+                <li><strong>Datawrapper:</strong> gráficos con aspecto profesional, como los de los periódicos. Gratis.</li>
+                <li><strong>Google Colab:</strong> Python en el navegador, sin instalar nada. Para el clustering y análisis más potentes.</li>
+                <li><strong>Canva:</strong> el póster o la infografía de una página.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="copybox">
+            <div class="copybox-h">
+              <b>Extra: descubrir perfiles de estudiantes con k-means (Colab)</b>
+              <button class="btn sm" type="button" data-copy="kmeansText">Copiar</button>
+            </div>
+<pre id="kmeansText"># Perfiles de estudiantes con k-means (Google Colab)
+import pandas as pd
+from sklearn.cluster import KMeans
+
+df = pd.read_csv("respuestas.csv")   # exportado desde Google Sheets
+dims = ["Hacer", "Investigar", "Crear", "Ayudar", "Emprender", "Organizar"]
+X = df[dims]
+
+km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(X)
+df["perfil"] = km.labels_
+
+print(df["perfil"].value_counts())                 # cuántos hay en cada perfil
+print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
+          </div>
+          <p class="muted small">Antes, renombrad las columnas de las preguntas 6 a 11 como Hacer, Investigar, Crear, Ayudar, Emprender y Organizar. Probad con 3, 4 y 5 grupos y quedaos con el que tenga más sentido. Esto es aprendizaje automático no supervisado: el algoritmo encuentra los grupos sin que le digamos cuáles son.</p>
+          <div class="copybox">
+            <div class="copybox-h">
+              <b>Declaración de uso de IA (va en la metodología)</b>
+              <button class="btn sm" type="button" data-copy="iaText">Copiar</button>
+            </div>
+<pre id="iaText">En este trabajo hemos usado Claude, una IA de Anthropic, para [agrupar las respuestas abiertas en categorías / ayudar con el código de análisis / revisar la redacción]. El equipo ha revisado a mano todas las categorías, los cálculos y las conclusiones.</pre>
+          </div>
+        </div>
+
+        <!-- Informe -->
+        <div class="tabpanel" role="tabpanel" id="pan-inf" aria-labelledby="tab-inf" hidden>
+          <p>Un informe de 6 a 10 páginas con la estructura de los artículos científicos. Se escribe en Google Docs, cada persona una parte, y al final se revisa todo junto.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Apartado</th><th>Qué va</th><th class="num">Extensión</th></tr></thead>
+              <tbody>
+                <tr><td><b>Portada</b></td><td>Un título que enganche y un subtítulo que explique. Autores, centro y fecha. Ej.: «¿Sabemos qué queremos estudiar? Encuesta a 4º de ESO, curso 2026-27».</td><td class="num">½ pág.</td></tr>
+                <tr><td><b>Resumen</b></td><td>150–200 palabras: qué, cómo, el resultado principal y la conclusión. Se escribe al final.</td><td class="num">½ pág.</td></tr>
+                <tr><td><b>Introducción</b></td><td>Por qué importa elegir bien, la pregunta de investigación y las hipótesis.</td><td class="num">1 pág.</td></tr>
+                <tr><td><b>Metodología</b></td><td>Población y muestra (alumnos, respuestas, participación y margen de error), el cuestionario, las fechas, cómo se analizó y el uso de IA.</td><td class="num">1 pág.</td></tr>
+                <tr><td><b>Resultados</b></td><td>De 6 a 8 gráficos numerados, cada uno con su título-conclusión. Se describe sin opinar.</td><td class="num">3 pág.</td></tr>
+                <tr><td><b>Discusión</b></td><td>Qué significan los resultados, qué nos sorprendió y cómo encajan con datos oficiales.</td><td class="num">1 pág.</td></tr>
+                <tr><td><b>Conclusiones y propuesta</b></td><td>De 3 a 5 conclusiones y cómo se convierten en la web. Aquí se justifica el proyecto.</td><td class="num">½ pág.</td></tr>
+                <tr><td><b>Limitaciones</b></td><td>Un solo centro, el tamaño de la muestra, quién respondió y qué preguntas mejoraríamos.</td><td class="num">½ pág.</td></tr>
+                <tr><td><b>Fuentes</b></td><td>Organismo (año). Título. Web (fecha de consulta).</td><td class="num">½ pág.</td></tr>
+                <tr><td><b>Anexos</b></td><td>El cuestionario completo y las tablas de datos.</td><td class="num">libre</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid2">
+            <div class="card stack">
+              <h3>Estilo</h3>
+              <ul>
+                <li>Primera persona del plural: «hemos observado», «creemos que».</li>
+                <li>Frases cortas y cifras con contexto.</li>
+                <li>Sin exagerar: «el 62 %», no «muchísimos».</li>
+                <li>Cada gráfico se cita en el texto: «como se ve en el gráfico 3…».</li>
+              </ul>
+            </div>
+            <div class="card stack">
+              <h3>Para qué más sirve</h3>
+              <ul>
+                <li>Justifica el proyecto ante dirección con datos del propio instituto.</li>
+                <li>Se puede presentar a premios de investigación para jóvenes.</li>
+                <li>Puede ser la semilla del Treball de Recerca de Bachillerato.</li>
+                <li>Se añade como aval cuando enviemos la web a otros centros.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ALGORITMO ================= -->
+    <section class="sec" id="algoritmo" aria-labelledby="t-alg">
+      <div class="sec-head">
+        <p class="eyebrow">El algoritmo · Fase 3</p>
+        <h2 id="t-alg">De respuestas a recomendaciones, explicando siempre por qué</h2>
+        <p class="lead">Mejoramos la idea inicial («cada respuesta suma puntos a carreras») con el método de los tests de orientación profesionales y de los sistemas de recomendación: perfiles y similitud.</p>
+      </div>
+
+      <div class="versus">
+        <div class="card">
+          <p class="eyebrow" style="color:var(--ink-3)">Idea inicial</p>
+          <h3>Sumar puntos a carreras</h3>
+          <p class="muted small">Cada respuesta suma puntos a 2 o 3 carreras y gana la que más suma.</p>
+          <ul>
+            <li>Las carreras con más preguntas asociadas ganan casi siempre.</li>
+            <li>Si alguien lo puntúa todo alto, todo sube a la vez.</li>
+            <li>No explica por qué recomienda algo.</li>
+            <li>No tiene en cuenta la nota ni las preferencias.</li>
+            <li>Añadir una carrera obliga a tocar las preguntas.</li>
+          </ul>
+        </div>
+        <div class="card after">
+          <p class="eyebrow">Versión del club</p>
+          <h3>Comparar perfiles</h3>
+          <p class="muted small">Cada persona y cada estudio tienen un perfil de 6 números, y comparamos la forma de los perfiles.</p>
+          <ul>
+            <li>Justo: todas las opciones compiten en igualdad.</li>
+            <li>Da igual si alguien puntúa alto o bajo: cuenta en qué destaca.</li>
+            <li>Explica cada recomendación con sus dimensiones.</li>
+            <li>Semáforo de nota y filtros de preferencias.</li>
+            <li>Añadir un estudio es añadir una fila a la base de datos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <figure class="fig">
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 1000 250" role="img" aria-label="Flujo del algoritmo: las respuestas se suman en un perfil, el perfil se compara con cada estudio para obtener la afinidad, se ajusta en un ranking y se explica en el resultado. La base de datos aporta los perfiles de los estudios, la titularidad y ciudad, y las notas de corte y centros.">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
+              <marker id="ahdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head db"/></marker>
+            </defs>
+            <!-- cajas -->
+            <rect class="d-box" x="12" y="48" width="136" height="76" rx="10"/>
+            <text class="d-n" x="24" y="66">1</text><text class="d-t" x="24" y="88">Respuestas</text><text class="d-s" x="24" y="104">30–40 preguntas</text><text class="d-s" x="24" y="117">escala del 1 al 5</text>
+
+            <rect class="d-box key" x="220" y="48" width="136" height="76" rx="10"/>
+            <text class="d-n" x="232" y="66">2</text><text class="d-t" x="232" y="88">Tu perfil</text><text class="d-s" x="232" y="104">6 intereses 0–10</text><text class="d-s" x="232" y="117">+ valores</text>
+
+            <rect class="d-box key" x="428" y="48" width="136" height="76" rx="10"/>
+            <text class="d-n" x="440" y="66">3</text><text class="d-t" x="440" y="88">Afinidad</text><text class="d-s" x="440" y="104">correlación con</text><text class="d-s" x="440" y="117">cada estudio</text>
+
+            <rect class="d-box" x="636" y="48" width="136" height="76" rx="10"/>
+            <text class="d-n" x="648" y="66">4</text><text class="d-t" x="648" y="88">Ranking</text><text class="d-s" x="648" y="104">ordenado por</text><text class="d-s" x="648" y="117">afinidad ajustada</text>
+
+            <rect class="d-box" x="844" y="48" width="136" height="76" rx="10"/>
+            <text class="d-n" x="856" y="66">5</text><text class="d-t" x="856" y="88">Resultado</text><text class="d-s" x="856" y="104">top 5 + semáforo</text><text class="d-s" x="856" y="117">razones y camino</text>
+
+            <!-- flechas principales -->
+            <line class="d-arrow" x1="152" y1="86" x2="214" y2="86" marker-end="url(#ah)"/><text class="d-lbl" x="184" y="78" text-anchor="middle">sumar</text>
+            <line class="d-arrow" x1="360" y1="86" x2="422" y2="86" marker-end="url(#ah)"/><text class="d-lbl" x="392" y="78" text-anchor="middle">comparar</text>
+            <line class="d-arrow" x1="568" y1="86" x2="630" y2="86" marker-end="url(#ah)"/><text class="d-lbl" x="600" y="78" text-anchor="middle">ajustar</text>
+            <line class="d-arrow" x1="776" y1="86" x2="838" y2="86" marker-end="url(#ah)"/><text class="d-lbl" x="808" y="78" text-anchor="middle">explicar</text>
+
+            <!-- base de datos -->
+            <rect class="d-box db" x="428" y="176" width="348" height="56" rx="10"/>
+            <text class="d-t" x="444" y="200">Base de datos de estudios</text>
+            <text class="d-s" x="444" y="218">perfil RIASEC y datos oficiales de 20–25 estudios</text>
+            <line class="d-arrow db" x1="496" y1="176" x2="496" y2="130" marker-end="url(#ahdb)"/><text class="d-lbl" x="504" y="158">perfiles</text>
+            <line class="d-arrow db" x1="704" y1="176" x2="704" y2="130" marker-end="url(#ahdb)"/><text class="d-lbl" x="712" y="158">pública, ciudad</text>
+            <path class="d-arrow db" d="M776,204 H912 V130" marker-end="url(#ahdb)"/><text class="d-lbl" x="788" y="224">notas de corte, centros</text>
+          </svg>
+        </div>
+        <figcaption>Las respuestas se convierten en un perfil; el perfil se compara con el de cada estudio de la base de datos; la afinidad se ajusta con los valores y preferencias del estudiante y, al final, cada resultado se explica.</figcaption>
+      </figure>
+
+      <div class="stack">
+        <h3>Las seis dimensiones: el modelo RIASEC</h3>
+        <p>Es el modelo de Holland, el más usado en orientación profesional (lo usan, por ejemplo, las herramientas O*NET del gobierno de EE. UU.). En el hexágono, los tipos vecinos se parecen, como Investigar con Hacer y con Crear, y los opuestos casi nunca van juntos.</p>
+        <div class="riasec">
+          <div class="dim"><span class="L">R</span><b>Hacer</b><span>Arreglar, construir, deporte, naturaleza, máquinas.</span><em>Arquitectura, Ciencias del Deporte, Sistemas Microinformáticos</em></div>
+          <div class="dim"><span class="L">I</span><b>Investigar</b><span>Experimentar, analizar, resolver problemas.</span><em>Física, Biotecnología, Ciencia de Datos</em></div>
+          <div class="dim"><span class="L">A</span><b>Crear</b><span>Diseñar, escribir, música, vídeo, imaginar.</span><em>Diseño, Comunicación Audiovisual, Animación 3D</em></div>
+          <div class="dim"><span class="L">S</span><b>Ayudar</b><span>Enseñar, cuidar, escuchar, acompañar.</span><em>Enfermería, Educación Primaria, Psicología</em></div>
+          <div class="dim"><span class="L">E</span><b>Emprender</b><span>Liderar, convencer, vender, dirigir equipos.</span><em>ADE, Derecho, Periodismo</em></div>
+          <div class="dim"><span class="L">C</span><b>Organizar</b><span>Ordenar datos, planificar, gestionar con precisión.</span><em>ADE, Ciencia de Datos, Laboratorio Clínico</em></div>
+        </div>
+      </div>
+
+      <!-- Simulador -->
+      <div class="stack" id="simulador">
+        <h3>Simulador: pruébalo tú</h3>
+        <p>Elige un perfil de ejemplo o mueve los deslizadores. Las notas de corte son reales (1ª asignación, junio de 2026); los perfiles RIASEC de los estudios y el índice de sueldo son estimaciones nuestras para entender el método. Los de verdad saldrán de la Fase 4.</p>
+        <div class="panel sim" id="sim">
+          <div class="sim-ctrl">
+            <div class="stack" style="gap:8px">
+              <span class="eyebrow" style="color:var(--ink-3)">Perfiles de ejemplo</span>
+              <div class="presets" id="presets"></div>
+            </div>
+            <div class="stack" style="gap:10px" id="sliders"></div>
+            <div class="ctrl-group">
+              <div class="slider">
+                <div class="top"><label for="wSueldo">¿Cuánto te importa el sueldo?</label><output id="wSueldoOut" for="wSueldo">5</output></div>
+                <input type="range" id="wSueldo" min="0" max="10" step="1" value="5">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="nota">Nota de admisión esperada</label><output id="notaOut" for="nota">11,0 / 14</output></div>
+                <input type="range" id="nota" min="5" max="14" step="0.1" value="11">
+              </div>
+            </div>
+            <div class="ctrl-group">
+              <label class="toggle"><input type="checkbox" id="fPublic"> Solo centros públicos</label>
+              <label class="toggle"><input type="checkbox" id="fNear"> Solo en Barcelona o alrededores</label>
+              <div class="seg" role="group" aria-label="Tipo de estudios" id="fType">
+                <button type="button" data-type="all" aria-pressed="true">Todo</button>
+                <button type="button" data-type="grado" aria-pressed="false">Grados</button>
+                <button type="button" data-type="fp" aria-pressed="false">FP</button>
+              </div>
+            </div>
+          </div>
+          <div class="sim-out" id="simOut">
+            <div class="sim-summary">
+              <div class="radar">
+                <svg id="radar" viewBox="-110 -108 220 216" role="img" aria-label="Hexágono con tu perfil y el del primer resultado"></svg>
+              </div>
+              <div class="stack" style="gap:10px">
+                <div><span class="eyebrow" style="color:var(--ink-3)">Tu código RIASEC</span><div class="code-tag" id="simCode">I·S·C</div></div>
+                <div class="legend"><span><i style="background:var(--s1)"></i>Tu perfil</span><span><i style="background:var(--s2)"></i><span id="legTop">Nº 1</span></span></div>
+                <p class="path-box" id="simPath"></p>
+              </div>
+            </div>
+            <div class="note warn flat-warn"><span class="ico">!</span><p>Tu perfil es casi plano: si todo te gusta igual, el algoritmo no puede ver en qué destacas. Mueve algún deslizador.</p></div>
+            <ol class="results" id="simResults"></ol>
+            <details class="calc-detail">
+              <summary>Ver el cálculo del nº 1, paso a paso</summary>
+              <div id="simCalc"></div>
+            </details>
+          </div>
+        </div>
+        <p class="muted small">Cómo leer el semáforo: <span class="pill good"><i>✓</i> Alcanzable</span> tu nota supera la de corte en medio punto o más · <span class="pill warn"><i>≈</i> Ajustada</span> estás a menos de medio punto · <span class="pill serious"><i>↑</i> Reto</span> te falta más de medio punto. Un 5,000 significa que entró todo el mundo que tenía el acceso aprobado. Nunca se descarta nada por la nota.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card stack">
+          <h3>Cómo se monta en Google Sheets</h3>
+          <ol>
+            <li>Hoja «Estudios»: una fila por estudio con sus 6 números RIASEC (0–5) en las columnas B a G.</li>
+            <li>Hoja «Prueba»: el perfil de una persona (0–10) en <code>B2:G2</code>.</li>
+            <li>Afinidad con el estudio de la fila 5:<br><code>=COEF.DE.CORREL($B$2:$G$2; Estudios!B5:G5)</code><br><span class="muted small">En inglés, CORREL. Da un número entre −1 y 1.</span></li>
+            <li>Pasarlo a porcentaje: <code>=(r+1)/2</code> con formato de porcentaje.</li>
+            <li>Ordenar de mayor a menor y comparar con los casos de prueba.</li>
+          </ol>
+          <p class="muted small">La correlación es la similitud del coseno aplicada a perfiles centrados (a cada perfil le restamos su media). Es la misma idea que usan muchos sistemas de recomendación de música o series para decir que dos gustos se parecen.</p>
+        </div>
+        <div class="card stack">
+          <h3>Principios: una IA responsable</h3>
+          <ul>
+            <li><strong>Recomienda, no decide.</strong> La última palabra es del estudiante, con su familia y Orientación.</li>
+            <li><strong>Siempre explica por qué:</strong> cada resultado muestra las dimensiones que más pesan.</li>
+            <li><strong>Nunca descarta por la nota:</strong> avisa con el semáforo y enseña caminos alternativos. Por ejemplo, un ciclo de grado superior también da acceso a la universidad.</li>
+            <li><strong>Sin estereotipos:</strong> no pregunta el género; solo cuentan gustos, notas y preferencias.</li>
+            <li><strong>Privacidad total:</strong> todo se calcula en el navegador y no se guarda nada en ningún servidor.</li>
+            <li><strong>Transparente:</strong> una página «Cómo funciona» explica el método entero.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h3>Extras que hacen la web más potente</h3>
+        <div class="grid3">
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Índice de consistencia</b><p class="small">Dos pares de preguntas parecidas. Si se contradicen mucho, la web avisa: «¿Has respondido con prisa?».</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Modo «¿y si…?»</b><p class="small">Después del resultado, mover pesos («el sueldo me importa más») y ver cómo cambia el top 5 en directo, como en el simulador.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Una opción sorpresa</b><p class="small">Además del top 5, un estudio con buena afinidad que casi nadie conoce, para abrir horizontes.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Caminos alternativos</b><p class="small">Para cada grado, cómo llegar por Bachillerato y por FP (grado medio → grado superior → universidad).</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Código de tres letras</b><p class="small">El perfil se resume en un código como I·S·C, fácil de recordar y de comentar en tutoría.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Sin servidor</b><p class="small">Un único archivo HTML: funciona en cualquier Chromebook y no recoge datos de nadie.</p></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h3>Cómo sabremos que funciona (Fase 6)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Métrica</th><th>Cómo se mide</th><th class="num">Objetivo</th></tr></thead>
+            <tbody>
+              <tr><td><b>Acierto top 5</b></td><td>% de estudiantes de Bachillerato y exalumnos que ya han elegido (y están contentos) cuya elección sale en su top 5</td><td class="num">≥ 60 %</td></tr>
+              <tr><td><b>Utilidad</b></td><td>Media de «¿Te ha sido útil?» del 1 al 5</td><td class="num">≥ 4</td></tr>
+              <tr><td><b>Descubrimiento</b></td><td>% que dice «me ha descubierto una opción que no conocía»</td><td class="num">≥ 40 %</td></tr>
+              <tr><td><b>Claridad</b></td><td>Preguntas que confunden a dos o más personas en las pruebas</td><td class="num">0</td></tr>
+              <tr><td><b>Casos de prueba</b></td><td>Personas ficticias con el resultado esperado en su top 3</td><td class="num">8 de 10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Los objetivos son orientativos. Con estos datos ajustamos los pesos: es la misma idea con la que se entrena un modelo de IA (cambiar parámetros para equivocarse menos), pero hecha a mano y explicada.</p>
+      </div>
+    </section>
+
+    <!-- ================= BASE DE DATOS ================= -->
+    <section class="sec" id="datos" aria-labelledby="t-datos">
+      <div class="sec-head">
+        <p class="eyebrow">Base de datos de estudios · Fase 4</p>
+        <h2 id="t-datos">Cada dato, con su fuente</h2>
+        <p class="lead">La base de datos convierte «Ingeniería» en «Ingeniería Informática, UPC, pública, nota de corte 2026: 10,008». Se hace en Google Sheets: una fila por estudio y centro.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Campo</th><th>Ejemplo</th><th>De dónde sale</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">id</td><td>G-011</td><td>Lo ponemos nosotros</td></tr>
+            <tr><td class="mono">nombre</td><td>Enfermería (Infermeria)</td><td>Canal Universitats · Tria educativa</td></tr>
+            <tr><td class="mono">tipo</td><td>Grado · CFGS · CFGM · Bachillerato</td><td>—</td></tr>
+            <tr><td class="mono">rama</td><td>Ciencias de la Salud · Sanidad (FP)</td><td>Canal Universitats · Tria educativa</td></tr>
+            <tr><td class="mono">centro</td><td>UB · Campus Clínic</td><td>Canal Universitats · Preinscripció</td></tr>
+            <tr><td class="mono">titularidad</td><td>pública</td><td>Web del centro</td></tr>
+            <tr><td class="mono">municipio</td><td>Barcelona</td><td>Canal Universitats</td></tr>
+            <tr><td class="mono">nota_corte</td><td>11,404 (2026, 1ª asignación)</td><td>Canal Universitats: notas de corte</td></tr>
+            <tr><td class="mono">plazas</td><td>opcional</td><td>Canal Universitats</td></tr>
+            <tr><td class="mono">duracion</td><td>4 años</td><td>Web del centro</td></tr>
+            <tr><td class="mono">camino</td><td>Bachillerato de Ciencias y Tecnología</td><td>Tablas de ponderaciones</td></tr>
+            <tr><td class="mono">ponderan</td><td>Biología, Química…</td><td>Tablas de ponderaciones de la PAU</td></tr>
+            <tr><td class="mono">R I A S E C</td><td>3 · 3 · 1 · 5 · 1 · 3</td><td>Nosotros: 2–3 personas puntúan y hacemos la media</td></tr>
+            <tr><td class="mono">sueldo</td><td>2.742 € brutos/mes (media de Salud, 2026)</td><td>AQU Catalunya: encuesta de inserción laboral</td></tr>
+            <tr><td class="mono">salidas</td><td>Enfermero/a de hospital, de atención primaria o escolar</td><td>Web del centro · Tria educativa</td></tr>
+            <tr><td class="mono">fuente</td><td>enlace + fecha de consulta</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid2">
+        <div class="card stack">
+          <h3>Trucos para que salga bien</h3>
+          <ul>
+            <li>Un <strong>5,000</strong> de nota de corte significa que entró todo el mundo que tenía el acceso aprobado. No es un error.</li>
+            <li>Las notas de corte cambian cada año y se publican en julio. Guardad siempre el año.</li>
+            <li>Una fila por estudio y centro: Enfermería en la UB y en la UAB son dos filas.</li>
+            <li>Desplegables para tipo, rama y titularidad (Datos → Validación de datos): así no se mezclan «pública», «Publica» y «PÚBLICA».</li>
+          </ul>
+        </div>
+        <div class="card stack">
+          <h3>Cómo decidimos el perfil de cada estudio</h3>
+          <p>Dos o tres personas puntúan de 0 a 5 cada dimensión, por separado y sin mirar lo que ha puesto el resto. Después se hace la media. Si alguien se aleja 2 puntos o más, se discute y se decide juntos.</p>
+          <p class="muted small">Es un método de «jueces independientes», el mismo que se usa en investigación para reducir el sesgo de una sola persona. Como referencia, las profesiones de O*NET tienen su código RIASEC.</p>
+          <p><mark>Regla de oro: si un dato no tiene fuente, no entra.</mark></p>
+        </div>
+      </div>
+
+      <div class="stack" id="salidas">
+        <h3>Salidas laborales y sueldos de referencia</h3>
+        <p>Así quedará esta parte de la base de datos para los 26 estudios del simulador. Los sueldos son datos oficiales publicados. Si no hay dato de una carrera concreta, ponemos el de su rama.</p>
+        <figure class="card stack" style="margin:0">
+          <h4>Sueldo medio de los graduados universitarios por rama</h4>
+          <p class="muted small">Euros brutos al mes · jornada completa · 3–4 años después de acabar · AQU Catalunya, encuesta de 2026</p>
+          <div class="bars" role="img" aria-label="Ingenierías 2.908 euros, Salud 2.742, Ciencias 2.520, Sociales entre 2.019 y 2.925, Humanidades unos 2.100">
+            <div class="bar-row" title="Ingenierías: 2.908 € brutos al mes"><span class="bl">Ingenierías</span><span class="bt"><i style="width:72.7%"></i></span><span class="bv">2.908 €</span></div>
+            <div class="bar-row" title="Salud: 2.742 € brutos al mes"><span class="bl">Salud</span><span class="bt"><i style="width:68.55%"></i></span><span class="bv">2.742 €</span></div>
+            <div class="bar-row" title="Ciencias: 2.520 € brutos al mes"><span class="bl">Ciencias</span><span class="bt"><i style="width:63%"></i></span><span class="bv">2.520 €</span></div>
+            <div class="bar-row" title="Sociales: de 2.019 € a 2.925 € según la carrera"><span class="bl">Sociales</span><span class="bt"><i class="range" style="left:50.475%;width:22.65%"></i></span><span class="bv">2.019–2.925 €</span></div>
+            <div class="bar-row" title="Humanidades: unos 2.100 € brutos al mes"><span class="bl">Humanidades</span><span class="bt"><i style="width:52.5%"></i></span><span class="bv">≈ 2.100 €</span></div>
+            <div class="bar-axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span class="t-mid" style="left:25%">1.000</span><span style="left:50%">2.000</span><span class="t-mid" style="left:75%">3.000</span><span style="left:100%">4.000 €</span></span><span></span></div>
+          </div>
+          <figcaption class="small" style="color:var(--ink-2)">El más alto de todo el sistema es <b>Medicina y Odontología, 3.784 €</b>; el más bajo, <b>Historia, 1.920 €</b>. De Sociales solo se ha publicado el rango: de Pedagogía (2.019 €) a Economía (2.925 €). Para Humanidades, las cifras publicadas van de 2.080 € a unos 2.130 €.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table class="jobs-table">
+            <thead><tr><th>Estudio</th><th>Salidas de ejemplo</th><th>Sueldo de referencia</th></tr></thead>
+            <tbody id="jobsBody"></tbody>
+          </table>
+        </div>
+        <div class="grid2">
+          <div class="note"><span class="ico">i</span><p><strong>Bruto y neto.</strong> Las carreras dan el sueldo <b>bruto</b> (antes de impuestos y Seguridad Social) a los 3–4 años; la FP da el <b>neto</b> (lo que llega a la cuenta) durante el primer año. Con estos sueldos, el neto suele ser entre un 70 % y un 80 % del bruto.</p></div>
+          <div class="note"><span class="ico">i</span><p><strong>En la Fase 4</strong> buscaremos el dato de cada carrera y universidad en EUC Dades (AQU) y el de cada ciclo en el estudio de inserción de la FP, siempre con su fuente y su año.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLAUDE ================= -->
+    <section class="sec" id="claude" aria-labelledby="t-claude">
+      <div class="sec-head">
+        <p class="eyebrow">Sesiones con Claude · Fases 3, 5 y 6</p>
+        <h2 id="t-claude">Treinta minutos bien aprovechados</h2>
+        <p class="lead">Claude construye la web a partir de lo que preparamos. Cuanto más claro llegue el encargo, más avanza cada sesión.</p>
+      </div>
+      <div class="note warn">
+        <span class="ico">!</span>
+        <p><strong>Claude pide ser mayor de 18 años.</strong> Las sesiones se hacen desde la cuenta del profe o de otro adulto responsable, con esa persona presente. Nosotros preparamos el contenido y decidimos qué pedir.</p>
+      </div>
+      <div class="grid3">
+        <div class="card stack">
+          <h3>Antes</h3>
+          <ul>
+            <li>El encargo escrito en un Doc, no en la cabeza.</li>
+            <li>Un solo objetivo por sesión.</li>
+            <li>El contenido (preguntas, datos o algoritmo) ya terminado.</li>
+          </ul>
+        </div>
+        <div class="card stack">
+          <h3>Durante</h3>
+          <ul>
+            <li>Empezar pegando el documento de contexto.</li>
+            <li>Pedir cambios concretos: «añade estas 10 preguntas», no «mejóralo».</li>
+            <li>Probar la web antes de pedir lo siguiente.</li>
+          </ul>
+        </div>
+        <div class="card stack">
+          <h3>Después</h3>
+          <ul>
+            <li>Guardar el enlace y una copia del archivo en el Drive con versión y fecha: <code>web-v1.2-2027-01-18.html</code>.</li>
+            <li>Apuntar en el diario qué se pidió y qué salió.</li>
+            <li>Si la sesión se queda corta, se parte en dos semanas. La de meter la base de datos es la más pesada.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="copybox-h">
+          <b>Encargos listos para copiar</b>
+          <div class="row" style="gap:8px">
+            <div class="seg" role="group" aria-label="Elegir encargo" id="promptSeg" style="flex-wrap:wrap;border-radius:14px"></div>
+            <button class="btn sm" type="button" data-copy="promptText">Copiar</button>
+          </div>
+        </div>
+        <pre id="promptText"></pre>
+      </div>
+    </section>
+
+    <!-- ================= HORIZONTE ================= -->
+    <section class="sec" id="horizonte" aria-labelledby="t-hor">
+      <div class="sec-head">
+        <p class="eyebrow">Horizonte · después del lanzamiento</p>
+        <h2 id="t-hor">De 1º de ESO a Bachillerato, y a otros institutos de Barcelona</h2>
+        <p class="lead">El objetivo lejano. Lo tenemos en cuenta desde el principio para no tener que rehacerlo todo después.</p>
+      </div>
+      <div class="levels">
+        <div class="level"><span class="chip">1º–2º ESO</span><b>Descubrir</b><p>Versión corta y visual, de unas 15 preguntas. Resultado: el perfil y «mundos profesionales» para explorar. Sin notas de corte.</p></div>
+        <div class="level"><span class="chip">3º ESO</span><b>Elegir optativas</b><p>El perfil y las optativas de 4º que encajan, con una primera mirada a Bachillerato y FP.</p></div>
+        <div class="level cur"><span class="chip pen">4º ESO · este curso</span><b>Decidir el camino</b><p>Modalidad de Bachillerato o ciclo de grado medio, y a qué estudios lleva cada camino. Es la v1.</p></div>
+        <div class="level"><span class="chip">Bachillerato</span><b>Elegir estudios</b><p>Grados, universidades, notas de corte, ponderaciones de la PAU y ciclos de grado superior como alternativa.</p></div>
+      </div>
+      <div class="note">
+        <span class="ico">i</span>
+        <p><strong>La clave técnica:</strong> el perfil RIASEC sirve para todos los cursos. Lo que cambia es el catálogo de resultados y el tono de las preguntas. Por eso la web tendrá un selector de curso al entrar.</p>
+      </div>
+      <div class="grid2">
+        <div class="card stack">
+          <h3>Cómo llegar a otros centros</h3>
+          <ol>
+            <li><strong>Validar aquí primero:</strong> las métricas de la Fase 6 y el informe son nuestro aval.</li>
+            <li><strong>Versión plantilla:</strong> nombre y logo del centro configurables, en catalán y castellano.</li>
+            <li><strong>Kit para centros:</strong> la web, una guía de una página para Orientación y el informe.</li>
+            <li><strong>Contacto:</strong> a través de nuestro Departamento de Orientación, que habla con los de otros institutos, y de los contactos del curso de la UPF.</li>
+            <li><strong>Medir sin datos personales:</strong> cuántos centros la usan y qué valoración le dan.</li>
+          </ol>
+        </div>
+        <div class="card stack">
+          <h3>El relevo</h3>
+          <p>Cuando pasemos a Bachillerato, formamos a un equipo de 3º para que mantenga la web. Cada julio salen las nuevas notas de corte: actualizarlas será la tarea anual del club.</p>
+          <p class="muted small">Un proyecto que sobrevive a sus fundadores es lo que más impresiona a un centro, y lo que más ayuda a los que vienen detrás.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RECURSOS ================= -->
+    <section class="sec" id="recursos" aria-labelledby="t-rec">
+      <div class="sec-head">
+        <p class="eyebrow">Recursos y fuentes</p>
+        <h2 id="t-rec">Dónde buscar cada cosa</h2>
+      </div>
+      <div class="links">
+        <div class="card">
+          <h3>Datos oficiales</h3>
+          <ul>
+            <li><a href="https://universitats.gencat.cat/ca/preinscripcions/notes-tall/" target="_blank" rel="noopener">Canal Universitats · Notas de corte</a><span>Las notas de corte de todos los grados de Cataluña. Las del simulador salen de aquí.</span></li>
+            <li><a href="https://accesuniversitat.gencat.cat/" target="_blank" rel="noopener">Accés a la Universitat</a><span>Portal oficial de la PAU, la preinscripción y las asignaciones.</span></li>
+            <li><a href="https://triaeducativa.gencat.cat/ca/" target="_blank" rel="noopener">Tria educativa</a><span>Qué se puede estudiar después de la ESO: Bachillerato y FP.</span></li>
+            <li><a href="https://preinscripcio.gencat.cat/ca/" target="_blank" rel="noopener">Preinscripció</a><span>Oferta de centros de Bachillerato y FP, y buscador de centros.</span></li>
+            <li><a href="https://www.aqu.cat/" target="_blank" rel="noopener">AQU Catalunya</a><span>Estudios de inserción laboral: trabajo y sueldo de los titulados de cada rama.</span></li>
+            <li><a href="https://educacio.gencat.cat/ca/departament/estadistiques/insercio-laboral/" target="_blank" rel="noopener">Inserción laboral de la FP</a><span>Trabajo y sueldo de quienes acaban un ciclo en Cataluña (Departament d'Educació i FP).</span></li>
+            <li><a href="https://www.ciencia.gob.es/qedu.html" target="_blank" rel="noopener">QEDU (Ministerio)</a><span>Grados de toda España: notas de corte, precios e inserción laboral.</span></li>
+          </ul>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <h3>Orientación y RIASEC</h3>
+            <ul>
+              <li><a href="https://www.onetcenter.org/IP.html" target="_blank" rel="noopener">O*NET Interest Profiler</a><span>El test RIASEC de referencia, en inglés. Para inspirarnos, no para copiar.</span></li>
+              <li><a href="https://www.mynextmove.org/" target="_blank" rel="noopener">My Next Move</a><span>Profesiones con su código RIASEC, en inglés.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Herramientas</h3>
+            <ul>
+              <li><a href="https://docs.google.com/forms/" target="_blank" rel="noopener">Google Forms</a><span>La encuesta.</span></li>
+              <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a><span>Python en el navegador para el análisis.</span></li>
+              <li><a href="https://www.datawrapper.de/" target="_blank" rel="noopener">Datawrapper</a><span>Gráficos para el informe.</span></li>
+              <li><a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a><span>Póster e infografía.</span></li>
+              <li><a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a><span>Construir la web, con la cuenta del profe.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSARIO ================= -->
+    <section class="sec" id="glosario" aria-labelledby="t-glo">
+      <div class="sec-head">
+        <p class="eyebrow">Glosario</p>
+        <h2 id="t-glo">Las palabras del proyecto</h2>
+      </div>
+      <label class="sr" for="glossSearch">Buscar en el glosario</label>
+      <input class="search" type="search" id="glossSearch" placeholder="Buscar: correlación, nota de corte, sesgo…" autocomplete="off">
+      <dl class="gloss" id="gloss"></dl>
+      <p class="muted small" id="glossEmpty" hidden>No hay ninguna palabra con eso. Prueba con otra.</p>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="sec" id="faq" aria-labelledby="t-faq">
+      <div class="sec-head">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="t-faq">Las dudas que seguro que salen</h2>
+      </div>
+      <div>
+        <details class="faq"><summary>¿Hace falta saber programar?</summary><div><p>No. La web la construye Claude a partir de lo que preparamos. Lo importante es pensar bien, investigar y revisar. Quien quiera aprenderá algo de Sheets y de Python por el camino.</p></div></details>
+        <details class="faq"><summary>¿Cuánto tiempo me va a quitar?</summary><div><p>Los 30 minutos del patio un día a la semana y, algunas semanas, 10–15 minutos en casa para una tarea pequeña.</p></div></details>
+        <details class="faq"><summary>¿Qué pasa si una semana no puedo venir?</summary><div><p>Avisas en el grupo. Todo está en el Drive y en el diario, así que te pones al día en cinco minutos.</p></div></details>
+        <details class="faq"><summary>¿Por qué no empezamos directamente con la web?</summary><div><p>Porque una web basada en datos reales funciona mejor y es mucho más creíble ante dirección. Además, la encuesta nos da el informe, que ya es un resultado por sí solo.</p></div></details>
+        <details class="faq"><summary>¿La web va a guardar datos de los alumnos?</summary><div><p>No. Todo se calcula en el navegador y no se envía a ningún sitio. Solo el formulario de satisfacción de la Fase 6 recoge opiniones, y es anónimo.</p></div></details>
+        <details class="faq"><summary>¿Una IA va a decidir el futuro de alguien?</summary><div><p>No. La web orienta: recomienda, explica y enseña caminos. La decisión es del estudiante, con su familia y el Departamento de Orientación.</p></div></details>
+        <details class="faq"><summary>¿Por qué no usamos Claude con nuestras propias cuentas?</summary><div><p>Porque sus condiciones piden ser mayor de edad. Por eso las sesiones se hacen con la cuenta de un profe o de otro adulto responsable.</p></div></details>
+        <details class="faq"><summary>¿Qué ganamos nosotros?</summary><div><p>Experiencia real en análisis de datos e IA, un informe de investigación firmado por el club, un proyecto que podemos enseñar (y la base de un posible Treball de Recerca) y, sobre todo, ayudar a los que vienen detrás.</p></div></details>
+        <details class="faq"><summary>¿Y si no da tiempo a todo?</summary><div><p>Cada fase deja algo útil. Aunque la web no se acabara este curso, el informe y la base de datos ya son resultados que se pueden presentar. Y hay dos semanas de colchón en marzo.</p></div></details>
+      </div>
+      <footer class="foot">
+        <p>Guía del Club de IA y Análisis de Datos · Proyecto Orientador Vocacional · versión 1 · 28 de septiembre de 2026</p>
+        <p>Notas de corte del simulador: Generalitat de Catalunya, Canal Universitats, 1ª asignación de junio de 2026. Sueldos: AQU Catalunya (encuesta de inserción laboral 2026) y Departament d'Educació i FP (inserción laboral de la FP 2024). Perfiles RIASEC e índice de sueldo del simulador: estimaciones del club.</p>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+};
+const fmt = (x, d = 1) => Number(x).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ---------- Tema ---------- */
+const root = document.documentElement;
+const savedTheme = store.get('ov-theme');
+if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
+const isDark = () => {
+  const t = root.getAttribute('data-theme');
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+};
+$('#themeBtn').addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  store.set('ov-theme', next);
+});
+
+/* ---------- Índice activo ---------- */
+const sections = $$('main section.sec[id]');
+const tocLinks = $$('#toc a');
+const chipnav = $('#chipnav');
+const chipLinks = $$('#chipnav a');
+let activeId = '';
+const setActive = id => {
+  tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  chipLinks.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('active', on);
+    if (on && chipnav.scrollWidth > chipnav.clientWidth) {
+      chipnav.scrollTo({ left: a.offsetLeft - chipnav.clientWidth / 2 + a.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  });
+};
+let ticking = false;
+const onScroll = () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    let cur = sections[0].id;
+    for (const s of sections) if (s.getBoundingClientRect().top <= 140) cur = s.id;
+    if (cur !== activeId) { activeId = cur; setActive(cur); }
+  });
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- Lista de la Semana 0 ---------- */
+const s0 = $('.checklist[data-list="s0"]');
+if (s0) {
+  const key = 'ov-check-s0';
+  let state = {};
+  try { state = JSON.parse(store.get(key) || '{}') || {}; } catch (e) { state = {}; }
+  const boxes = $$('input[type=checkbox]', s0);
+  const update = () => {
+    const done = boxes.filter(b => b.checked).length;
+    $('#s0count').textContent = done + ' de ' + boxes.length;
+    $('#s0bar').style.width = (100 * done / boxes.length) + '%';
+  };
+  boxes.forEach(b => {
+    if (state[b.id]) b.checked = true;
+    b.addEventListener('change', () => { state[b.id] = b.checked; store.set(key, JSON.stringify(state)); update(); });
+  });
+  update();
+}
+
+/* ---------- Copiar ---------- */
+const flash = (btn, text) => {
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = text;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 1800);
+};
+const legacyCopy = text => {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+};
+const selectText = el => {
+  if (el.hidden) return;
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  const src = document.getElementById(btn.dataset.copy);
+  if (!src) return;
+  const text = src.textContent;
+  const fallback = () => {
+    if (legacyCopy(text)) flash(btn, 'Copiado ✓');
+    else { selectText(src); flash(btn, 'Selecciona y copia'); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => flash(btn, 'Copiado ✓'), fallback);
+  } else fallback();
+});
+
+/* ---------- Guion para el profe ---------- */
+const GUION = {
+  es: `Hola, [nombre del profe]:
+
+Somos [nombres], de 4º, y hemos creado un club de IA y análisis de datos. Nos quedamos un día a la semana en el aula a la hora del patio.
+
+Nuestro proyecto es una web de orientación vocacional basada en datos reales:
+1. Primero haremos una encuesta anónima a 4º de ESO (por el Classroom de Orientación) y escribiremos un pequeño informe de investigación con los resultados y gráficos.
+2. Con esos datos diseñaremos un cuestionario y un algoritmo que recomiende Bachillerato, FP o carreras, con notas de corte reales.
+3. La idea es presentarla al equipo directivo para subirla al Classroom de Orientación y, más adelante, si funciona, compartirla con otros institutos de Barcelona.
+
+Queríamos preguntarte:
+- ¿Cuándo podríamos presentarte el proyecto con más calma? Son unos 10 minutos.
+- ¿Nos podrías ayudar a que desbloqueen en los Chromebooks algunas webs que necesitamos? Tenemos la lista preparada.
+- ¿Te gustaría ser nuestra persona de referencia en el club? Por ejemplo, las sesiones con Claude (una IA) tendrían que hacerse con la cuenta de un adulto, porque pide ser mayor de edad.
+
+¡Muchas gracias!`,
+  ca: `Hola, [nom del professor o professora]:
+
+Som [noms], de 4t, i hem creat un club d'IA i anàlisi de dades. Ens quedem un dia a la setmana a l'aula a l'hora del pati.
+
+El nostre projecte és una web d'orientació vocacional basada en dades reals:
+1. Primer farem una enquesta anònima a 4t d'ESO (pel Classroom d'Orientació) i escriurem un petit informe de recerca amb els resultats i gràfics.
+2. Amb aquestes dades dissenyarem un qüestionari i un algorisme que recomani batxillerat, FP o graus universitaris, amb notes de tall reals.
+3. La idea és presentar-la a l'equip directiu per penjar-la al Classroom d'Orientació i, més endavant, si funciona, compartir-la amb altres instituts de Barcelona.
+
+Et volíem preguntar:
+- Quan et podríem presentar el projecte amb més calma? Són uns 10 minuts.
+- Ens podries ajudar perquè ens desbloquegin als Chromebooks algunes webs que necessitem? Tenim la llista preparada.
+- T'agradaria ser la nostra persona de referència al club? Per exemple, les sessions amb Claude (una IA) s'haurien de fer amb el compte d'un adult, perquè demana ser major d'edat.
+
+Moltes gràcies!`
+};
+const guionBtns = $$('#guionBox .seg button');
+const setGuion = lang => {
+  $('#guionText').textContent = GUION[lang];
+  guionBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+};
+guionBtns.forEach(b => b.addEventListener('click', () => setGuion(b.dataset.lang)));
+setGuion('es');
+
+/* ---------- Calendario y semana de hoy ---------- */
+const calRows = $$('#calBody tr');
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const parseDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+let nowRow = null;
+calRows.forEach(r => {
+  const start = parseDate(r.dataset.start);
+  const end = new Date(start); end.setDate(end.getDate() + Number(r.dataset.days || 7));
+  r._end = end;
+  if (today >= start && today < end) { nowRow = r; r.classList.add('is-now'); }
+});
+const firstStart = parseDate(calRows[0].dataset.start);
+const lastEnd = calRows[calRows.length - 1]._end;
+const calNow = $('#calNow');
+if (nowRow) calNow.textContent = 'Hoy es ' + today.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) + '. Según el calendario toca: ' + nowRow.cells[2].textContent + '.';
+else if (today < firstStart) calNow.textContent = 'El calendario empieza el 28 de septiembre de 2026.';
+else calNow.textContent = 'El calendario de este curso ha terminado: siguiente parada, el Horizonte.';
+const nowEyebrow = $('#nowEyebrow'), nowText = $('#nowText'), nowLink = $('#nowLink');
+if (nowRow && nowRow !== calRows[0]) {
+  const wk = nowRow.cells[0].textContent.trim();
+  nowEyebrow.textContent = (wk !== '—' ? wk + ' · ' : '') + nowRow.cells[1].textContent + ' · según el calendario';
+  nowText.textContent = nowRow.cells[2].textContent;
+  nowLink.textContent = 'Ver el calendario →';
+  nowLink.setAttribute('href', '#calendario');
+} else if (!nowRow && today >= lastEnd) {
+  nowEyebrow.textContent = 'Curso 2026-27';
+  nowText.textContent = 'La ruta de este curso ha terminado. Siguiente parada: el Horizonte.';
+  nowLink.textContent = 'Ver el Horizonte →';
+  nowLink.setAttribute('href', '#horizonte');
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href="#calendario"]')) { const d = $('#calendario'); if (d) d.open = true; }
+});
+
+/* ---------- Pestañas del kit ---------- */
+const tabs = $$('[role=tab]');
+const selectTab = t => {
+  tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', String(on));
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(n);
+    n.focus();
+  });
+});
+
+/* ---------- Calculadora de muestra ---------- */
+const moeN = $('#moeN'), moeRes = $('#moeRes');
+const calcMoe = () => {
+  const N = Math.floor(Number(moeN.value));
+  let n = Math.floor(Number(moeRes.value));
+  if (!(N >= 2) || !(n >= 1)) {
+    ['#moePart', '#moeMoe', '#moeNeed'].forEach(s => { $(s).textContent = '—'; });
+    $('#moePartD').textContent = '';
+    $('#moeExample').textContent = 'Escribe cuántos alumnos hay en 4º y cuántas respuestas tenéis.';
+    return;
+  }
+  n = Math.min(n, N);
+  const z = 1.96;
+  const e = z * Math.sqrt(0.25 / n) * Math.sqrt((N - n) / (N - 1));
+  const n0 = z * z * 0.25 / 0.0025;
+  const need = Math.min(N, Math.ceil(n0 / (1 + (n0 - 1) / N)));
+  $('#moePart').textContent = fmt(100 * n / N, 0) + ' %';
+  $('#moePartD').textContent = n + ' de ' + N;
+  $('#moeMoe').textContent = '±' + fmt(e * 100, 1) + ' %';
+  $('#moeNeed').textContent = String(need);
+  const lo = Math.max(0, 60 - e * 100), hi = Math.min(100, 60 + e * 100);
+  $('#moeExample').textContent = n >= N
+    ? 'Ha respondido todo 4º: los porcentajes son exactos.'
+    : 'Si el 60 % responde que duda, en todo 4º el valor real estará casi seguro entre el ' + fmt(lo, 0) + ' % y el ' + fmt(hi, 0) + ' %.';
+};
+moeN.addEventListener('input', calcMoe);
+moeRes.addEventListener('input', calcMoe);
+calcMoe();
+
+/* ---------- Hexágonos ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const DIMS = [
+  { k: 'R', n: 'Hacer', hint: 'manos, máquinas, deporte' },
+  { k: 'I', n: 'Investigar', hint: 'ciencia, experimentar' },
+  { k: 'A', n: 'Crear', hint: 'diseño, arte, escribir' },
+  { k: 'S', n: 'Ayudar', hint: 'enseñar, cuidar' },
+  { k: 'E', n: 'Emprender', hint: 'liderar, convencer' },
+  { k: 'C', n: 'Organizar', hint: 'datos, orden, planificar' }
+];
+const ang = i => (-90 + i * 60) * Math.PI / 180;
+const pt = (i, r) => [r * Math.cos(ang(i)), r * Math.sin(ang(i))];
+const polyPts = (vals, R) => vals.map((v, i) => pt(i, Math.max(0.02, v) * R).map(n => n.toFixed(1)).join(',')).join(' ');
+const svgEl = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const drawHexBase = (g, R, labelR, withNames, cls) => {
+  [1 / 3, 2 / 3, 1].forEach(f => svgEl('polygon', { points: polyPts([f, f, f, f, f, f], R), class: cls.grid }, g));
+  for (let i = 0; i < 6; i++) {
+    const [x, y] = pt(i, R);
+    svgEl('line', { x1: 0, y1: 0, x2: x.toFixed(1), y2: y.toFixed(1), class: cls.axis }, g);
+  }
+  for (let i = 0; i < 6; i++) {
+    const [x, y] = pt(i, labelR);
+    svgEl('text', { x: x.toFixed(1), y: (y + 5).toFixed(1), 'text-anchor': 'middle', class: cls.lbl }, g).textContent = DIMS[i].k;
+    if (withNames) {
+      const dy = (i === 0 || i === 1 || i === 5) ? -15 : 19;
+      svgEl('text', { x: x.toFixed(1), y: (y + dy).toFixed(1), 'text-anchor': 'middle', class: cls.sub }, g).textContent = DIMS[i].n;
+    }
+  }
+};
+
+/* Portada: perfil de ejemplo que cambia */
+const heroR = 100;
+drawHexBase($('#heroHexGrid'), heroR, 118, true, { grid: 'hex-grid', axis: 'hex-axis', lbl: 'hex-lbl', sub: 'hex-sub' });
+const heroShapes = [
+  { code: 'I·S·C', v: [0.35, 0.9, 0.2, 0.85, 0.3, 0.6] },
+  { code: 'A·E·S', v: [0.3, 0.3, 0.95, 0.55, 0.8, 0.2] },
+  { code: 'R·I·C', v: [0.9, 0.75, 0.25, 0.3, 0.35, 0.7] },
+  { code: 'E·C·S', v: [0.2, 0.4, 0.3, 0.55, 0.95, 0.85] }
+];
+const heroShape = $('#heroHexShape');
+const heroCode = $('#heroCode');
+const heroDots = [];
+for (let i = 0; i < 6; i++) heroDots.push(svgEl('circle', { r: 3.5, class: 'hex-dot' }, $('#heroHexDots')));
+const setHero = v => {
+  heroShape.setAttribute('points', polyPts(v, heroR));
+  v.forEach((x, i) => {
+    const [px, py] = pt(i, Math.max(0.02, x) * heroR);
+    heroDots[i].setAttribute('cx', px.toFixed(1));
+    heroDots[i].setAttribute('cy', py.toFixed(1));
+  });
+};
+let heroIdx = 0;
+let heroCur = heroShapes[0].v.slice();
+setHero(heroCur);
+heroCode.textContent = heroShapes[0].code;
+if (!reduceMotion) {
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  setInterval(() => {
+    if (document.hidden) return;
+    const from = heroCur.slice();
+    heroIdx = (heroIdx + 1) % heroShapes.length;
+    const to = heroShapes[heroIdx].v;
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / 900);
+      const k = ease(t);
+      heroCur = from.map((f, i) => f + (to[i] - f) * k);
+      setHero(heroCur);
+      if (t < 1) requestAnimationFrame(step);
+      else heroCode.textContent = heroShapes[heroIdx].code;
+    };
+    requestAnimationFrame(step);
+  }, 3400);
+}
+
+/* ---------- Simulador del algoritmo ---------- */
+const V_CT = 'Bachillerato de Ciencias y Tecnología';
+const V_HCS = 'Bachillerato de Humanidades y Ciencias Sociales';
+const V_ART = 'Bachillerato de Artes';
+const V_GM = 'directo desde 4º a un ciclo de grado medio';
+const V_GS = 'Bachillerato o grado medio, y después grado superior';
+/* p = perfil R, I, A, S, E, C (0–5, estimación del club) · s = índice de sueldo 1–5 (estimación) · corte = nota de corte 2026, 1ª asignación (Canal Universitats) */
+const ESTUDIOS = [
+  { n: 'Medicina', c: 'UB · Campus Clínic', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 12.685, p: [2, 5, 1, 5, 2, 3], s: 5, via: V_CT },
+  { n: 'Enfermería', c: 'UB · Campus Clínic', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 11.404, p: [3, 3, 1, 5, 1, 3], s: 3, via: V_CT },
+  { n: 'Psicología', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 9.660, p: [1, 4, 2, 5, 2, 2], s: 2, via: V_HCS },
+  { n: 'Biotecnología', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 11.446, p: [3, 5, 1, 1, 2, 3], s: 3, via: V_CT },
+  { n: 'Física', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 11.610, p: [3, 5, 1, 1, 1, 3], s: 4, via: V_CT },
+  { n: 'Veterinaria', c: 'UAB', city: 'Cerdanyola del Vallès', tipo: 'grado', pub: true, near: true, corte: 11.822, p: [4, 5, 1, 4, 1, 2], s: 2, via: V_CT },
+  { n: 'Ciencias Ambientales', c: 'UdG', city: 'Girona', tipo: 'grado', pub: true, near: false, corte: 6.988, p: [4, 4, 1, 3, 1, 2], s: 2, via: V_CT },
+  { n: 'Ingeniería Informática', c: 'UPC', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.008, p: [3, 4, 2, 1, 2, 4], s: 5, via: V_CT },
+  { n: 'Ciencia e Ingeniería de Datos', c: 'UPC', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 12.006, p: [1, 5, 1, 1, 2, 5], s: 5, via: V_CT },
+  { n: 'Arquitectura', c: 'UPC', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 9.838, p: [4, 3, 5, 1, 2, 3], s: 3, via: V_CT },
+  { n: 'Ciencias de la Actividad Física y del Deporte', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.135, p: [5, 2, 1, 4, 3, 1], s: 2, via: V_CT },
+  { n: 'Administración y Dirección de Empresas', c: 'UPF', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.906, p: [1, 2, 1, 2, 5, 5], s: 4, via: V_HCS },
+  { n: 'Derecho', c: 'UPF', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.920, p: [1, 3, 2, 3, 4, 4], s: 4, via: V_HCS },
+  { n: 'Periodismo', c: 'UPF', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.800, p: [1, 3, 4, 3, 4, 2], s: 2, via: V_HCS },
+  { n: 'Comunicación Audiovisual', c: 'UPF', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 11.670, p: [3, 2, 5, 2, 4, 1], s: 2, via: V_HCS },
+  { n: 'Diseño', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 10.536, p: [3, 2, 5, 2, 3, 2], s: 2, via: V_ART },
+  { n: 'Diseño e Innovación', c: 'ELISAVA, centro privado adscrito a la UVic-UCC', city: 'Barcelona', tipo: 'grado', pub: false, near: true, corte: 5.000, p: [3, 2, 5, 1, 4, 2], s: 2, via: V_ART },
+  { n: 'Educación Primaria', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 8.972, p: [2, 2, 3, 5, 3, 2], s: 2, via: V_HCS },
+  { n: 'Educación Social', c: 'UB', city: 'Barcelona', tipo: 'grado', pub: true, near: true, corte: 8.302, p: [1, 2, 2, 5, 3, 2], s: 1, via: V_HCS },
+  { n: 'CFGM Sistemas Microinformáticos y Redes', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [4, 3, 1, 2, 1, 4], s: 2, via: V_GM },
+  { n: 'CFGM Cuidados Auxiliares de Enfermería', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [3, 2, 1, 5, 1, 3], s: 2, via: V_GM },
+  { n: 'CFGM Actividades Comerciales', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [1, 1, 2, 3, 5, 3], s: 2, via: V_GM },
+  { n: 'CFGS Desarrollo de Aplicaciones Web', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [2, 4, 3, 1, 2, 4], s: 3, via: V_GS },
+  { n: 'CFGS Animaciones 3D, Juegos y Entornos Interactivos', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [3, 2, 5, 1, 2, 2], s: 2, via: V_GS },
+  { n: 'CFGS Laboratorio Clínico y Biomédico', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [4, 4, 1, 2, 1, 4], s: 2, via: V_GS },
+  { n: 'CFGS Enseñanza y Animación Sociodeportiva', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [5, 1, 2, 5, 4, 1], s: 1, via: V_GS }
+];
+/* Salidas de ejemplo y sueldo de referencia (datos oficiales publicados) */
+const SUELDO = {
+  med: { t: '3.784 €', d: 'brutos/mes · Medicina y Odontología (AQU 2026)' },
+  fis: { t: '2.710 €', d: 'brutos/mes · Física y Matemáticas (AQU 2026)' },
+  eng: { t: '2.908 €', d: 'brutos/mes · media de Ingenierías (AQU 2026)' },
+  sal: { t: '2.742 €', d: 'brutos/mes · media de Salud (AQU 2026)' },
+  cie: { t: '2.520 €', d: 'brutos/mes · media de Ciencias (AQU 2026)' },
+  soc: { t: '2.019–2.925 €', d: 'brutos/mes · rango de Sociales (AQU 2026)' },
+  hum: { t: '≈ 2.100 €', d: 'brutos/mes · media de Humanidades (AQU 2026)' },
+  gs: { t: 'Menos de 1.500 €', d: 'netos/mes la mayoría, el primer año (FP Cataluña 2024)' },
+  gm: { t: 'Menos de 1.500 €', d: 'netos/mes la mayoría, el primer año (FP Cataluña 2024)' }
+};
+const SALIDAS = {
+  'Medicina': { su: 'med', sal: ['Médico/a de familia', 'Médico/a especialista (tras el MIR)', 'Investigación biomédica'] },
+  'Enfermería': { su: 'sal', sal: ['Enfermero/a de hospital', 'Enfermero/a de atención primaria', 'Enfermero/a escolar o de empresa'] },
+  'Psicología': { su: 'sal', sal: ['Psicólogo/a sanitario/a (con máster o PIR)', 'Psicología educativa', 'Recursos humanos'] },
+  'Biotecnología': { su: 'cie', sal: ['I+D en laboratorio', 'Industria farmacéutica', 'Control de calidad alimentaria'] },
+  'Física': { su: 'fis', sal: ['Investigación', 'Análisis de datos', 'Tecnología y energía'] },
+  'Veterinaria': { su: 'sal', sal: ['Clínica veterinaria', 'Seguridad alimentaria', 'Investigación animal'] },
+  'Ciencias Ambientales': { su: 'cie', sal: ['Técnico/a de medio ambiente', 'Consultoría ambiental', 'Gestión de residuos y energía'] },
+  'Ingeniería Informática': { su: 'eng', sal: ['Desarrollo de software', 'Ciberseguridad', 'Administración de sistemas'] },
+  'Ciencia e Ingeniería de Datos': { su: 'eng', sal: ['Científico/a de datos', 'Ingeniería de IA y aprendizaje automático', 'Análisis de negocio'] },
+  'Arquitectura': { su: 'eng', sal: ['Arquitecto/a (tras el máster habilitante)', 'Urbanismo', 'Rehabilitación y dirección de obra'] },
+  'Ciencias de la Actividad Física y del Deporte': { su: 'sal', sal: ['Entrenador/a o preparador/a físico/a', 'Gestión deportiva', 'Profesor/a de Educación Física (con máster)'] },
+  'Administración y Dirección de Empresas': { su: 'soc', sal: ['Consultoría', 'Finanzas y banca', 'Marketing y dirección comercial'] },
+  'Derecho': { su: 'soc', sal: ['Abogado/a (con máster de acceso)', 'Asesoría jurídica de empresa', 'Oposiciones: juez/a, notario/a…'] },
+  'Periodismo': { su: 'soc', sal: ['Periodista en medios', 'Comunicación corporativa', 'Creación de contenidos'] },
+  'Comunicación Audiovisual': { su: 'soc', sal: ['Producción y realización', 'Guion y montaje', 'Contenidos para plataformas y redes'] },
+  'Diseño': { su: 'hum', sal: ['Diseño gráfico', 'Diseño de producto', 'Diseño UX/UI'] },
+  'Diseño e Innovación': { su: 'hum', sal: ['Diseño de producto', 'Diseño de servicios e innovación', 'Diseño UX/UI'] },
+  'Educación Primaria': { su: 'soc', sal: ['Maestro/a de primaria', 'Maestro/a especialista (inglés, música…)', 'Educación en museos y ocio'] },
+  'Educación Social': { su: 'soc', sal: ['Educador/a social', 'Centros de menores y servicios sociales', 'Proyectos comunitarios'] },
+  'CFGM Sistemas Microinformáticos y Redes': { su: 'gm', sal: ['Técnico/a de soporte informático', 'Instalación de redes', 'Reparación de equipos'] },
+  'CFGM Cuidados Auxiliares de Enfermería': { su: 'gm', sal: ['Técnico/a en cuidados de hospital', 'Residencias', 'Centros de salud'] },
+  'CFGM Actividades Comerciales': { su: 'gm', sal: ['Vendedor/a', 'Encargado/a de tienda', 'Atención al cliente y comercio online'] },
+  'CFGS Desarrollo de Aplicaciones Web': { su: 'gs', sal: ['Desarrollo web front-end', 'Desarrollo back-end', 'Programación de aplicaciones'] },
+  'CFGS Animaciones 3D, Juegos y Entornos Interactivos': { su: 'gs', sal: ['Animador/a 3D', 'Arte para videojuegos', 'Efectos visuales (VFX)'] },
+  'CFGS Laboratorio Clínico y Biomédico': { su: 'gs', sal: ['Laboratorio de hospital', 'Análisis clínicos', 'Banco de sangre e investigación'] },
+  'CFGS Enseñanza y Animación Sociodeportiva': { su: 'gs', sal: ['Monitor/a o coordinador/a deportivo/a', 'Ocio y tiempo libre', 'Hoteles y campamentos'] }
+};
+ESTUDIOS.forEach(e => Object.assign(e, SALIDAS[e.n]));
+const jobsLine = e => '<div class="jobs"><b>Salidas:</b> ' + e.sal.join(' · ') + '<br><b>Sueldo de referencia:</b> ' + SUELDO[e.su].t + ' <span class="muted">' + SUELDO[e.su].d + '</span></div>';
+const jobsBody = $('#jobsBody');
+[['Grados universitarios', 'grado'], ['Formación Profesional', 'fp']].forEach(([title, tipo]) => {
+  const head = document.createElement('tr');
+  head.className = 'group';
+  head.innerHTML = '<th colspan="3" scope="colgroup">' + title + '</th>';
+  jobsBody.appendChild(head);
+  ESTUDIOS.filter(e => e.tipo === tipo).forEach(e => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td><b>' + e.n + '</b><div class="muted small">' + e.c + '</div></td><td>' + e.sal.join(' · ') + '</td><td class="pay"><b>' + SUELDO[e.su].t + '</b><div class="muted small">' + SUELDO[e.su].d.split(' (')[0] + '</div></td>';
+    jobsBody.appendChild(tr);
+  });
+});
+
+const PRESETS = [
+  { id: 'laia', n: 'Laia', d: 'ciencias y cuidar', v: [3, 8, 2, 9, 3, 5], w: 5, nota: 11.5 },
+  { id: 'marc', n: 'Marc', d: 'tecnología', v: [6, 8, 4, 2, 3, 8], w: 8, nota: 10.2 },
+  { id: 'aina', n: 'Aina', d: 'crear y contar', v: [4, 3, 9, 4, 7, 2], w: 3, nota: 9.5 },
+  { id: 'pau', n: 'Pau', d: 'deporte y personas', v: [9, 3, 2, 8, 6, 2], w: 4, nota: 8.0 },
+  { id: 'nora', n: 'Nora', d: 'negocios y leyes', v: [1, 4, 2, 4, 9, 8], w: 9, nota: 11.0 }
+];
+const ADJ = 8; /* ajuste máximo por sueldo, en puntos */
+
+const center = v => { const m = v.reduce((a, b) => a + b, 0) / v.length; return v.map(x => x - m); };
+const vlen = v => Math.sqrt(v.reduce((a, x) => a + x * x, 0));
+const score = (user, e, w) => {
+  const u = center(user), c = center(e.p);
+  const nu = vlen(u), nc = vlen(c);
+  const r = (nu < 1e-9 || nc < 1e-9) ? 0 : u.reduce((a, x, i) => a + x * c[i], 0) / (nu * nc);
+  const base = (r + 1) / 2 * 100;
+  const adj = (w / 10) * ((e.s - 3) / 2) * ADJ;
+  const contrib = u.map((x, i) => (nu && nc) ? x * c[i] / (nu * nc) : 0);
+  return { r, base, adj, total: base + adj, u, c, contrib };
+};
+const semaforo = (e, nota) => {
+  if (e.tipo === 'fp') return { cls: 'neutral', ic: '·', t: 'Acceso por plazas' };
+  if (e.corte <= 5.0001) return { cls: 'good', ic: '✓', t: 'Sin nota de corte' };
+  const d = nota - e.corte;
+  if (d >= 0.5) return { cls: 'good', ic: '✓', t: 'Alcanzable' };
+  if (d >= -0.5) return { cls: 'warn', ic: '≈', t: 'Ajustada' };
+  return { cls: 'serious', ic: '↑', t: 'Reto' };
+};
+const explain = sc => {
+  const idx = [0, 1, 2, 3, 4, 5];
+  const pos = idx.filter(i => sc.u[i] > 0.3 && sc.c[i] > 0.3).sort((a, b) => sc.contrib[b] - sc.contrib[a]).slice(0, 2);
+  const neg = idx.filter(i => sc.c[i] > 0.4 && sc.u[i] < -0.4).sort((a, b) => sc.contrib[a] - sc.contrib[b])[0];
+  let s = pos.length ? 'Encaja por <b>' + pos.map(i => DIMS[i].n).join('</b> y <b>') + '</b>.' : 'Encaja poco con lo que más te gusta.';
+  if (neg !== undefined) s += ' Ojo: pide bastante <b>' + DIMS[neg].n + '</b>, que puntúas bajo.';
+  return s;
+};
+const fmtCorte = c => c.toLocaleString('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const typeLabel = e => (e.tipo === 'grado' ? 'Grado' : (e.n.indexOf('CFGM') === 0 ? 'FP · grado medio' : 'FP · grado superior'));
+const shownPct = t => Math.max(1, Math.min(99, Math.round(t)));
+
+const sliderBox = $('#sliders');
+const sliders = DIMS.map((d, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'slider';
+  wrap.innerHTML = '<div class="top"><label for="sl' + i + '">' + d.n + ' <small>' + d.k + ' · ' + d.hint + '</small></label><output id="sl' + i + 'o" for="sl' + i + '">5</output></div><input type="range" id="sl' + i + '" min="0" max="10" step="1" value="5">';
+  sliderBox.appendChild(wrap);
+  return wrap.querySelector('input');
+});
+const wSueldo = $('#wSueldo'), notaEl = $('#nota');
+const presetBox = $('#presets');
+const markPreset = id => $$('button', presetBox).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+PRESETS.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.id = p.id;
+  b.setAttribute('aria-pressed', 'false');
+  b.textContent = p.n + ' · ' + p.d;
+  b.addEventListener('click', () => {
+    p.v.forEach((x, i) => { sliders[i].value = x; });
+    wSueldo.value = p.w;
+    notaEl.value = p.nota;
+    markPreset(p.id);
+    render();
+  });
+  presetBox.appendChild(b);
+});
+[...sliders, wSueldo, notaEl].forEach(s => s.addEventListener('input', () => { markPreset(''); render(); }));
+let typeFilter = 'all';
+$$('#fType button').forEach(b => b.addEventListener('click', () => {
+  typeFilter = b.dataset.type;
+  $$('#fType button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render();
+}));
+$('#fPublic').addEventListener('change', () => render());
+$('#fNear').addEventListener('change', () => render());
+
+const radar = $('#radar');
+radar.setAttribute('viewBox', '-110 -108 220 216');
+const RR = 78;
+drawHexBase(svgEl('g', {}, radar), RR, 93, false, { grid: 'r-grid', axis: 'r-grid', lbl: 'r-lbl', sub: 'hex-sub' });
+const radarYou = svgEl('polygon', { class: 'r-you' }, radar);
+const radarTop = svgEl('polygon', { class: 'r-top' }, radar);
+
+const renderCalc = (user, t, w) => {
+  const box = $('#simCalc');
+  if (!t) { box.innerHTML = '<p class="muted" style="margin-top:10px">No hay ningún resultado con estos filtros.</p>'; return; }
+  const sc = t.sc;
+  const nu = vlen(sc.u), nc = vlen(sc.c);
+  const dot = sc.u.reduce((a, x, i) => a + x * sc.c[i], 0);
+  let rows = '';
+  DIMS.forEach((d, i) => {
+    rows += '<tr><td>' + d.k + ' · ' + d.n + '</td><td class="num">' + user[i] + '</td><td class="num">' + fmt(sc.u[i], 2) + '</td><td class="num">' + t.e.p[i] + '</td><td class="num">' + fmt(sc.c[i], 2) + '</td><td class="num">' + fmt(sc.u[i] * sc.c[i], 2) + '</td></tr>';
+  });
+  const capped = sc.total > 99 ? ' (como mucho mostramos 99 %)' : '';
+  box.innerHTML =
+    '<p class="small muted" style="margin-top:10px">Nº 1: <b>' + t.e.n + '</b></p>' +
+    '<div class="table-wrap"><table><thead><tr><th>Dimensión</th><th class="num">Tú</th><th class="num">Tú − media</th><th class="num">Estudio</th><th class="num">Estudio − media</th><th class="num">Producto</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<ol class="small" style="margin-top:12px;display:flex;flex-direction:column;gap:4px">' +
+    '<li>A cada perfil le restamos su media: así cuenta <b>en qué destacas</b>, no si puntúas todo alto o bajo.</li>' +
+    '<li>Suma de productos = <b>' + fmt(dot, 2) + '</b>. Longitud de cada perfil: tú ' + fmt(nu, 2) + ', estudio ' + fmt(nc, 2) + '.</li>' +
+    '<li>Correlación r = ' + fmt(dot, 2) + ' ÷ (' + fmt(nu, 2) + ' × ' + fmt(nc, 2) + ') = <b>' + fmt(sc.r, 2) + '</b></li>' +
+    '<li>Afinidad = (r + 1) ÷ 2 = <b>' + fmt(sc.base, 1) + ' %</b></li>' +
+    '<li>Ajuste por sueldo (te importa ' + w + '/10; sueldo del estudio ' + t.e.s + '/5) = <b>' + (sc.adj < 0 ? '−' : '+') + fmt(Math.abs(sc.adj), 1) + '</b> puntos</li>' +
+    '<li>Total = <b>' + shownPct(sc.total) + ' %</b>' + capped + '</li></ol>';
+};
+
+function render() {
+  const user = sliders.map(s => Number(s.value));
+  sliders.forEach((s, i) => { $('#sl' + i + 'o').textContent = s.value; });
+  const w = Number(wSueldo.value);
+  const nota = Number(notaEl.value);
+  $('#wSueldoOut').textContent = w;
+  $('#notaOut').textContent = fmt(nota, 1) + ' / 14';
+  const onlyPub = $('#fPublic').checked, onlyNear = $('#fNear').checked;
+  const ranked = ESTUDIOS
+    .filter(e => (!onlyPub || e.pub) && (!onlyNear || e.near) && (typeFilter === 'all' || e.tipo === typeFilter))
+    .map(e => ({ e, sc: score(user, e, w) }))
+    .sort((a, b) => b.sc.total - a.sc.total);
+  const top = ranked.slice(0, 5);
+  const flat = vlen(center(user)) < 1;
+  $('#simOut').classList.toggle('flat', flat);
+  const order = user.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  $('#simCode').textContent = flat ? '—' : order.slice(0, 3).map(x => DIMS[x[1]].k).join('·');
+
+  const ol = $('#simResults');
+  ol.innerHTML = '';
+  if (!top.length) {
+    ol.innerHTML = '<li class="res" style="grid-template-columns:minmax(0,1fr)"><p class="muted">Ningún estudio cumple estos filtros. Quita alguno.</p></li>';
+  }
+  top.forEach((t, idx) => {
+    const sem = semaforo(t.e, nota);
+    const pct = shownPct(t.sc.total);
+    const meta = t.e.tipo === 'fp' ? t.e.c + ' · ' + t.e.city + ' y alrededores' : t.e.c + ' · ' + (t.e.pub ? 'pública' : 'privada') + ' · ' + t.e.city;
+    const li = document.createElement('li');
+    li.className = 'res';
+    li.innerHTML =
+      '<span class="rk">' + (idx + 1) + '</span>' +
+      '<div><div class="nm">' + t.e.n + '</div><div class="meta">' + meta + '</div>' +
+      '<div class="tags"><span class="chip">' + typeLabel(t.e) + '</span>' +
+      (t.e.corte ? '<span class="chip">Corte 2026: ' + fmtCorte(t.e.corte) + '</span>' : '') +
+      '<span class="pill ' + sem.cls + '"><i>' + sem.ic + '</i> ' + sem.t + '</span></div>' +
+      '<div class="why">' + explain(t.sc) + ' Camino: ' + t.e.via + '.</div>' + jobsLine(t.e) + '</div>' +
+      '<div class="aff"><span class="pct">' + pct + ' %</span><span class="track" role="img" aria-label="Afinidad ' + pct + ' %"><i style="width:' + pct + '%"></i></span></div>';
+    ol.appendChild(li);
+  });
+
+  const counts = new Map();
+  top.forEach(t => counts.set(t.e.via, (counts.get(t.e.via) || 0) + 1));
+  let best = null, bestN = 0;
+  counts.forEach((n, via) => { if (n > bestN) { best = via; bestN = n; } });
+  const path = $('#simPath');
+  path.hidden = !best;
+  if (best) path.innerHTML = 'Camino que más se repite en tu top 5: <b>' + best + '</b> (' + bestN + ' de ' + top.length + ').';
+
+  radarYou.setAttribute('points', polyPts(user.map(v => v / 10), RR));
+  if (top[0]) {
+    radarTop.setAttribute('points', polyPts(top[0].e.p.map(v => v / 5), RR));
+    radarTop.style.display = '';
+    $('#legTop').textContent = 'Nº 1: ' + top[0].e.n;
+  } else {
+    radarTop.style.display = 'none';
+    $('#legTop').textContent = 'Nº 1';
+  }
+  renderCalc(user, top[0], w);
+}
+$('#presets button').click();
+
+/* ---------- Encargos para Claude ---------- */
+const PROMPTS = [
+  { label: 'Contexto', text: `CONTEXTO DEL PROYECTO
+Somos el Club de IA y Análisis de Datos de 4º de ESO de un instituto de Barcelona. Estamos creando una web de orientación vocacional: el estudiante responde un cuestionario (intereses RIASEC, asignaturas, valores y preferencias) y la web le recomienda estudios (Bachillerato, FP y grados) comparando su perfil con el de cada estudio, con notas de corte reales.
+
+Requisitos: un solo archivo HTML, sin servidor, que funcione en Chromebooks, que no guarde datos personales y que explique cada recomendación.
+
+Estado actual: [qué tenemos ya]
+Objetivo de hoy (solo uno): [objetivo]` },
+  { label: 'Algoritmo', text: `[Pega aquí el contexto]
+
+Te paso nuestras dimensiones, las preguntas y la hoja del algoritmo: [pegar]
+
+El sistema es:
+1. Cada pregunta suma a una dimensión.
+2. El perfil del estudiante se normaliza de 0 a 10.
+3. La afinidad con cada estudio es la correlación entre el perfil del estudiante y el perfil RIASEC del estudio (de 0 a 5), pasada a porcentaje con (r + 1) / 2.
+4. Ajuste por valores de como mucho ±8 puntos.
+5. Semáforo comparando la nota esperada con la nota de corte.
+
+Revisa si tiene fallos o casos raros, propón mejoras y explícalo para que lo entienda alguien de 4º de ESO. Todavía no escribas código.` },
+  { label: 'Sesión A', text: `[Pega aquí el contexto]
+
+Crea la primera versión de la web en un solo archivo HTML:
+- Portada con el nombre del proyecto y un botón para empezar.
+- El cuestionario de abajo, con las preguntas de una en una, barra de progreso y botón para volver atrás.
+- Las respuestas se guardan solo en el navegador.
+- Diseño limpio y legible en un Chromebook.
+Todavía sin resultados.
+
+PREGUNTAS:
+[pegar]` },
+  { label: 'Sesión B', text: `[Pega aquí el contexto]
+
+Añade el cálculo de resultados a la web que ya tenemos (te la pego abajo). El algoritmo es este: [pegar]
+
+Al terminar el cuestionario, muestra el perfil del estudiante en un hexágono RIASEC y el top 5 de estudios con su % de afinidad. No cambies las preguntas ni el diseño.
+
+WEB ACTUAL:
+[pegar]` },
+  { label: 'Sesión C', text: `[Pega aquí el contexto]
+
+Añade nuestra base de datos (en CSV, abajo) a la web. Para cada resultado muestra: centro, pública o privada, municipio, nota de corte con su año, semáforo según la nota esperada, las salidas de ejemplo, el sueldo de referencia, el camino para llegar (Bachillerato o FP) y las dos razones principales de la recomendación. No cambies el algoritmo.
+
+BASE DE DATOS (CSV):
+[pegar]` },
+  { label: 'Sesión D', text: `[Pega aquí el contexto]
+
+Mejora el diseño visual con este estilo: [colores, nombre, logo].
+Añade:
+- Una página «Cómo funciona» que explique el algoritmo.
+- Un aviso de privacidad: no se guarda nada.
+- Un modo «¿y si…?» para mover los pesos y ver cómo cambia el top 5.
+- La versión en catalán.
+No cambies el algoritmo ni los datos.` },
+  { label: 'Arreglos', text: `[Pega aquí el contexto]
+
+Estos son los problemas que encontramos en las pruebas con usuarios:
+1. [problema]
+2. [problema]
+3. [problema]
+
+Arréglalos uno por uno sin cambiar nada más y dime qué has cambiado en cada punto.` },
+  { label: 'Análisis', text: `Te paso las respuestas a la pregunta abierta «¿Qué te gustaría estudiar?». No incluyen datos personales: [pegar]
+
+Agrúpalas en 8–10 categorías, dime en una tabla cuántas hay en cada una y explica el criterio de cada categoría para que podamos revisarlo a mano.` }
+];
+const promptSeg = $('#promptSeg');
+const promptPre = $('#promptText');
+PROMPTS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = p.label;
+  b.setAttribute('aria-pressed', String(i === 0));
+  b.addEventListener('click', () => {
+    promptPre.textContent = p.text;
+    $$('button', promptSeg).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  promptSeg.appendChild(b);
+});
+promptPre.textContent = PROMPTS[0].text;
+
+/* ---------- Glosario ---------- */
+const GLOSS = [
+  ['Afinidad', 'Porcentaje que indica cuánto se parece tu perfil al de un estudio.'],
+  ['Algoritmo', 'Serie de pasos exactos para resolver un problema. El nuestro convierte respuestas en recomendaciones.'],
+  ['Aprendizaje no supervisado', 'Técnica de IA que encuentra grupos en los datos sin que le digamos cuáles son, como k-means.'],
+  ['Caso de prueba', 'Una persona ficticia con el resultado que esperaríamos, para comprobar que el algoritmo funciona.'],
+  ['CFGM y CFGS', 'Ciclos formativos de grado medio (después de la ESO) y de grado superior (después de Bachillerato o de un grado medio).'],
+  ['Clustering (k-means)', 'Algoritmo que agrupa a las personas que se parecen. La k es el número de grupos que le pedimos.'],
+  ['Correlación', 'Número entre −1 y 1 que mide si dos listas de números suben y bajan a la vez. Es nuestra medida de parecido entre perfiles.'],
+  ['Diccionario de datos', 'Documento que explica qué significa cada columna de la hoja de datos.'],
+  ['Escala Likert', 'Escala de respuesta del tipo «1 = nada … 5 = mucho».'],
+  ['Hipótesis', 'Lo que creemos que va a salir, escrito antes de mirar los datos.'],
+  ['IA explicable', 'IA que muestra por qué da cada resultado, en vez de ser una caja negra.'],
+  ['Índice de consistencia', 'Medida de si alguien ha respondido con coherencia o al azar, usando preguntas parecidas.'],
+  ['Inserción laboral', 'Porcentaje de titulados que tienen trabajo al cabo de un tiempo, y en qué condiciones.'],
+  ['Margen de error', 'Cuánto puede separarse un porcentaje de la muestra del de toda la población.'],
+  ['Media, mediana y moda', 'El promedio, el valor que queda en medio y el valor que más se repite.'],
+  ['Muestra y población', 'La población es todo 4º de ESO; la muestra, quienes han respondido la encuesta.'],
+  ['Nota de admisión', 'De 5 a 14: la nota de acceso (60 % Bachillerato + 40 % fase general de la PAU) más hasta 4 puntos por las asignaturas que ponderan.'],
+  ['Nota de corte', 'La nota de admisión de la última persona que entró en un grado. Cambia cada año y se publica en julio.'],
+  ['Normalizar', 'Pasar números a una misma escala, por ejemplo de 0 a 10, para poder compararlos.'],
+  ['Ponderación', 'Lo que multiplica la nota de una asignatura de la PAU según el grado: 0,1 o 0,2.'],
+  ['Prototipo', 'Primera versión sencilla para probar una idea antes de construirla bien.'],
+  ['Prueba piloto', 'Probar la encuesta con pocas personas antes de publicarla.'],
+  ['RIASEC', 'Modelo de Holland con seis tipos de intereses: Hacer, Investigar, Crear, Ayudar, Emprender y Organizar.'],
+  ['Sesgo', 'Error que siempre empuja hacia el mismo lado. Por ejemplo, si solo responden los más motivados (sesgo de autoselección).'],
+  ['Similitud del coseno', 'Mide si dos vectores apuntan en la misma dirección. Con los perfiles centrados, es la correlación.'],
+  ['Sueldo bruto y neto', 'El bruto es lo que cobras antes de impuestos y Seguridad Social; el neto, lo que llega a tu cuenta. Con sueldos como los de la guía, el neto suele ser entre un 70 % y un 80 % del bruto.'],
+  ['Tabla cruzada', 'Tabla que combina dos preguntas para ver si están relacionadas.'],
+  ['Validación', 'Comprobar con datos reales que el algoritmo acierta.'],
+  ['Variable', 'Cada cosa que medimos. Cada pregunta de la encuesta es una variable.'],
+  ['Vector', 'Una lista de números. Tu perfil RIASEC es un vector de seis números.']
+];
+const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const glossEl = $('#gloss');
+GLOSS.slice().sort((a, b) => a[0].localeCompare(b[0], 'es')).forEach(([t, d]) => {
+  const div = document.createElement('div');
+  const dt = document.createElement('dt'); dt.textContent = t;
+  const dd = document.createElement('dd'); dd.textContent = d;
+  div.append(dt, dd);
+  div.dataset.q = plain(t + ' ' + d);
+  glossEl.appendChild(div);
+});
+$('#glossSearch').addEventListener('input', e => {
+  const q = plain(e.target.value.trim());
+  let shown = 0;
+  $$('#gloss > div').forEach(d => { const on = !q || d.dataset.q.includes(q); d.hidden = !on; if (on) shown++; });
+  $('#glossEmpty').hidden = shown > 0;
+});
+})();
+</script>
+</body>
+</html>
