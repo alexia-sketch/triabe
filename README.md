@@ -1,14 +1,15 @@
-# Orientador Vocacional · Guía del club
+# TriaBé · Guía del equipo
 
-Guía del Club de IA y Análisis de Datos para el proyecto **Orientador Vocacional**: una web que ayudará a los estudiantes a decidir qué estudiar, basada en datos reales.
+Guía del equipo **TriaBé** (Institut El Joncar): una web que ayudará a los estudiantes de Cataluña, de 1º de ESO a 2º de Bachillerato, a decidir qué estudiar a partir de datos reales.
 
 La guía incluye:
 
-- La Semana 0 (antes de empezar) y la ruta del proyecto por fases, con calendario.
-- El kit de investigación: encuesta, análisis de datos e informe.
+- Dónde estamos: lo que ya está hecho y los próximos pasos.
+- La ruta por fases, de noviembre a finales de enero, con calendario.
+- El kit de investigación: la encuesta publicada (por secciones según el curso), el análisis de datos y el informe.
 - El algoritmo de recomendación, con un simulador interactivo.
 - La base de datos de estudios, con salidas laborales y sueldos de referencia.
-- Recursos, glosario y preguntas frecuentes.
+- El horizonte (concursos, más de 1.000 usuarios y otros institutos), recursos, glosario y preguntas frecuentes.
 
 Es una sola página (`index.html`) sin servidor ni instalación: se abre en cualquier navegador.
 
