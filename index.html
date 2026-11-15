@@ -464,6 +464,48 @@ footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;co
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* ---------- ayudas de lectura ---------- */
+.guidemap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.gm-group{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.gm-group ol{list-style:none;padding:0;margin:0}
+.gm-group li{max-width:none;margin:0;padding:10px 0;border-top:1px solid var(--rule)}
+.gm-group li:first-child{border-top:0}
+.gm-group a{font:700 1.02rem/1.3 var(--f-display);text-decoration:none}
+.gm-group a:hover{text-decoration:underline}
+.gm-group span{display:block;color:var(--ink-2);font-size:.93rem;line-height:1.45;margin-top:2px}
+.inthis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:6px 0 0;padding:12px 16px;border-left:3px solid var(--pen);background:var(--card);border-radius:0 10px 10px 0;max-width:80ch}
+.inthis dt{font:600 .7rem/1.9 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.inthis dd{margin:0;font-size:.96rem;color:var(--ink-2);line-height:1.5}
+.nextsec{max-width:none;display:flex;justify-content:flex-end;padding-top:4px}
+.minitoc{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:12px 14px;background:var(--paper-2);border-radius:10px}
+.minitoc b{font:600 .72rem/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+.minitoc a{font:600 .85rem/1 var(--f-body);padding:7px 10px;border-radius:999px;background:var(--card);border:1px solid var(--rule);text-decoration:none;color:var(--ink-2)}
+.minitoc a:hover{border-color:var(--pen);color:var(--pen)}
+.process{list-style:none;padding:0;margin:0;counter-reset:pr}
+.process li{max-width:none;margin:0;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--rule)}
+.process li:first-child{border-top:0}
+.process li::before{counter-increment:pr;content:counter(pr);font:800 1.15rem/1.4 var(--f-display);color:var(--pen)}
+.process b{font-family:var(--f-display)}
+.defs{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.defs div{display:flex;flex-direction:column;gap:3px;padding-top:10px;border-top:1px solid var(--rule)}
+.defs dt{font-family:var(--f-display);font-weight:700}
+.defs dd{margin:0;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+.example{max-width:none;border-left:3px solid var(--s2);background:var(--paper-2);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.96rem}
+.example::before{content:"Ejemplo";display:block;font:600 .68rem/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--s2)}
+details.rep{padding:0}
+details.rep summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:14px 20px;list-style:none}
+details.rep summary::-webkit-details-marker{display:none}
+details.rep summary::before{content:"▸";color:var(--pen);font-size:.95rem;display:inline-block;transition:transform .2s}
+details.rep[open] summary::before{transform:rotate(90deg)}
+details.rep summary b{font:700 1.1rem/1.3 var(--f-display)}
+details.rep summary span{font:500 .82rem/1.3 var(--f-mono);color:var(--ink-3)}
+details.rep > .stack{padding:0 20px 18px}
+tr.sprint td{background:var(--good-wash)}
+@media (max-width:760px){
+  .guidemap,.defs{grid-template-columns:minmax(0,1fr)}
+  .inthis{grid-template-columns:minmax(0,1fr);gap:2px}
+  .inthis dd + dt{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -484,6 +526,7 @@ footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;co
   </div>
   <nav class="chipnav" id="chipnav" aria-label="Secciones">
     <a href="#inicio">Inicio</a>
+    <a href="#como-usar">Cómo usarla</a>
     <a href="#idea">La idea</a>
     <a href="#ahora">Dónde estamos</a>
     <a href="#ruta">La ruta</a>
@@ -504,6 +547,7 @@ footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;co
     <p>Índice</p>
     <ol id="toc">
       <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#como-usar">Cómo usar esta guía</a></li>
       <li><a href="#idea">La idea en un minuto</a></li>
       <li><a href="#ahora">Dónde estamos</a></li>
       <li><a href="#ruta">La ruta, fase a fase</a></li>
@@ -550,12 +594,60 @@ footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;co
       </div>
     </section>
 
+    <!-- ================= CÓMO USAR LA GUÍA ================= -->
+    <section class="sec" id="como-usar" aria-labelledby="t-como">
+      <div class="sec-head">
+        <p class="eyebrow">Cómo usar esta guía</p>
+        <h2 id="t-como">Doce secciones en cuatro bloques: ve directo a lo que necesitas</h2>
+        <p class="lead">No hace falta leerla de golpe. Cada sección empieza con un recuadro que dice qué hay dentro y cuándo usarla, y termina con un botón para pasar a la siguiente. El índice de la izquierda (o la barra de arriba en el móvil) te lleva a cualquier sección.</p>
+      </div>
+      <div class="guidemap">
+        <div class="gm-group">
+          <p class="eyebrow">1 · Para entender el proyecto</p>
+          <ol>
+            <li><a href="#idea">La idea en un minuto</a><span>Qué es TriaBé, cómo funciona en cuatro pasos y qué ofrece a cada curso. Léela primero.</span></li>
+            <li><a href="#ahora">Dónde estamos</a><span>Lo que ya está hecho, la lista de próximos pasos y mensajes listos para copiar. Mírala al empezar cada reunión.</span></li>
+          </ol>
+        </div>
+        <div class="gm-group">
+          <p class="eyebrow">2 · Para organizarnos</p>
+          <ol>
+            <li><a href="#ruta">La ruta, fase a fase</a><span>El plano de las 8 fases, el calendario semana a semana y la ficha de cada fase: qué se entrega, con qué y quién.</span></li>
+            <li><a href="#equipo">Piezas, roles y forma de trabajar</a><span>De qué se encarga cada persona, cómo es una reunión y la plantilla del diario.</span></li>
+          </ol>
+        </div>
+        <div class="gm-group">
+          <p class="eyebrow">3 · Para trabajar</p>
+          <ol>
+            <li><a href="#investigacion">Kit de investigación</a><span>La encuesta, cómo analizar los datos paso a paso y cómo escribir el informe científico. Fases 0 y 1.</span></li>
+            <li><a href="#algoritmo">El algoritmo</a><span>Cómo se calcula cada recomendación, con un simulador para probarlo. Fase 3.</span></li>
+            <li><a href="#datos">Base de datos, salidas y sueldos</a><span>Qué datos buscar de cada estudio y dónde, con salidas y sueldos de referencia. Fase 4.</span></li>
+            <li><a href="#claude">Sesiones con Claude</a><span>Cómo preparar cada sesión, un día entero de trabajo en Navidad y encargos listos para copiar. Fase 5.</span></li>
+          </ol>
+        </div>
+        <div class="gm-group">
+          <p class="eyebrow">4 · Para consultar</p>
+          <ol>
+            <li><a href="#horizonte">Horizonte</a><span>Qué viene después de enero: concursos, usuarios y otros institutos.</span></li>
+            <li><a href="#recursos">Recursos y fuentes</a><span>Enlaces a datos oficiales, orientación y herramientas.</span></li>
+            <li><a href="#glosario">Glosario</a><span>Las palabras técnicas explicadas, con buscador.</span></li>
+            <li><a href="#faq">Preguntas frecuentes</a><span>Respuestas cortas a las dudas que siempre salen.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="note">
+        <span class="ico">i</span>
+        <p><strong>Lo que se puede tocar:</strong> los botones <b>Copiar</b> copian el texto del recuadro; las <b>casillas</b> de las listas se guardan en tu navegador; las <b>pestañas</b> (como en el Kit de investigación) cambian de apartado; lo que tiene una flecha <b>▸</b> se despliega; el <b>plano de la ruta</b>, el <b>simulador</b> y la <b>calculadora</b> responden cuando los usas.</p>
+      </div>
+    </section>
+
     <!-- ================= LA IDEA ================= -->
     <section class="sec" id="idea" aria-labelledby="t-idea">
       <div class="sec-head">
         <p class="eyebrow">La idea en un minuto</p>
         <h2 id="t-idea">Una web que ayuda a decidir qué estudiar, basada en datos reales</h2>
         <p class="lead">Un solo enlace, sin instalar nada. El estudiante responde, el algoritmo compara su perfil con estudios reales y la web le explica qué le encaja y por qué.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Los cuatro pasos de la web, un ejemplo de resultado, por qué empezamos por los datos, hacia dónde vamos y qué ofrece TriaBé a cada curso.</dd><dt>Úsala</dt><dd>Para entender el proyecto o explicárselo a alguien en un minuto.</dd></dl>
       </div>
       <ol class="steps">
         <li><b>Responde</b><span>30–40 preguntas sobre intereses, asignaturas, valores y preferencias (unos 10 minutos).</span></li>
@@ -614,6 +706,7 @@ footer.foot{border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;co
         <p class="eyebrow">Dónde estamos · 15 de noviembre de 2026</p>
         <h2 id="t-ahora">La encuesta ya está en marcha: ahora tiene que llegar a todos los cursos</h2>
         <p class="lead">Llevamos 25 respuestas, casi todas de 4º. Para que el informe hable de todo el instituto, esta semana toca conseguir que la publiquen los tutores de 1º, 2º y 3º de ESO y de Bachillerato.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Lo que ya está hecho, los próximos pasos para ir marcando y los mensajes para Orientació y los tutores, listos para copiar.</dd><dt>Úsala</dt><dd>Al empezar cada reunión, para saber qué toca.</dd></dl>
       </div>
 
       <div class="grid2">
@@ -678,7 +771,8 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
       <div class="sec-head">
         <p class="eyebrow">La ruta, fase a fase</p>
         <h2 id="t-ruta">Ocho fases, de noviembre a finales de enero</h2>
-        <p class="lead">La encuesta empezó más tarde de lo previsto, así que varias fases van en paralelo: el algoritmo y la base de datos no esperan a la encuesta. Cada fase termina con un entregable que sirve por sí solo. Pulsa una estación para ir a su ficha.</p>
+        <p class="lead">La encuesta empezó más tarde de lo previsto, así que varias fases van en paralelo: el algoritmo y la base de datos no esperan a la encuesta. En Navidad (22 de diciembre – 8 de enero) quedamos días enteros: ahí construimos la web. Cada fase termina con un entregable que sirve por sí solo. Pulsa una estación para ir a su ficha.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>El plano de la ruta (pulsa una estación), el calendario semana a semana (se despliega con ▸) y la ficha de cada fase con lo que se entrega, las herramientas y quién la lleva.</dd><dt>Úsala</dt><dd>Para saber qué toca esta semana y qué viene después.</dd></dl>
       </div>
 
       <div class="panel" style="padding:16px 12px 14px">
@@ -688,8 +782,6 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
             <path class="m-line" d="M40,120 H840"/>
             <path class="m-branch" d="M400,120 L470,190 H550 L620,120"/>
             <path class="m-future" d="M858,120 H948"/>
-            <rect class="m-gap" x="551" y="110" width="9" height="20"/>
-            <text class="m-code" x="556" y="104" text-anchor="middle">NAVIDAD</text>
             <a class="m-link" href="#ahora" aria-label="Lo que ya está hecho">
               <text class="m-code" x="28" y="78">HECHO</text>
               <text class="m-name" x="28" y="98">Arranque</text>
@@ -734,23 +826,24 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <text class="m-code" x="620" y="78" text-anchor="middle">FASE 5</text>
               <text class="m-name" x="620" y="98" text-anchor="middle">Web</text>
               <circle class="m-st big" cx="620" cy="120" r="12"/>
-              <text class="m-when" x="638" y="150" text-anchor="start">S7–S8</text>
-              <text class="m-month" x="638" y="165" text-anchor="start">enero</text>
+              <text class="m-when" x="638" y="150" text-anchor="start">Navidad</text>
+              <text class="m-month" x="638" y="165" text-anchor="start">dic–ene</text>
             </a>
+            <text class="m-hand" x="640" y="192">días enteros</text>
             <a class="m-link" href="#fase-6" aria-label="Fase 6, validación">
               <text class="m-code" x="730" y="78" text-anchor="middle">FASE 6</text>
               <text class="m-name" x="730" y="98" text-anchor="middle">Validación</text>
               <circle class="m-st" cx="730" cy="120" r="9"/>
-              <text class="m-when" x="730" y="150" text-anchor="middle">S9</text>
-              <text class="m-month" x="730" y="165" text-anchor="middle">fin de ene</text>
+              <text class="m-when" x="730" y="150" text-anchor="middle">S7–S8</text>
+              <text class="m-month" x="730" y="165" text-anchor="middle">enero</text>
             </a>
             <a class="m-link" href="#fase-7" aria-label="Fase 7, presentación y lanzamiento">
               <text class="m-code" x="840" y="78" text-anchor="middle">FASE 7</text>
               <text class="m-name" x="840" y="98" text-anchor="middle">Lanzamiento</text>
               <circle class="m-st big" cx="840" cy="120" r="13"/>
               <circle class="m-st" cx="840" cy="120" r="5" style="stroke-width:2.5"/>
-              <text class="m-when" x="840" y="150" text-anchor="middle">S10</text>
-              <text class="m-month" x="840" y="165" text-anchor="middle">feb</text>
+              <text class="m-when" x="840" y="150" text-anchor="middle">S9–S10</text>
+              <text class="m-month" x="840" y="165" text-anchor="middle">fin ene–feb</text>
             </a>
             <a class="m-link" href="#horizonte" aria-label="Horizonte: concursos, usuarios y más centros">
               <text class="m-code" x="955" y="78" text-anchor="middle">DESPUÉS</text>
@@ -763,7 +856,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         </div>
         <div class="map-legend">
           <span><i style="background:var(--s1)"></i>Ruta principal</span>
-          <span><i style="background:var(--s2)"></i>En paralelo: base de datos (se une a la web)</span>
+          <span><i style="background:var(--s2)"></i>En paralelo: base de datos (se une a la web en Navidad)</span>
           <span><i style="background:repeating-linear-gradient(90deg,var(--ink-3) 0 3px,transparent 3px 9px)"></i>Horizonte (futuro)</span>
         </div>
       </div>
@@ -780,12 +873,14 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <tr data-start="2026-11-23"><td class="mono">S3</td><td>23 – 27 nov</td><td>Fase 0 · Recordatorios a los cursos con pocas respuestas y cierre el viernes 27 · Fase 3 · Prototipo en Sheets · Fase 4 · Investigar</td></tr>
               <tr data-start="2026-11-30"><td class="mono">S4</td><td>30 nov – 4 dic</td><td>Fase 1 · Limpiar los datos, análisis y gráficos · Fase 3 · Casos de prueba · Fase 4 · Investigar</td></tr>
               <tr data-start="2026-12-07"><td class="mono">S5</td><td>7 – 11 dic</td><td>Fase 1 · Redactar el informe y entregarlo a Orientació el viernes 11 · Fase 4 · Investigar</td></tr>
-              <tr data-start="2026-12-14"><td class="mono">S6</td><td>14 – 18 dic</td><td>Fase 2 · Cuestionario final y catálogo de estudios · Fase 4 · Perfiles y revisión</td></tr>
-              <tr class="gap" data-start="2026-12-21" data-days="21"><td class="mono">—</td><td>21 dic – 8 ene</td><td>Vacaciones de Navidad (aprox.: mirad el calendario del instituto)</td></tr>
-              <tr data-start="2027-01-11"><td class="mono">S7</td><td>11 – 15 ene</td><td>Fase 5 · Sesiones A y B: cuestionario con selector de curso y algoritmo conectado</td></tr>
-              <tr data-start="2027-01-18"><td class="mono">S8</td><td>18 – 22 ene</td><td>Fase 5 · Sesiones C y D: base de datos, semáforo, diseño y privacidad</td></tr>
-              <tr data-start="2027-01-25"><td class="mono">S9</td><td>25 – 29 ene</td><td>Fase 6 · Pruebas con usuarios, validación y arreglos: TriaBé v1 terminado</td></tr>
-              <tr data-start="2027-02-01" data-days="14"><td class="mono">S10</td><td>1 – 12 feb</td><td>Fase 7 · Presentación, lanzamiento para todos los cursos e inscripción en concursos</td></tr>
+              <tr data-start="2026-12-14"><td class="mono">S6</td><td>14 – 18 dic</td><td>Fase 2 · Cuestionario final y catálogo de estudios · Fase 4 · Perfiles y revisión · Todo listo para el sprint de Navidad</td></tr>
+              <tr class="sprint" data-start="2026-12-21"><td class="mono">N1</td><td>22 – 23 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones A y B: cuestionario con selector de curso y algoritmo conectado</td></tr>
+              <tr class="sprint" data-start="2026-12-28"><td class="mono">N2</td><td>28 – 30 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones C y D: base de datos, semáforo, diseño y privacidad</td></tr>
+              <tr class="sprint" data-start="2027-01-04"><td class="mono">N3</td><td>4 – 8 ene</td><td>Sprint de Navidad · Fase 5 · Pulir y probar entre nosotros: web v1 lista para enseñar</td></tr>
+              <tr data-start="2027-01-11"><td class="mono">S7</td><td>11 – 15 ene</td><td>Fase 6 · Pruebas con usuarios de varios cursos</td></tr>
+              <tr data-start="2027-01-18"><td class="mono">S8</td><td>18 – 22 ene</td><td>Fase 6 · Validación con Bachillerato, exalumnos y Orientació, y arreglos: TriaBé v1 cerrado el viernes 22</td></tr>
+              <tr data-start="2027-01-25"><td class="mono">S9</td><td>25 – 29 ene</td><td>Fase 7 · Preparar la demo, el póster y las inscripciones a concursos</td></tr>
+              <tr data-start="2027-02-01" data-days="14"><td class="mono">S10</td><td>1 – 12 feb</td><td>Fase 7 · Presentación, lanzamiento para todos los cursos y concursos</td></tr>
             </tbody>
           </table>
         </div>
@@ -889,19 +984,19 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-5">
           <div class="roundel">5</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">S7–S8 · enero</span></div>
-            <p class="goal">TriaBé v1 funcionando. Una sesión, un objetivo.</p>
+            <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">Navidad · 22 dic – 8 ene</span></div>
+            <p class="goal">TriaBé v1 funcionando, aprovechando que en Navidad podemos quedar días enteros. Para eso, el cuestionario, el algoritmo y la base de datos tienen que estar listos el 18 de diciembre.</p>
             <ul class="weeks">
-              <li><span class="wk">S7 · A</span><div><b>Cuestionario funcionando.</b> Portada con selector de curso, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador.</div></li>
-              <li><span class="wk">S7 · B</span><div><b>Algoritmo conectado.</b> Hexágono con el perfil y top 5 con % de afinidad.</div></li>
-              <li><span class="wk">S8 · C</span><div><b>Base de datos dentro.</b> Centros, notas de corte, semáforo, camino para llegar y las razones de cada recomendación.</div></li>
-              <li><span class="wk">S8 · D</span><div><b>Acabado.</b> Diseño visual, página «Cómo funciona», aviso de privacidad, modo «¿y si…?» e idioma.</div></li>
+              <li><span class="wk">22–23 dic</span><div><b>Sesiones A y B.</b> Cuestionario funcionando: portada con selector de curso, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador. Algoritmo conectado: hexágono con el perfil y top 5 con % de afinidad.</div></li>
+              <li><span class="wk">28–30 dic</span><div><b>Sesiones C y D.</b> Base de datos dentro (centros, notas de corte, semáforo, camino para llegar y razones de cada recomendación) y acabado (diseño visual, página «Cómo funciona», aviso de privacidad, modo «¿y si…?» e idioma).</div></li>
+              <li><span class="wk">4–8 ene</span><div><b>Pulir y probar entre nosotros.</b> Cada persona hace el test como si fuera de un curso distinto, apuntamos los fallos y los arreglamos. Si sobra tiempo, los extras de «El algoritmo».</div></li>
             </ul>
+            <p class="muted small">Fechas aproximadas: dependen de qué días quedemos. Los festivos (24, 25 y 31 de diciembre, 1 y 6 de enero) no cuentan. Cómo organizar un día entero: en «Sesiones con Claude».</p>
             <dl class="phase-foot">
               <div><dt>Entregable</dt><dd>Web v1: enlace y copia del archivo en el Drive</dd></div>
               <div><dt>Herramientas</dt><dd>Claude, con la cuenta de un adulto responsable</dd></div>
-              <div><dt>Claude</dt><dd>Sí: sesiones A, B, C y D</dd></div>
-              <div><dt>Quién</dt><dd>La fundadora construye; el resto prepara el contenido de cada sesión</dd></div>
+              <div><dt>Claude</dt><dd>Sí: sesiones A, B, C y D, y arreglos</dd></div>
+              <div><dt>Quién</dt><dd>La fundadora construye; el resto prepara el contenido de cada sesión y prueba</dd></div>
             </dl>
           </div>
         </article>
@@ -909,11 +1004,11 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-6">
           <div class="roundel">6</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Validación y pulido</h3><span class="chip pen">S9 · finales de enero</span></div>
-            <p class="goal">Demostrar con datos que la web funciona, arreglar lo que no y cerrar TriaBé v1 el 29 de enero.</p>
+            <div class="phase-top"><h3>Validación y pulido</h3><span class="chip pen">S7–S8 · enero</span></div>
+            <p class="goal">Demostrar con datos que la web funciona, arreglar lo que no y cerrar TriaBé v1 el viernes 22 de enero.</p>
             <ul class="weeks">
-              <li><span class="wk">S9</span><div><b>Pruebas con usuarios.</b> De 5 a 8 estudiantes de cursos distintos la usan mientras miramos sin ayudar y apuntamos dónde se atascan. Al final, formulario de satisfacción.</div></li>
-              <li><span class="wk">S9</span><div><b>Validación y arreglos.</b> Estudiantes de Bachillerato y exalumnos que ya han elegido hacen el test: ¿sale lo que estudian en su top 5? Orientació la revisa. Arreglamos y cerramos la v1.</div></li>
+              <li><span class="wk">S7</span><div><b>Pruebas con usuarios.</b> Al volver a clase, de 5 a 8 estudiantes de cursos distintos la usan mientras miramos sin ayudar y apuntamos dónde se atascan. Al final, formulario de satisfacción.</div></li>
+              <li><span class="wk">S8</span><div><b>Validación y arreglos.</b> Estudiantes de Bachillerato y exalumnos que ya han elegido hacen el test: ¿sale lo que estudian en su top 5? Orientació la revisa. Arreglamos y cerramos la v1.</div></li>
             </ul>
             <dl class="phase-foot">
               <div><dt>Entregable</dt><dd>TriaBé v1 y una página de validación con las métricas (anexo del informe)</dd></div>
@@ -927,10 +1022,10 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-7">
           <div class="roundel">7</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Presentación y lanzamiento</h3><span class="chip pen">S10 · febrero</span></div>
+            <div class="phase-top"><h3>Presentación y lanzamiento</h3><span class="chip pen">S9–S10 · finales de enero – febrero</span></div>
             <p class="goal">Presentar TriaBé en el instituto, publicarlo para todos los cursos antes de la preinscripción de primavera y llevarlo a concursos.</p>
             <ul class="weeks">
-              <li><span class="wk">S10</span><div><b>Demo de 5–7 minutos.</b> El problema (datos del informe) → la solución (la web en directo) → cómo funciona → la validación → la privacidad → los siguientes pasos. Sirve igual para el instituto y para los concursos.</div></li>
+              <li><span class="wk">S9</span><div><b>Demo, póster e inscripciones.</b> Una demo de 5–7 minutos: El problema (datos del informe) → la solución (la web en directo) → cómo funciona → la validación → la privacidad → los siguientes pasos. Sirve igual para el instituto y para los concursos. Con el póster del informe y las inscripciones hechas.</div></li>
               <li><span class="wk">S10</span><div><b>Publicar y presentar.</b> Enlace en el Classroom de todos los cursos e inscripción en los concursos elegidos.</div></li>
               <li><span class="wk">Después</span><div><b>Crecer.</b> Llegar a más de 1.000 usuarios y a otros institutos: ver «Horizonte».</div></li>
             </ul>
@@ -951,6 +1046,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <p class="eyebrow">Piezas, roles y forma de trabajar</p>
         <h2 id="t-equipo">Seis piezas independientes y cuatro roles</h2>
         <p class="lead">Las piezas 0, I, A, B y C se trabajan en Docs, Forms y Sheets, fuera de las sesiones con Claude. Así, cuando llega la sesión, no gastamos mensajes pensando: llegamos con el contenido listo.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Las seis piezas del proyecto, los cuatro roles, cómo es cada reunión y la plantilla del diario.</dd><dt>Úsala</dt><dd>Para saber de qué te encargas y cómo nos organizamos.</dd></dl>
       </div>
       <div class="table-wrap">
         <table>
@@ -1057,6 +1153,7 @@ PRÓXIMA SEMANA (quién hace qué):
         <p class="eyebrow">Kit de investigación · Fases 0 y 1</p>
         <h2 id="t-inv">De la encuesta a un informe de investigación de verdad</h2>
         <p class="lead">Lo que da mérito al proyecto: antes de construir, investigamos. Aquí está la encuesta tal como la hemos publicado, cómo analizar los datos y cómo escribir el informe.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Tres pestañas: «La encuesta» (las preguntas publicadas y la calculadora de respuestas), «Análisis y gráficos» (de la hoja de respuestas a los gráficos, paso a paso) y «Estructura del informe» (cómo escribir un informe científico, con ejemplos y plantilla).</dd><dt>Úsala</dt><dd>En las fases 0 y 1: encuesta, análisis e informe.</dd></dl>
       </div>
 
       <div class="panel" style="padding:6px 22px 24px">
@@ -1225,6 +1322,82 @@ Quadrícula 2: Treballar a l'aire lliure, amb màquines o fent esport [R] / Reso
 
         <!-- Análisis -->
         <div class="tabpanel" role="tabpanel" id="pan-ana" aria-labelledby="tab-ana" hidden>
+          <nav class="minitoc" aria-label="En esta pestaña">
+            <b>En esta pestaña</b>
+            <a href="#ana-limpiar">1 · De la hoja a datos limpios</a>
+            <a href="#ana-formulas">2 · Fórmulas de Sheets</a>
+            <a href="#ana-estad">3 · Estadística mínima</a>
+            <a href="#ana-hipo">4 · Hipótesis y qué calcular</a>
+            <a href="#ana-graf">5 · Qué gráfico elegir</a>
+            <a href="#ana-reglas">6 · Reglas y herramientas</a>
+            <a href="#ana-errores">7 · Errores típicos</a>
+            <a href="#ana-extra">8 · Extras: perfiles e IA</a>
+          </nav>
+
+          <div class="card stack" id="ana-limpiar">
+            <h3>1 · De la hoja de respuestas a datos limpios, paso a paso</h3>
+            <p class="muted small">Se hace una sola vez, cuando se cierra la encuesta (S4). Tarda una tarde y todo lo demás depende de esto.</p>
+            <ol class="process">
+              <li><div><b>Copia de seguridad.</b> Archivo → Hacer una copia, con la fecha en el nombre («respuestas-2026-11-27»). La pestaña «Respostes» no se toca nunca: es el original.</div></li>
+              <li><div><b>Pestaña «limpio».</b> Copia todas las respuestas y pégalas solo como valores (Ctrl + Mayús + V). Aquí sí se puede editar.</div></li>
+              <li><div><b>Nombres cortos para las columnas.</b> Por ejemplo <code>curso</code>, <code>genero</code>, <code>clar</code>, <code>saps</code>, <code>R1</code>… <code>C2</code>, <code>diners</code>, <code>estable</code>. En otra pestaña, «diccionario», apuntad qué pregunta era cada una y qué valores puede tener.</div></li>
+              <li><div><b>Unir las columnas de asignaturas.</b> Cada alumno solo contestó las de su curso, así que hay cuatro columnas de «millors notes» y cuatro de «t'agraden més». Con una fórmula las juntáis en <code>notes</code> y <code>agraden</code> (abajo está cuál).</div></li>
+              <li><div><b>Pasar las palabras a números.</b> «Gens» = 1, «Poc» = 2, «Una mica» = 3, «Bastant» = 4, «Moltíssim» = 5. Se hace en las 12 preguntas de intereses y en las 8 de valores.</div></li>
+              <li><div><b>Marcar las respuestas dudosas, sin borrarlas.</b> Columna <code>revisar</code> con el motivo: lo mismo en las 12 de intereses, respuestas de broma en las abiertas o un curso que no cuadra con lo que contesta. Después decidís en grupo cuáles quitar y apuntáis cuántas y por qué: va en la metodología.</div></li>
+              <li><div><b>Columnas calculadas.</b> <code>grupo</code> (1º–2º ESO, 3º, 4º o Batxillerat), las 6 dimensiones RIASEC (la media de sus dos preguntas) y el código RIASEC de cada alumno (las dos letras más altas).</div></li>
+            </ol>
+            <div class="note">
+              <span class="ico">i</span>
+              <p><strong>Regla de oro:</strong> cada cambio se apunta en el diario. Si alguien pregunta «¿por qué analizáis 212 respuestas si había 230?», tenemos que poder contestar.</p>
+            </div>
+          </div>
+
+          <div class="card stack" id="ana-formulas">
+            <h3>2 · Las fórmulas de Google Sheets que más usaréis</h3>
+            <p class="muted small">Con la hoja en catalán o castellano, las fórmulas separan con punto y coma (<code>;</code>). Si una da error, probad con coma. Las columnas de los ejemplos son inventadas: cambiadlas por las vuestras.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Para qué</th><th>Fórmula</th></tr></thead>
+                <tbody>
+                  <tr><td>Cuántos alumnos de un curso han respondido</td><td><code>=COUNTIF(C:C; "4t d'ESO")</code></td></tr>
+                  <tr><td>Cuántos cumplen dos cosas a la vez (una casilla de una tabla cruzada)</td><td><code>=COUNTIFS(C:C; "4t d'ESO"; D:D; "No en tinc ni idea")</code></td></tr>
+                  <tr><td>Cuántos marcaron una opción en una pregunta de casillas (las opciones van juntas en la misma celda)</td><td><code>=COUNTIF(F:F; "*Matemàtiques*")</code></td></tr>
+                  <tr><td>El mismo dato en %, sobre las personas que respondieron</td><td><code>=COUNTIF(F:F; "*Matemàtiques*") / COUNTA(F2:F)</code></td></tr>
+                  <tr><td>Pasar «Gens… Moltíssim» a números</td><td><code>=SWITCH(G2; "Gens"; 1; "Poc"; 2; "Una mica"; 3; "Bastant"; 4; "Moltíssim"; 5)</code></td></tr>
+                  <tr><td>Juntar las cuatro columnas de asignaturas en una (solo una tiene datos)</td><td><code>=TEXTJOIN(""; TRUE; F2; J2; N2; T2)</code></td></tr>
+                  <tr><td>El grupo de curso</td><td><code>=IFS(C2="1r d'ESO"; "1r-2n"; C2="2n d'ESO"; "1r-2n"; C2="3r d'ESO"; "3r"; C2="4t d'ESO"; "4t"; TRUE; "Batx")</code></td></tr>
+                  <tr><td>Una dimensión RIASEC (media de sus dos preguntas)</td><td><code>=AVERAGE(R2; X2)</code></td></tr>
+                  <tr><td>Media y mediana de una escala</td><td><code>=AVERAGE(H2:H)</code> · <code>=MEDIAN(H2:H)</code></td></tr>
+                  <tr><td>Media solo de un curso</td><td><code>=AVERAGEIF(AE:AE; "4t"; H:H)</code></td></tr>
+                  <tr><td>¿Ha respondido lo mismo en las 12 preguntas de intereses?</td><td><code>=STDEV(R2:AC2)=0</code> (sale VERDADERO si es así)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Tablas dinámicas: comparar cursos en un minuto</h4>
+            <ol>
+              <li>Selecciona la pestaña «limpio» entera → Insertar → Tabla dinámica → Hoja nueva.</li>
+              <li><b>Filas:</b> <code>grupo</code>. <b>Columnas:</b> la pregunta, por ejemplo <code>clar</code>.</li>
+              <li><b>Valores:</b> <code>clar</code>, resumido con COUNTA y «Mostrar como: % del total de la fila».</li>
+              <li>Ya tenéis, para cada curso, qué % lo tiene claro. Con eso se hace el gráfico.</li>
+            </ol>
+          </div>
+
+          <div class="card stack" id="ana-estad">
+            <h3>3 · Estadística mínima: lo que hay que saber</h3>
+            <dl class="defs">
+              <div><dt><i>n</i></dt><dd>El número de respuestas en que se basa un dato. Va siempre junto al porcentaje: «62 % (n = 94)».</dd></div>
+              <div><dt>% de qué</dt><dd>Decid siempre sobre qué total: «del total», «de los de 4º», «de los que quieren hacer Bachillerato».</dd></div>
+              <div><dt>Preguntas de casillas</dt><dd>Cada persona puede marcar varias opciones, así que los porcentajes suman más de 100. Se calculan sobre personas, no sobre marcas.</dd></div>
+              <div><dt>Media y mediana</dt><dd>La media resume una escala del 1 al 5. La mediana es el valor del medio y no se deja arrastrar por los extremos. Con escalas, lo más claro suele ser el % de «Bastant + Moltíssim».</dd></div>
+              <div><dt>% por fila</dt><dd>Para comparar cursos, usad el % dentro de cada curso, nunca los números absolutos: hay cursos con más respuestas que otros.</dd></div>
+              <div><dt>Grupos pequeños</dt><dd>Con menos de 30 respuestas, una diferencia puede ser casualidad: decid «parece», no «demuestra». Con menos de 5 personas, no se publica, porque se podría reconocer a alguien.</dd></div>
+              <div><dt>Correlación</dt><dd>Que dos cosas vayan juntas no quiere decir que una cause la otra. «Los que se informan más dudan menos» no demuestra que informarse quite las dudas.</dd></div>
+              <div><dt>Margen de error</dt><dd>Sale de la calculadora de la pestaña «La encuesta» y va en la metodología.</dd></div>
+            </dl>
+          </div>
+
+          <h3 id="ana-hipo">4 · Hipótesis: qué esperamos y qué calcular</h3>
+
           <p>Primero escribimos las hipótesis (lo que creemos que va a salir) y después miramos los datos. Si los datos dicen lo contrario, también es un resultado, y de los buenos.</p>
           <div class="table-wrap">
             <table>
@@ -1240,6 +1413,45 @@ Quadrícula 2: Treballar a l'aire lliure, amb màquines o fent esport [R] / Reso
               </tbody>
             </table>
           </div>
+          <div class="card stack">
+            <h4>Una hipótesis de principio a fin</h4>
+            <ol class="process">
+              <li><div><b>Hipótesis.</b> «Cuanto más alto el curso, más claro lo tienen.»</div></li>
+              <li><div><b>Cálculo.</b> Tabla dinámica con <code>grupo</code> en filas y <code>clar</code> en columnas, en % por fila.</div></li>
+              <li><div><b>Gráfico.</b> Barras apiladas al 100 %, una por curso, en orden de 1º–2º a Bachillerato.</div></li>
+              <li><div><b>Frase de resultado.</b> Describe sin opinar.</div></li>
+              <li><div><b>Veredicto.</b> ¿Se cumple? Sí, no o en parte. Las tres respuestas valen: lo importante es decirlo.</div></li>
+            </ol>
+            <p class="example">«En 1º–2º de ESO, el 18 % dice tenerlo claro; en Bachillerato, el 52 % (Figura 4). La hipótesis se cumple, aunque en 3º y 4º el porcentaje es casi igual.» <span class="muted">(Cifras inventadas.)</span></p>
+          </div>
+
+          <div class="card stack" id="ana-graf">
+            <h3>5 · Qué gráfico para cada cosa</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Qué quieres enseñar</th><th>Gráfico</th><th>Ejemplo de TriaBé</th></tr></thead>
+                <tbody>
+                  <tr><td>Comparar opciones de una pregunta</td><td>Barras horizontales, ordenadas de mayor a menor</td><td>Dónde se han informado</td></tr>
+                  <tr><td>Una respuesta según el curso</td><td>Barras apiladas al 100 %, una por curso</td><td>¿Lo tienes claro?, por curso</td></tr>
+                  <tr><td>Escalas de «Gens» a «Moltíssim»</td><td>Barras apiladas divergentes: lo negativo a la izquierda y lo positivo a la derecha</td><td>Qué les importa de una feina</td></tr>
+                  <tr><td>Dos preguntas con las mismas opciones</td><td>Puntos conectados, uno por opción</td><td>Asignaturas: notas vs. gustos</td></tr>
+                  <tr><td>Perfiles de intereses</td><td>Hexágono (radar)</td><td>Perfil RIASEC medio de cada curso</td></tr>
+                  <tr><td>Un dato muy potente</td><td>Cifra grande con una frase</td><td>«1 de cada 3 no sabe qué es la nota de corte»</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Cómo se hace en Sheets</h4>
+            <ol>
+              <li>Selecciona la tabla con los resultados (la tabla dinámica, no las respuestas).</li>
+              <li>Insertar → Gráfico, y en «Tipo de gráfico» elige el de la tabla de arriba.</li>
+              <li>En «Personalizar»: título con la conclusión, ejes desde 0 y sin leyenda si no hace falta.</li>
+              <li>Debajo del gráfico, en el informe: número de figura, <i>n</i> y fuente.</li>
+            </ol>
+            <p class="muted small">Para gráficos más bonitos, copiad la tabla en Datawrapper: se pega directamente y se exporta como imagen.</p>
+          </div>
+
+          <h3 id="ana-reglas">6 · Reglas de un buen gráfico y herramientas</h3>
+
           <div class="grid2">
             <div class="card stack">
               <h3>Reglas de un buen gráfico</h3>
@@ -1262,6 +1474,22 @@ Quadrícula 2: Treballar a l'aire lliure, amb màquines o fent esport [R] / Reso
               </ul>
             </div>
           </div>
+          <div class="card stack" id="ana-errores">
+            <h3>7 · Errores típicos (y cómo evitarlos)</h3>
+            <ul>
+              <li><strong>Porcentajes sin <i>n</i>:</strong> «el 50 %» de 4 personas no es lo mismo que de 200.</li>
+              <li><strong>Comparar cursos con números absolutos:</strong> si 4º tiene el doble de respuestas, siempre parecerá que «gana». Usad % por curso.</li>
+              <li><strong>Sumar los % de una pregunta de casillas</strong> y que dé 180 % sin explicarlo: decid que cada persona podía marcar varias.</li>
+              <li><strong>Sacar conclusiones de grupos muy pequeños,</strong> por ejemplo de 6 personas de 2º de Bachillerato.</li>
+              <li><strong>Quesitos con muchos trozos y gráficos en 3D:</strong> no se leen bien. Mejor barras.</li>
+              <li><strong>Barras que no empiezan en 0:</strong> exageran las diferencias.</li>
+              <li><strong>Quitar respuestas porque no nos gustan:</strong> solo se quitan con un criterio decidido antes de mirar los resultados.</li>
+              <li><strong>Mezclar resultados y opiniones:</strong> «el 62 % duda» es un resultado; «es preocupante» es una opinión, y va en la discusión.</li>
+            </ul>
+          </div>
+
+          <h3 id="ana-extra">8 · Extras: perfiles de estudiantes y uso de IA</h3>
+
           <div class="copybox">
             <div class="copybox-h">
               <b>Extra: descubrir perfiles de estudiantes con k-means (Colab)</b>
@@ -1298,6 +1526,30 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
 
         <!-- Informe -->
         <div class="tabpanel" role="tabpanel" id="pan-inf" aria-labelledby="tab-inf" hidden>
+          <nav class="minitoc" aria-label="En esta pestaña">
+            <b>En esta pestaña</b>
+            <a href="#inf-que">1 · Qué es un informe científico</a>
+            <a href="#inf-estructura">2 · La estructura</a>
+            <a href="#inf-apartados">3 · Apartado a apartado, con ejemplos</a>
+            <a href="#inf-figuras">4 · Figuras, tablas y fuentes</a>
+            <a href="#inf-reparto">5 · Reparto y calendario</a>
+            <a href="#inf-revision">6 · Revisión antes de entregar</a>
+            <a href="#inf-plantilla">7 · Plantilla y póster</a>
+            <a href="#inf-estilo">8 · Estilo y para qué sirve</a>
+          </nav>
+
+          <div class="card stack" id="inf-que">
+            <h3>1 · Qué es un informe científico (y en qué se diferencia de un trabajo normal)</h3>
+            <div class="grid3">
+              <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Responde a una pregunta</b><p>Empieza con una pregunta concreta y la contesta con datos, no con opiniones.</p></div>
+              <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Se puede repetir</b><p>Explica exactamente cómo se hizo, para que otra persona pudiera repetirlo y llegar al mismo resultado.</p></div>
+              <div class="stack" style="gap:4px"><b class="mono" style="color:var(--pen)">Separa datos y opinión</b><p>En «Resultados» va lo que hemos visto. En «Discusión», lo que creemos que significa.</p></div>
+            </div>
+            <p class="muted small">Casi todos los artículos científicos siguen el mismo esquema, IMRyD: Introducción, Métodos, Resultados y Discusión. Nuestro informe también. Lo podéis escribir en catalán o en castellano: los ejemplos de abajo se traducen tal cual.</p>
+          </div>
+
+          <h3 id="inf-estructura">2 · La estructura, de un vistazo</h3>
+
           <p>Un informe de 6 a 10 páginas con la estructura de los artículos científicos. Se escribe en Google Docs, cada persona una parte, y al final se revisa todo junto.</p>
           <div class="table-wrap">
             <table>
@@ -1316,6 +1568,198 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
               </tbody>
             </table>
           </div>
+          <div class="stack" id="inf-apartados">
+            <h3>3 · Apartado a apartado, con ejemplos</h3>
+            <p class="muted small">Pulsa cada apartado para ver a qué preguntas responde y un ejemplo. Las cifras de los ejemplos son inventadas: los [corchetes] se cambian por vuestros datos.</p>
+
+            <details class="card rep" open>
+              <summary><b>Título y portada</b><span>½ página · lo primero que se lee</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿de qué va, a quién se preguntó y cuándo?</p>
+                <p class="example">«¿Sabemos qué queremos estudiar? Encuesta a [n] alumnos del Institut El Joncar, de 1º de ESO a 2º de Bachillerato (noviembre de 2026)». Debajo: autores, centro, fecha y «Proyecto TriaBé».</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Resumen</b><span>150–200 palabras · se escribe al final</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> qué queríamos saber, cómo lo hicimos, qué salió (2 o 3 cifras clave) y qué concluimos. Es lo único que mucha gente leerá.</p>
+                <p class="example">«Para saber cómo deciden qué estudiar los alumnos de nuestro instituto, hicimos una encuesta anónima a [n] estudiantes de 1º de ESO a 2º de Bachillerato en noviembre de 2026. El [58] % no tiene claro qué hará y solo el [21] % se ha informado en webs oficiales. El porcentaje de alumnos que lo tienen claro sube con el curso, pero incluso en Bachillerato [casi la mitad] duda. Concluimos que hace falta una herramienta que explique las opciones y las relacione con los intereses de cada alumno. Con estos resultados hemos diseñado TriaBé.»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Introducción</b><span>1 página · por qué importa</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿por qué es importante elegir bien? ¿Qué se sabe ya (con algún dato oficial y su fuente)? ¿Cuál es nuestra pregunta de investigación? ¿Qué creemos que saldrá (las hipótesis)?</p>
+                <p class="example">«Elegir estudios es una de las primeras grandes decisiones que tomamos, y equivocarse tiene un coste: [dato oficial sobre cambios o abandono de estudios, con su fuente]. Nuestra pregunta de investigación es: ¿cómo deciden qué estudiar los alumnos del Institut El Joncar y qué información les falta? Partimos de cuatro hipótesis. H1: más de la mitad no tiene claro qué hará. H2: cuanto más alto el curso, más claro lo tienen. H3: […]»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Metodología</b><span>1 página · cómo lo hicimos</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> a quién (población y muestra), con qué (el cuestionario y sus secciones), cuándo (fechas), cómo se limpiaron los datos (cuántas respuestas se quitaron y por qué), cómo se analizaron (Sheets, tablas dinámicas, k-means), qué se hizo para proteger la privacidad y cómo se usó la IA.</p>
+                <p class="example">«La encuesta se hizo con Google Forms entre el 12 y el 27 de noviembre de 2026. Era anónima y voluntaria, y Orientació la revisó antes de publicarla. Tenía una sección distinta para cada curso y una parte común con 12 preguntas de intereses basadas en el modelo RIASEC. Respondieron [n] de los [N] alumnos del centro (participación del [p] %; margen de error de ±[m] % con un 95 % de confianza). Se descartaron [k] respuestas porque [motivo]. Los datos se analizaron con Google Sheets.»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Resultados</b><span>3 páginas · lo que dicen los datos</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿qué hemos encontrado? Un apartado por hipótesis, cada uno con su figura y 2 o 3 frases que la describan. Aquí no se opina: nada de «esto es preocupante».</p>
+                <p class="example">«Solo el [31] % de los alumnos dice tenerlo claro (Figura 2). Por cursos, el porcentaje pasa del [18] % en 1º–2º de ESO al [52] % en Bachillerato (Figura 3). Entre los que dudan, la preocupación más citada es "no conocer bien las opciones" ([44] %).»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Discusión</b><span>1 página · qué significa</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿se cumplen las hipótesis? ¿Qué nos ha sorprendido? ¿Encaja con datos oficiales? ¿Qué significa para TriaBé? Usad frases prudentes: «podría deberse a», «parece indicar», «coincide con».</p>
+                <p class="example">«La hipótesis H2 se cumple solo en parte: el porcentaje sube en Bachillerato, pero entre 3º y 4º apenas cambia. Podría deberse a que en 4º la decisión está más cerca y aparecen más dudas, aunque con nuestros datos no lo podemos asegurar.»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Conclusiones y propuesta</b><span>½ página · de los datos a la web</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> de 3 a 5 conclusiones, numeradas, y qué decisión de TriaBé sale de cada una. Aquí se justifica el proyecto.</p>
+                <p class="example">«1. La mayoría no conoce bien sus opciones → TriaBé explicará cada camino paso a paso. 2. Las redes sociales pesan más que las webs oficiales → cada dato de TriaBé enlazará a su fuente oficial. 3. […]»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Limitaciones</b><span>½ página · lo que no podemos afirmar</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿qué hace que nuestros resultados no sean perfectos? Reconocerlo da credibilidad, no la quita.</p>
+                <p class="example">«Es un solo centro, así que los resultados no se pueden generalizar a toda Cataluña. Al principio la encuesta solo se publicó en 4º, por lo que este curso tiene más respuestas que los demás. En 2º de Bachillerato respondieron [pocas] personas y sus resultados hay que leerlos con prudencia.»</p>
+              </div>
+            </details>
+
+            <details class="card rep">
+              <summary><b>Fuentes y anexos</b><span>½ página + lo que haga falta</span></summary>
+              <div class="stack">
+                <p><strong>Responde a:</strong> ¿de dónde sale cada dato que no es nuestro? Formato: organismo (año). Título. Web (fecha de consulta). En los anexos va el cuestionario completo y las tablas de datos.</p>
+                <p class="example">«AQU Catalunya (2026). Enquesta d'inserció laboral dels graduats universitaris. https://www.aqu.cat (consulta: 2 de diciembre de 2026).»</p>
+                <p class="muted small">Truco: apuntad la fuente en el momento de usar el dato, no al final.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="grid2" id="inf-figuras">
+            <div class="card stack">
+              <h3>4 · Figuras y tablas</h3>
+              <ul>
+                <li>Se numeran por orden: Figura 1, Figura 2… y Tabla 1, Tabla 2…</li>
+                <li>El título de la figura va <strong>debajo</strong>; el de la tabla, <strong>encima</strong>.</li>
+                <li>El título dice la conclusión e incluye la <i>n</i> y la fuente.</li>
+                <li>Cada figura se cita en el texto antes de que aparezca: «como se ve en la Figura 3…».</li>
+                <li>Si una figura no se cita en el texto, sobra.</li>
+              </ul>
+              <p class="example">«Figura 3. El 62 % de 4º duda sobre qué estudiar. n = 94. Fuente: encuesta TriaBé, noviembre de 2026.»</p>
+            </div>
+            <div class="card stack" id="inf-etica">
+              <h3>Ética y privacidad en el informe</h3>
+              <ul>
+                <li>Nunca se publica un dato de un grupo de menos de 5 personas (por ejemplo, género × curso en un curso pequeño).</li>
+                <li>Las respuestas abiertas se citan solo si no permiten reconocer a nadie.</li>
+                <li>El género se analiza en conjunto, nunca persona a persona.</li>
+                <li>Se dice para qué se ha usado la IA (pestaña «Análisis y gráficos»).</li>
+                <li>Se da las gracias a quienes han respondido y a Orientació.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card stack" id="inf-reparto">
+            <h3>5 · Reparto y calendario del informe</h3>
+            <p class="muted small">Del cierre de la encuesta a la entrega del 11 de diciembre. Cada persona escribe una parte y otra la revisa.</p>
+            <ol class="agenda">
+              <li><time>S4</time><span><b>30 nov – 4 dic.</b> Datos y análisis: pestaña «limpio», tablas y gráficos. Investigación y contenidos: introducción y fuentes. Diseño y comunicación: plantilla del Doc y primer boceto del póster. Coordinación: metodología.</span></li>
+              <li><time>S5 · L–M</time><span><b>Borradores.</b> Resultados (Datos y análisis), limitaciones (Coordinación) y discusión, que se escribe en grupo en una reunión.</span></li>
+              <li><time>S5 · X</time><span><b>Revisión cruzada.</b> Cada persona revisa una parte que no ha escrito, con la lista de abajo.</span></li>
+              <li><time>S5 · J</time><span><b>Cierre.</b> Resumen, conclusiones y formato. Se revisa que las cifras del resumen coincidan con los resultados.</span></li>
+              <li><time>S5 · V</time><span><b>Viernes 11 de diciembre:</b> entrega a Orientació, con el póster.</span></li>
+            </ol>
+          </div>
+
+          <div class="grid2">
+            <div class="card stack" id="inf-revision">
+              <h3>6 · Revisión antes de entregar</h3>
+              <div class="progress"><div class="bar"><i id="informeBar"></i></div><output id="informeCount">0 de 9</output></div>
+              <ul class="checklist" data-list="informe">
+                <li><label><input type="checkbox" id="inf-1"><span>Cada hipótesis tiene su respuesta en resultados y en discusión</span></label></li>
+                <li><label><input type="checkbox" id="inf-2"><span>Cada figura tiene número, título-conclusión, <i>n</i> y fuente</span></label></li>
+                <li><label><input type="checkbox" id="inf-3"><span>Todas las figuras se citan en el texto</span></label></li>
+                <li><label><input type="checkbox" id="inf-4"><span>Las cifras del resumen coinciden con las de resultados</span></label></li>
+                <li><label><input type="checkbox" id="inf-5"><span>Ningún dato de grupos de menos de 5 personas</span></label></li>
+                <li><label><input type="checkbox" id="inf-6"><span>Todos los datos oficiales tienen su fuente</span></label></li>
+                <li><label><input type="checkbox" id="inf-7"><span>Uso de IA declarado en la metodología</span></label></li>
+                <li><label><input type="checkbox" id="inf-8"><span>Lo ha leído alguien que no lo ha escrito</span></label></li>
+                <li><label><input type="checkbox" id="inf-9"><span>Corrector ortográfico pasado, y portada con autores, centro y fecha</span></label></li>
+              </ul>
+              <p class="muted small">Las marcas se guardan solo en este navegador.</p>
+            </div>
+            <div class="stack" id="inf-plantilla">
+              <div class="copybox">
+                <div class="copybox-h">
+                  <b>7 · Plantilla del informe para Google Docs</b>
+                  <button class="btn sm" type="button" data-copy="plantillaText">Copiar</button>
+                </div>
+<pre id="plantillaText">[TÍTULO: ¿pregunta? + a quién + cuándo]
+Autores · Institut El Joncar · Proyecto TriaBé · [fecha]
+
+RESUMEN (150–200 palabras, se escribe al final)
+Qué queríamos saber · cómo · 2–3 cifras clave · conclusión.
+
+1. INTRODUCCIÓN
+- Por qué importa elegir bien (con un dato oficial y su fuente)
+- Pregunta de investigación
+- Hipótesis: H1, H2, H3, H4
+
+2. METODOLOGÍA
+- Población y muestra: [n] de [N] alumnos, participación [p] %, margen de error ±[m] %
+- Cuestionario: secciones por curso, preguntas comunes, escala
+- Fechas: del [ ] al [ ]
+- Limpieza: [k] respuestas descartadas porque [motivo]
+- Análisis: Google Sheets (tablas dinámicas), [Colab]
+- Ética y privacidad · uso de IA
+
+3. RESULTADOS
+3.1 H1 · [Figura 1] + 2–3 frases
+3.2 H2 · [Figura 2] + 2–3 frases
+3.3 …
+
+4. DISCUSIÓN
+- ¿Se cumplen las hipótesis? ¿Qué nos sorprendió?
+- ¿Encaja con datos oficiales?
+
+5. CONCLUSIONES Y PROPUESTA
+1. [conclusión] → [qué hará TriaBé]
+2. …
+
+6. LIMITACIONES
+
+7. FUENTES
+Organismo (año). Título. Web (fecha de consulta).
+
+ANEXOS
+A. Cuestionario completo · B. Tablas de datos</pre>
+              </div>
+              <div class="card stack">
+                <h3>El póster de una página</h3>
+                <ol>
+                  <li>Arriba, la pregunta de investigación como título.</li>
+                  <li>Tres cifras grandes, cada una con una frase.</li>
+                  <li>Dos gráficos, los más claros del informe.</li>
+                  <li>La conclusión principal y qué hará TriaBé.</li>
+                  <li>Abajo: autores, centro, <i>n</i>, fechas y un QR a la web.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <h3 id="inf-estilo">8 · Estilo y para qué más sirve</h3>
+
           <div class="grid2">
             <div class="card stack">
               <h3>Estilo</h3>
@@ -1346,6 +1790,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
         <p class="eyebrow">El algoritmo · Fase 3</p>
         <h2 id="t-alg">De respuestas a recomendaciones, explicando siempre por qué</h2>
         <p class="lead">Mejoramos la idea inicial («cada respuesta suma puntos a carreras») con el método de los tests de orientación profesionales y de los sistemas de recomendación: perfiles y similitud.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Dos maneras de recomendar y por qué elegimos la segunda, las seis dimensiones RIASEC, un simulador para probarlo, cómo montarlo en Sheets, los principios de IA responsable y cómo sabremos que funciona.</dd><dt>Úsala</dt><dd>En la fase 3, y cuando alguien pregunte cómo decide TriaBé.</dd></dl>
       </div>
 
       <div class="versus">
@@ -1543,6 +1988,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
         <p class="eyebrow">Base de datos de estudios · Fase 4</p>
         <h2 id="t-datos">Cada dato, con su fuente</h2>
         <p class="lead">La base de datos convierte «Ingeniería» en «Ingeniería Informática, UPC, pública, nota de corte 2026: 10,008». Se hace en Google Sheets: una fila por estudio y centro.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Qué datos recoger de cada estudio y de dónde, trucos para que salgan bien, cómo decidimos el perfil de cada estudio y salidas laborales y sueldos de referencia.</dd><dt>Úsala</dt><dd>En la fase 4, al investigar cada estudio.</dd></dl>
       </div>
       <div class="table-wrap">
         <table>
@@ -1620,6 +2066,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
         <p class="eyebrow">Sesiones con Claude · Fases 3, 5 y 6</p>
         <h2 id="t-claude">Cada sesión, bien aprovechada</h2>
         <p class="lead">Claude construye la web a partir de lo que preparamos. Cuanto más claro llegue el encargo, más avanza cada sesión.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Qué preparar antes, durante y después de cada sesión, cómo aprovechar un día entero en Navidad y encargos listos para copiar (elige uno en los botones).</dd><dt>Úsala</dt><dd>En las fases 3, 5 y 6, sobre todo en el sprint de Navidad.</dd></dl>
       </div>
       <div class="note warn">
         <span class="ico">!</span>
@@ -1651,6 +2098,17 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
           </ul>
         </div>
       </div>
+      <div class="card stack">
+        <h3>Un día entero de trabajo en Navidad</h3>
+        <ol class="agenda">
+          <li><time>La víspera</time><span>El encargo del día escrito en el Doc, con todo el contenido pegado: preguntas, CSV o algoritmo.</span></li>
+          <li><time>Mañana</time><span>Sesión con Claude con un solo objetivo. Una persona pide; las demás prueban cada versión en el móvil y en el ordenador.</span></li>
+          <li><time>Mediodía</time><span>Descanso y lista de fallos encontrados.</span></li>
+          <li><time>Tarde</time><span>Arreglos con Claude, uno por uno. Si se acaban los mensajes, se sigue sin Claude: textos de la web, revisar datos y preparar la sesión siguiente.</span></li>
+          <li><time>Al acabar</time><span>Guardar la versión del día en el Drive (<code>web-v0.3-2026-12-28.html</code>) y apuntar en el diario qué se ha hecho.</span></li>
+        </ol>
+        <p class="muted small">Las cuentas de Claude tienen un límite de mensajes que se renueva cada pocas horas: repartid el trabajo entre la mañana y la tarde.</p>
+      </div>
       <div class="copybox">
         <div class="copybox-h">
           <b>Encargos listos para copiar</b>
@@ -1669,6 +2127,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
         <p class="eyebrow">Horizonte · después de enero</p>
         <h2 id="t-hor">Concursos, más de 1.000 usuarios y otros institutos</h2>
         <p class="lead">TriaBé ya nace para todos los cursos, de 1º de ESO a Bachillerato. El siguiente paso es que lo use mucha gente fuera de nuestro instituto.</p>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Los tres objetivos después de enero, cómo llegar a otros centros y el relevo.</dd><dt>Úsala</dt><dd>Cuando TriaBé esté terminado y pensemos en crecer.</dd></dl>
       </div>
       <div class="grid3">
         <div class="card stack">
@@ -1708,6 +2167,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
       <div class="sec-head">
         <p class="eyebrow">Recursos y fuentes</p>
         <h2 id="t-rec">Dónde buscar cada cosa</h2>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Enlaces a datos oficiales, orientación y RIASEC, y herramientas.</dd><dt>Úsala</dt><dd>Cuando necesites una fuente o una herramienta.</dd></dl>
       </div>
       <div class="links">
         <div class="card">
@@ -1749,6 +2209,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
       <div class="sec-head">
         <p class="eyebrow">Glosario</p>
         <h2 id="t-glo">Las palabras del proyecto</h2>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Las palabras técnicas del proyecto, explicadas. Escribe en el buscador para filtrar.</dd><dt>Úsala</dt><dd>Cuando una palabra no te suene.</dd></dl>
       </div>
       <label class="sr" for="glossSearch">Buscar en el glosario</label>
       <input class="search" type="search" id="glossSearch" placeholder="Buscar: correlación, nota de corte, sesgo…" autocomplete="off">
@@ -1761,10 +2222,11 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
       <div class="sec-head">
         <p class="eyebrow">Preguntas frecuentes</p>
         <h2 id="t-faq">Las dudas que seguro que salen</h2>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Respuestas cortas a las dudas más comunes. Pulsa una pregunta para abrirla.</dd><dt>Úsala</dt><dd>Si tienes una duda, antes de preguntar en el grupo.</dd></dl>
       </div>
       <div>
         <details class="faq"><summary>¿Hace falta saber programar?</summary><div><p>No. La web la construye Claude a partir de lo que preparamos. Lo importante es pensar bien, investigar y revisar. Quien quiera aprenderá algo de Sheets y de Python por el camino.</p></div></details>
-        <details class="faq"><summary>¿Cuánto tiempo me va a quitar?</summary><div><p>Una reunión a la semana fuera del instituto y, algunas semanas, una tarea pequeña en casa. Hasta finales de enero vamos a buen ritmo.</p></div></details>
+        <details class="faq"><summary>¿Cuánto tiempo me va a quitar?</summary><div><p>Una reunión a la semana fuera del instituto y, algunas semanas, una tarea pequeña en casa. En Navidad (22 de diciembre – 8 de enero) quedamos días enteros para construir la web.</p></div></details>
         <details class="faq"><summary>¿Qué pasa si una semana no puedo venir?</summary><div><p>Avisas en el grupo. Todo está en el Drive y en el diario, así que te pones al día en cinco minutos.</p></div></details>
         <details class="faq"><summary>¿Y si un curso no responde la encuesta?</summary><div><p>Se lo pedimos a Orientació y a su tutor o tutora, y lo recordamos en tutoría. Si aun así faltan respuestas, lo explicamos en las limitaciones del informe: también es un resultado.</p></div></details>
         <details class="faq"><summary>¿Por qué no empezamos directamente con la web?</summary><div><p>Porque una web basada en datos reales funciona mejor y es mucho más creíble ante Orientació y ante los jurados de los concursos. Además, la encuesta nos da el informe, que ya es un resultado por sí solo.</p></div></details>
@@ -1775,7 +2237,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
         <details class="faq"><summary>¿Y si no da tiempo a todo?</summary><div><p>Cada fase deja algo útil. Aunque la web se retrasara, el informe y la base de datos ya son resultados que se pueden presentar. Y febrero queda de margen antes de la preinscripción de primavera.</p></div></details>
       </div>
       <footer class="foot">
-        <p>Guía del equipo TriaBé · Institut El Joncar · versión 2 · 15 de noviembre de 2026</p>
+        <p>Guía del equipo TriaBé · Institut El Joncar · versión 3 · 15 de noviembre de 2026</p>
         <p>Notas de corte del simulador: Generalitat de Catalunya, Canal Universitats, 1ª asignación de junio de 2026. Sueldos: AQU Catalunya (encuesta de inserción laboral 2026) y Departament d'Educació i FP (inserción laboral de la FP 2024). Perfiles RIASEC e índice de sueldo del simulador: estimaciones del equipo.</p>
       </footer>
     </section>
@@ -1841,24 +2303,50 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ---------- Próximos pasos ---------- */
-const s0 = $('.checklist[data-list="ahora"]');
-if (s0) {
-  const key = 'tb-check-ahora';
+/* ---------- Listas para marcar ---------- */
+$$('.checklist[data-list]').forEach(list => {
+  const name = list.dataset.list;
+  const key = 'tb-check-' + name;
   let state = {};
   try { state = JSON.parse(store.get(key) || '{}') || {}; } catch (e) { state = {}; }
-  const boxes = $$('input[type=checkbox]', s0);
+  const boxes = $$('input[type=checkbox]', list);
+  const count = $('#' + name + 'Count'), bar = $('#' + name + 'Bar');
   const update = () => {
     const done = boxes.filter(b => b.checked).length;
-    $('#ahoraCount').textContent = done + ' de ' + boxes.length;
-    $('#ahoraBar').style.width = (100 * done / boxes.length) + '%';
+    if (count) count.textContent = done + ' de ' + boxes.length;
+    if (bar) bar.style.width = (100 * done / boxes.length) + '%';
   };
   boxes.forEach(b => {
     if (state[b.id]) b.checked = true;
     b.addEventListener('change', () => { state[b.id] = b.checked; store.set(key, JSON.stringify(state)); update(); });
   });
   update();
-}
+});
+
+/* ---------- Botón «Siguiente» al final de cada sección ---------- */
+const tocTitles = Object.fromEntries(tocLinks.map(a => [a.getAttribute('href').slice(1), a.textContent]));
+sections.forEach((sec, k) => {
+  const next = sections[k + 1];
+  if (!next) return;
+  const p = document.createElement('p');
+  p.className = 'nextsec';
+  const a = document.createElement('a');
+  a.className = 'btn sm';
+  a.href = '#' + next.id;
+  a.textContent = 'Siguiente: ' + (tocTitles[next.id] || next.id) + ' →';
+  p.appendChild(a);
+  sec.appendChild(p);
+});
+
+/* ---------- Enlaces a apartados dentro de las pestañas ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('.minitoc a');
+  if (!a) return;
+  const target = document.querySelector(a.getAttribute('href'));
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+});
 
 /* ---------- Copiar ---------- */
 const flash = (btn, text) => {
