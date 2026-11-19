@@ -526,6 +526,18 @@ tr.sprint td{background:var(--good-wash)}
 .res .also{font-size:.84rem;color:var(--ink-3);margin-top:6px}
 .res.sorpresa{background:var(--pen-wash);border-radius:10px;padding:14px 12px;border-top:0;margin-top:6px}
 .calc-steps{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sim-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);padding-top:14px}
+.sim-groups .res{grid-template-columns:24px minmax(0,1fr)}
+.sim-groups .res .aff{grid-column:2}
+.sim-groups .aff .pct{text-align:left;font-size:1.1rem}
+.fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fb button{font:600 .76rem/1 var(--f-body);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);cursor:pointer}
+.fb button:hover{border-color:var(--pen);color:var(--pen)}
+.fb button[aria-pressed="true"]{background:var(--pen-wash);border-color:var(--pen);color:var(--pen)}
+.fb-note{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.9rem;background:var(--pen-wash);border-radius:10px;padding:10px 12px}
+.all-list{margin:10px 0 0;padding-left:1.6em;columns:2;column-gap:28px;font-size:.9rem}
+.all-list li{break-inside:avoid;margin:0 0 4px}
+@media (max-width:760px){.sim-groups{grid-template-columns:minmax(0,1fr)}.all-list{columns:1}}
 @media (max-width:760px){
   .guidemap,.defs{grid-template-columns:minmax(0,1fr)}
   .inthis{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -632,7 +644,7 @@ tr.sprint td{background:var(--good-wash)}
         <div class="gm-group">
           <p class="eyebrow">1 · Para entender el proyecto</p>
           <ol>
-            <li><a href="#idea">La idea en un minuto</a><span>Qué es TriaBé, cómo funciona en cuatro pasos y qué ofrece a cada curso. Léela primero.</span></li>
+            <li><a href="#idea">La idea en un minuto</a><span>Qué es TriaBé, cómo funciona en cuatro pasos y qué ve cada estudiante. Léela primero.</span></li>
             <li><a href="#ahora">Dónde estamos</a><span>Lo que ya está hecho, la lista de próximos pasos y mensajes listos para copiar. Mírala al empezar cada reunión.</span></li>
           </ol>
         </div>
@@ -675,7 +687,7 @@ tr.sprint td{background:var(--good-wash)}
         <p class="eyebrow">La idea en un minuto</p>
         <h2 id="t-idea">Una web que ayuda a decidir qué estudiar, basada en datos reales</h2>
         <p class="lead">Un solo enlace, sin instalar nada. El estudiante responde, el algoritmo compara su perfil con estudios reales y la web le explica qué le encaja y por qué.</p>
-        <dl class="inthis"><dt>Qué hay</dt><dd>Los cuatro pasos de la web, un ejemplo de resultado, por qué empezamos por los datos, hacia dónde vamos y qué ofrece TriaBé a cada curso.</dd><dt>Úsala</dt><dd>Para entender el proyecto o explicárselo a alguien en un minuto.</dd></dl>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Los cuatro pasos de la web, un ejemplo de resultado, por qué empezamos por los datos, hacia dónde vamos y qué ve cada estudiante.</dd><dt>Úsala</dt><dd>Para entender el proyecto o explicárselo a alguien en un minuto.</dd></dl>
       </div>
       <ol class="steps">
         <li><b>Responde</b><span>30–40 preguntas sobre intereses, asignaturas, valores y preferencias (unos 10 minutos).</span></li>
@@ -714,16 +726,17 @@ tr.sprint td{background:var(--good-wash)}
         </div>
       </div>
       <div class="stack">
-        <h3>Qué ofrece TriaBé a cada curso</h3>
+        <h3>El mismo resultado completo para todos, de 1º de ESO a 2º de Bachillerato</h3>
+        <p>Todos ven sus estudios, sus mundos profesionales y los caminos para llegar. Cada uno se fija en lo que más le sirve según el momento en que está:</p>
         <div class="levels">
-          <div class="level"><span class="chip pen">1º–2º ESO</span><b>Descubrir</b><p>El perfil de intereses y los «mundos profesionales» que encajan, para empezar a explorar.</p></div>
-          <div class="level"><span class="chip pen">3º ESO</span><b>Elegir optativas</b><p>El perfil y las optativas de 4º que encajan, con una primera mirada a Bachillerato y FP.</p></div>
-          <div class="level"><span class="chip pen">4º ESO</span><b>Decidir el camino</b><p>Modalidad de Bachillerato o ciclo de grado medio, y a qué estudios lleva cada camino.</p></div>
-          <div class="level"><span class="chip pen">Bachillerato</span><b>Elegir estudios</b><p>Grados, universidades, notas de corte, ponderaciones de la PAU y ciclos de grado superior.</p></div>
+          <div class="level"><span class="chip pen">1º–2º ESO</span><b>Descubrir</b><p>Sobre todo, el perfil de intereses y los mundos profesionales que encajan, para empezar a explorar.</p></div>
+          <div class="level"><span class="chip pen">3º ESO</span><b>Elegir optativas</b><p>Los mundos y los caminos, para elegir las optativas de 4º con una primera mirada a Bachillerato y FP.</p></div>
+          <div class="level"><span class="chip pen">4º ESO</span><b>Decidir el camino</b><p>Los caminos: qué modalidad de Bachillerato o qué ciclo lleva a los estudios que le encajan.</p></div>
+          <div class="level"><span class="chip pen">Bachillerato</span><b>Elegir estudios</b><p>Los estudios concretos: grados, universidades, notas de corte y ciclos de grado superior.</p></div>
         </div>
         <div class="note">
           <span class="ico">i</span>
-          <p><strong>La clave técnica:</strong> el perfil RIASEC sirve para todos los cursos. Lo que cambia es el catálogo de resultados y algunas preguntas, como en la encuesta. Por eso la web tendrá un selector de curso al entrar.</p>
+          <p><strong>La clave técnica:</strong> el perfil RIASEC sirve para todos los cursos, así que no hace falta una versión para cada uno. Las preguntas y el resultado son los mismos para todos; la nota esperada es opcional, para quien aún no la sabe.</p>
         </div>
       </div>
     </section>
@@ -733,7 +746,7 @@ tr.sprint td{background:var(--good-wash)}
       <div class="sec-head">
         <p class="eyebrow">Dónde estamos · 19 de noviembre de 2026</p>
         <h2 id="t-ahora">La encuesta ya está en marcha: ahora tiene que llegar a todos los cursos</h2>
-        <p class="lead">Llevamos unas 96 respuestas. Aún faltan muchas: para que el informe hable de todo el instituto, tienen que publicarla los tutores de 1º, 2º y 3º de ESO y de Bachillerato. Mientras llegan, avanzamos el algoritmo con el «Tutorial del algoritmo».</p>
+        <p class="lead">Llevamos 94 respuestas y casi no hay de 1º ni de 3º de ESO. Aún faltan muchas: para que el informe hable de todo el instituto, tienen que publicarla los tutores de 1º, 2º y 3º de ESO y de Bachillerato. Mientras llegan, avanzamos el algoritmo con el «Tutorial del algoritmo».</p>
         <dl class="inthis"><dt>Qué hay</dt><dd>Lo que ya está hecho, los próximos pasos para ir marcando y los mensajes para Orientació y los tutores, listos para copiar.</dd><dt>Úsala</dt><dd>Al empezar cada reunión, para saber qué toca.</dd></dl>
       </div>
 
@@ -746,7 +759,7 @@ tr.sprint td{background:var(--good-wash)}
             <li><time>3 nov</time><span><b>Prueba piloto</b> con alumnos de varios cursos y documento de dos páginas para tutoría.</span></li>
             <li><time>Nov</time><span><b>Reunión con Orientació</b>, que sigue el proyecto, y con la <b>tutora de 4º</b>, a quien aún le tenemos que contar los detalles.</span></li>
             <li><time>12 nov</time><span><b>Publicada</b> en el Classroom de tutoría de 4º. Primeras 25 respuestas.</span></li>
-            <li><time>19 nov</time><span><b>Unas 96 respuestas.</b> Mientras llegan más, empezamos el algoritmo v2.</span></li>
+            <li><time>19 nov</time><span><b>94 respuestas.</b> El 92 % usaría TriaBé (sí o quizás). Casi no hay respuestas de 1º y 3º de ESO. Empezamos el algoritmo v2 con lo que pidieron.</span></li>
           </ol>
         </div>
         <div class="card stack">
@@ -903,7 +916,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <tr data-start="2026-11-30"><td class="mono">S4</td><td>30 nov – 4 dic</td><td>Fase 1 · Limpiar los datos, análisis y gráficos · Fase 3 · Casos de prueba · Fase 4 · Investigar</td></tr>
               <tr data-start="2026-12-07"><td class="mono">S5</td><td>7 – 11 dic</td><td>Fase 1 · Redactar el informe y entregarlo a Orientació el viernes 11 · Fase 4 · Investigar</td></tr>
               <tr data-start="2026-12-14"><td class="mono">S6</td><td>14 – 18 dic</td><td>Fase 2 · Cuestionario final y catálogo de estudios · Fase 4 · Perfiles y revisión · Todo listo para el sprint de Navidad</td></tr>
-              <tr class="sprint" data-start="2026-12-21"><td class="mono">N1</td><td>22 – 23 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones A y B: cuestionario con selector de curso y algoritmo conectado</td></tr>
+              <tr class="sprint" data-start="2026-12-21"><td class="mono">N1</td><td>22 – 23 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones A y B: cuestionario y algoritmo conectado</td></tr>
               <tr class="sprint" data-start="2026-12-28"><td class="mono">N2</td><td>28 – 30 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones C y D: base de datos, semáforo, diseño y privacidad</td></tr>
               <tr class="sprint" data-start="2027-01-04"><td class="mono">N3</td><td>4 – 8 ene</td><td>Sprint de Navidad · Fase 5 · Pulir y probar entre nosotros: web v1 lista para enseñar</td></tr>
               <tr data-start="2027-01-11"><td class="mono">S7</td><td>11 – 15 ene</td><td>Fase 6 · Pruebas con usuarios de varios cursos</td></tr>
@@ -961,7 +974,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
             <div class="phase-top"><h3>Cuestionario final</h3><span class="chip pen">S6 · diciembre</span></div>
             <p class="goal">Diseñar las preguntas de la web a partir de lo que dijeron los datos.</p>
             <ul class="weeks">
-              <li><span class="wk">S6</span><div><b>Dimensiones y preguntas.</b> Seis intereses RIASEC, asignaturas, valores laborales y preferencias prácticas (pública o privada, dónde estudiar, duración). De 30 a 40 preguntas que entienda alguien de 1º de ESO: unas comunes para todos y algunas según el curso, como en la encuesta.</div></li>
+              <li><span class="wk">S6</span><div><b>Dimensiones y preguntas.</b> Seis intereses RIASEC, asignaturas, valores laborales y preferencias prácticas (pública o privada, dónde estudiar, duración). De 30 a 40 preguntas, las mismas para todos los cursos, que entienda alguien de 1º de ESO.</div></li>
               <li><span class="wk">S6</span><div><b>Catálogo.</b> Elegimos los 20–25 resultados de la v1 (modalidades de Bachillerato, ciclos de FP y grados), empezando por lo que más pidió el instituto en la encuesta.</div></li>
             </ul>
             <dl class="phase-foot">
@@ -1002,7 +1015,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <li><span class="wk">S6</span><div><b>Perfiles y revisión.</b> Dos o tres personas puntúan por separado el perfil RIASEC de cada estudio y hacemos la media. Revisión cruzada de todos los datos.</div></li>
             </ul>
             <dl class="phase-foot">
-              <div><dt>Entregable</dt><dd>Base de datos v1: 20–25 estudios × 16 campos, revisada</dd></div>
+              <div><dt>Entregable</dt><dd>Base de datos v1: 20–25 estudios × 18 campos, revisada</dd></div>
               <div><dt>Herramientas</dt><dd>Google Sheets y las fuentes oficiales de «Recursos»</dd></div>
               <div><dt>Claude</dt><dd>No hace falta</dd></div>
               <div><dt>Quién</dt><dd>Investigación coordina; todos investigan</dd></div>
@@ -1016,7 +1029,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
             <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">Navidad · 22 dic – 8 ene</span></div>
             <p class="goal">TriaBé v1 funcionando, aprovechando que en Navidad podemos quedar días enteros. Para eso, el cuestionario, el algoritmo y la base de datos tienen que estar listos el 18 de diciembre.</p>
             <ul class="weeks">
-              <li><span class="wk">22–23 dic</span><div><b>Sesiones A y B.</b> Cuestionario funcionando: portada con selector de curso, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador. Algoritmo conectado: hexágono con el perfil y top 5 con % de afinidad.</div></li>
+              <li><span class="wk">22–23 dic</span><div><b>Sesiones A y B.</b> Cuestionario funcionando: portada, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador. Algoritmo conectado: hexágono con el perfil, top 5 con % de afinidad, mundos profesionales y caminos.</div></li>
               <li><span class="wk">28–30 dic</span><div><b>Sesiones C y D.</b> Base de datos dentro (centros, notas de corte, semáforo, camino para llegar y razones de cada recomendación) y acabado (diseño visual, página «Cómo funciona», aviso de privacidad, modo «¿y si…?» e idioma).</div></li>
               <li><span class="wk">4–8 ene</span><div><b>Pulir y probar entre nosotros.</b> Cada persona hace el test como si fuera de un curso distinto, apuntamos los fallos y los arreglamos. Si sobra tiempo, los extras de «El algoritmo».</div></li>
             </ul>
@@ -1845,7 +1858,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <li>Explica cada recomendación con sus dimensiones.</li>
             <li>Semáforo de nota y filtros de preferencias.</li>
             <li>Añadir un estudio es añadir una fila a la base de datos.</li>
-            <li>Versión 2: también cuenta asignaturas y valores, hace el top 5 variado y se adapta al curso (en el Tutorial).</li>
+            <li>Versión 2: también cuenta asignaturas y valores, hace el top 5 variado y enseña a todos mundos profesionales y caminos (en el Tutorial).</li>
           </ul>
         </div>
       </div>
@@ -1868,7 +1881,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <text class="d-n" x="440" y="66">3</text><text class="d-t" x="440" y="88">Afinidad</text><text class="d-s" x="440" y="104">3 encajes con</text><text class="d-s" x="440" y="117">cada estudio</text>
 
             <rect class="d-box" x="636" y="48" width="136" height="76" rx="10"/>
-            <text class="d-n" x="648" y="66">4</text><text class="d-t" x="648" y="88">Ranking</text><text class="d-s" x="648" y="104">60·20·20, variado</text><text class="d-s" x="648" y="117">y según el curso</text>
+            <text class="d-n" x="648" y="66">4</text><text class="d-t" x="648" y="88">Ranking</text><text class="d-s" x="648" y="104">60·20·20, variado</text><text class="d-s" x="648" y="117">+ mundos y caminos</text>
 
             <rect class="d-box" x="844" y="48" width="136" height="76" rx="10"/>
             <text class="d-n" x="856" y="66">5</text><text class="d-t" x="856" y="88">Resultado</text><text class="d-s" x="856" y="104">top 5 + semáforo</text><text class="d-s" x="856" y="117">razones y camino</text>
@@ -1888,7 +1901,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <path class="d-arrow db" d="M776,204 H912 V130" marker-end="url(#ahdb)"/><text class="d-lbl" x="788" y="224">notas de corte, centros</text>
           </svg>
         </div>
-        <figcaption>Las respuestas se convierten en un perfil; el perfil se compara con cada estudio de la base de datos en intereses, asignaturas y valores; las tres notas se combinan, el ranking se hace variado y se adapta al curso y, al final, cada resultado se explica. El detalle, en el «Tutorial del algoritmo».</figcaption>
+        <figcaption>Las respuestas se convierten en un perfil; el perfil se compara con cada estudio de la base de datos en intereses, asignaturas y valores; las tres notas se combinan, el ranking se hace variado y se completa con mundos profesionales y caminos y, al final, cada resultado se explica. El detalle, en el «Tutorial del algoritmo».</figcaption>
       </figure>
 
       <div class="stack">
@@ -1907,7 +1920,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
       <!-- Simulador -->
       <div class="stack" id="simulador">
         <h3>Simulador: pruébalo tú</h3>
-        <p>Es la versión 2 del algoritmo, la del «Tutorial». Elige un perfil de ejemplo o cambia intereses, asignaturas y valores. Las notas de corte son reales (1ª asignación, junio de 2026); los perfiles RIASEC, las asignaturas clave y los índices de sueldo y estabilidad de los estudios son estimaciones nuestras para entender el método. Los de verdad saldrán de la Fase 4.</p>
+        <p>Es la versión 2 del algoritmo, la del «Tutorial». Elige un perfil de ejemplo o cambia intereses, asignaturas y valores. Todos ven lo mismo: estudios, mundos profesionales y caminos. Prueba los botones «Me encaja» y «No me encaja» de cada resultado. Las notas de corte son reales (1ª asignación, junio de 2026); los perfiles RIASEC, las asignaturas clave y los índices de sueldo y estabilidad de los estudios son estimaciones nuestras para entender el método. Los de verdad saldrán de la Fase 4.</p>
         <div class="panel sim" id="sim">
           <div class="sim-ctrl">
             <div class="stack" style="gap:8px">
@@ -1929,14 +1942,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
                 <div class="top"><label for="nota">Nota de admisión esperada</label><output id="notaOut" for="nota">11,0 / 14</output></div>
                 <input type="range" id="nota" min="5" max="14" step="0.1" value="11">
               </div>
-              <div class="stack" style="gap:6px">
-                <span class="eyebrow" style="color:var(--ink-3)">Ver el resultado como</span>
-                <div class="seg" role="group" aria-label="Curso" id="fCurso">
-                  <button type="button" data-curso="batx" aria-pressed="true">Bachillerato</button>
-                  <button type="button" data-curso="4t" aria-pressed="false">4º ESO</button>
-                  <button type="button" data-curso="eso" aria-pressed="false">1º–3º ESO</button>
-                </div>
-              </div>
+              <label class="toggle"><input type="checkbox" id="noNota"> Todavía no sé mi nota</label>
             </div>
             <div class="ctrl-group">
               <label class="toggle"><input type="checkbox" id="fPublic"> Solo centros públicos</label>
@@ -1961,7 +1967,16 @@ A. Cuestionario completo · B. Tablas de datos</pre>
               </div>
             </div>
             <div class="note warn flat-warn"><span class="ico">!</span><p>Tu perfil es casi plano: si todo te gusta igual, el algoritmo no puede ver en qué destacas. Mueve algún deslizador.</p></div>
+            <div class="fb-note" id="simFb" hidden></div>
             <ol class="results" id="simResults"></ol>
+            <details class="calc-detail">
+              <summary>Ver todos los estudios ordenados</summary>
+              <ol class="all-list" id="simAll"></ol>
+            </details>
+            <div class="sim-groups">
+              <div class="stack" style="gap:4px"><span class="eyebrow" style="color:var(--ink-3)">Tus mundos profesionales</span><ol class="results" id="simMundos"></ol></div>
+              <div class="stack" style="gap:4px"><span class="eyebrow" style="color:var(--ink-3)">Caminos para llegar</span><ol class="results" id="simCaminos"></ol></div>
+            </div>
             <details class="calc-detail">
               <summary>Ver el cálculo del nº 1, paso a paso</summary>
               <div id="simCalc"></div>
@@ -2005,6 +2020,9 @@ A. Cuestionario completo · B. Tablas de datos</pre>
           <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Una opción sorpresa</b><p class="small">Además del top 5, un estudio con buena afinidad que casi nadie conoce, para abrir horizontes. Ya está en la versión 2.</p></div>
           <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Caminos alternativos</b><p class="small">Para cada grado, cómo llegar por Bachillerato y por FP (grado medio → grado superior → universidad).</p></div>
           <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Código de tres letras</b><p class="small">El perfil se resume en un código como I·S·C, fácil de recordar y de comentar en tutoría.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Enlace oficial y dónde estudiarlo</b><p class="small">Cada resultado con un enlace a la web de la universidad o del ciclo y los centros donde se hace. Lo pidieron en la encuesta.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Pros y contras</b><p class="small">Dos líneas a favor y dos en contra de cada estudio, escritas con fuentes. También lo pidieron en la encuesta.</p></div>
+          <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Calendario de preinscripción</b><p class="small">Cuándo hay que apuntarse a Bachillerato, FP y universidad, con enlace a la web oficial de preinscripción.</p></div>
           <div class="card stack" style="gap:6px"><b style="font-family:var(--f-display)">Sin servidor</b><p class="small">Un único archivo HTML: funciona en cualquier Chromebook y no recoge datos de nadie.</p></div>
         </div>
       </div>
@@ -2033,12 +2051,13 @@ A. Cuestionario completo · B. Tablas de datos</pre>
         <p class="eyebrow">Tutorial del algoritmo · Fase 3</p>
         <h2 id="t-tut">TriaBé v2: cómo funciona, por qué, y cómo construirlo</h2>
         <p class="lead">El algoritmo explicado paso a paso con un ejemplo de cálculo real, para que lo podáis montar en Google Sheets, entenderlo de verdad y explicarlo en un concurso. No hace falta saber programar: son medias, sumas y una correlación.</p>
-        <dl class="inthis"><dt>Qué hay</dt><dd>Qué mejora la versión 2, el esquema del proceso, los 7 pasos con fórmulas y un ejemplo con números (Laia), cómo montarlo en Sheets, cómo comprobarlo con las respuestas de la encuesta y cómo explicarlo en un concurso.</dd><dt>Úsala</dt><dd>Para construir el algoritmo (Fase 3) y preparar la explicación para Orientació y los concursos.</dd></dl>
+        <dl class="inthis"><dt>Qué hay</dt><dd>Qué mejora la versión 2, el esquema del proceso, lo que pidió el instituto en la encuesta, los 8 pasos con fórmulas y un ejemplo con números (Laia), cómo montarlo en Sheets, cómo comprobarlo con las respuestas de la encuesta y cómo explicarlo en un concurso.</dd><dt>Úsala</dt><dd>Para construir el algoritmo (Fase 3) y preparar la explicación para Orientació y los concursos.</dd></dl>
       </div>
 
       <nav class="minitoc" aria-label="En este tutorial">
         <b>En este tutorial</b>
         <a href="#tut-mejora">Qué mejora la v2</a>
+        <a href="#tut-pidio">Lo que pidió el instituto</a>
         <a href="#tut-esquema">El esquema</a>
         <a href="#paso-1">Paso 1 · Perfil</a>
         <a href="#paso-2">Paso 2 · Intereses</a>
@@ -2047,6 +2066,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
         <a href="#paso-5">Paso 5 · Puntuación</a>
         <a href="#paso-6">Paso 6 · Ranking</a>
         <a href="#paso-7">Paso 7 · Explicación</a>
+        <a href="#paso-8">Paso 8 · Afinar</a>
         <a href="#tut-sheets">Montarlo en Sheets</a>
         <a href="#tut-validar">Comprobarlo con datos</a>
         <a href="#tut-explicar">Cómo explicarlo</a>
@@ -2061,7 +2081,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <li>El sueldo sumaba o restaba hasta 8 puntos al final.</li>
             <li>Afinidad = (r + 1) ÷ 2: incluso un perfil opuesto salía con un 0–50 %, y los buenos con un 90–97 %. Parecía que todo encajaba.</li>
             <li>El top 5 podían ser cinco estudios casi iguales.</li>
-            <li>Daba lo mismo para todos los cursos.</li>
+            <li>Solo daba una lista de estudios.</li>
             <li>Sin comprobar con datos reales.</li>
           </ul>
         </div>
@@ -2073,15 +2093,47 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <li><strong>Afinidad más honesta:</strong> r × 100, y 0 si no se parece. Separa mejor lo que encaja de lo que no.</li>
             <li><strong>Confianza del perfil:</strong> avisa si el test no ve claro en qué destacas.</li>
             <li><strong>Top 5 variado:</strong> como mucho 2 estudios de la misma rama, los parecidos agrupados y una opción sorpresa.</li>
-            <li><strong>Según el curso:</strong> estudios en Bachillerato, caminos en 4º y mundos profesionales en 1º–3º.</li>
+            <li><strong>Resultado completo para todos:</strong> de 1º de ESO a 2º de Bachillerato, todos ven sus estudios, sus mundos profesionales y los caminos para llegar.</li>
+            <li><strong>Se puede afinar:</strong> «Me encaja / No me encaja» recalcula el ranking, como pidieron en la encuesta.</li>
             <li><strong>Validado:</strong> se comprueba con las respuestas de la encuesta y los pesos se ajustan con datos.</li>
           </ul>
         </div>
       </div>
 
+      <div class="card stack" id="tut-pidio">
+        <h3>Lo que pidió el instituto, y cómo lo tiene en cuenta el algoritmo</h3>
+        <p>En la encuesta preguntamos «Què t'agradaria que tingués?». De las 94 primeras respuestas, 59 dicen algo concreto; el resto, «no ho sé» o nada. Y a «Faries servir una web que et recomanés estudis?»:</p>
+        <div class="stats">
+          <div class="stat"><span class="k">Sí</span><span class="v">54 %</span><span class="d">51 de 94</span></div>
+          <div class="stat"><span class="k">Potser</span><span class="v">38 %</span><span class="d">36 de 94</span></div>
+          <div class="stat"><span class="k">No</span><span class="v">7 %</span><span class="d">7 de 94</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lo que piden</th><th class="num">Respuestas</th><th>Por ejemplo</th><th>Qué hace TriaBé</th></tr></thead>
+            <tbody>
+              <tr><td><b>Varias opciones, no solo una</b></td><td class="num">17</td><td>«Moltes opcions, no només una»</td><td>Top 5 variado, opción sorpresa, mundos y caminos, y ahora también el ranking entero</td></tr>
+              <tr><td><b>Según lo que me gusta</b></td><td class="num">12</td><td>«Recomanacions basades en els meus interessos»</td><td>Encaje de intereses (60 %)</td></tr>
+              <tr><td><b>Salidas y sueldos</b></td><td class="num">10</td><td>«Totes les opcions… amb les sortides i sous aproximats»</td><td>Salidas de ejemplo y sueldo de referencia en cada resultado</td></tr>
+              <tr><td><b>Un test</b></td><td class="num">10</td><td>«Una enquesta amb frases i que diguis si estàs d'acord o no»</td><td>12 preguntas de intereses con escala, más asignaturas y valores</td></tr>
+              <tr><td><b>Cómo llegar</b></td><td class="num">5</td><td>«Que posi el camí que has de fer… visualment»</td><td>Caminos para llegar, en cada resultado y en su propio bloque</td></tr>
+              <tr><td><b>Dónde estudiarlo, con enlace</b></td><td class="num">4</td><td>«un enllaç directe a la web de la universitat/cicle»</td><td>Centro en cada resultado y, en la web final, enlace a la web oficial</td></tr>
+              <tr><td><b>Según mis notas</b></td><td class="num">2</td><td>«Opcions segons les teves notes mitjanes»</td><td>Semáforo de nota, y ahora cuántos puntos faltan</td></tr>
+              <tr><td><b>No solo gustos: sueldo, pasión…</b></td><td class="num">2</td><td>«No només els seus gustos»</td><td>Encaje de valores (20 %)</td></tr>
+              <tr><td><b>Pros y contras de cada opción</b></td><td class="num">2</td><td>«Arguments a favor i en contra»</td><td>Para la web final: dos líneas de cada estudio (Fase 5)</td></tr>
+              <tr><td><b>Cuándo hay que apuntarse</b></td><td class="num">2</td><td>«quan has d'aplicar als diferents cursos»</td><td>Para la web final: calendario de preinscripción (Fase 5)</td></tr>
+              <tr><td><b>Mis asignaturas</b></td><td class="num">1</td><td>«Les meves assignatures preferides»</td><td>Encaje de asignaturas (20 %)</td></tr>
+              <tr><td><b>Opciones de otra modalidad</b></td><td class="num">1</td><td>«que no siguin necessàriament de la mateixa modalitat»</td><td>La regla de variedad</td></tr>
+              <tr><td><b>Poder responder a lo que propone</b></td><td class="num">1</td><td>«Que poguessis contestar a les propostes que et doni»</td><td>Nuevo: «Me encaja / No me encaja» (Paso 8)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Una misma respuesta puede contar en varias filas. Lo que pide la gente coincide con lo que ya hace la versión 2, y de aquí salen tres cosas nuevas: afinar el resultado con «Me encaja / No me encaja», ver el ranking entero y saber cuántos puntos faltan para la nota de corte. Esta tabla también sirve para el informe y para el concurso: el diseño sale de lo que pidieron los alumnos.</p>
+      </div>
+
       <figure class="fig" id="tut-esquema">
         <div class="diagram-wrap">
-          <svg viewBox="0 0 1000 262" role="img" aria-label="Esquema del algoritmo v2: respuestas, perfil, tres encajes con cada estudio, puntuación ponderada, ranking variado con semáforo y resultado según el curso. La base de datos aporta los datos de los estudios. Una flecha de vuelta indica que con las respuestas reales se validan y ajustan los pesos.">
+          <svg viewBox="0 0 1000 262" role="img" aria-label="Esquema del algoritmo v2: respuestas, perfil, tres encajes con cada estudio, puntuación ponderada, ranking variado con semáforo y resultado con estudios, mundos y caminos. La base de datos aporta los datos de los estudios. Una flecha de vuelta indica que con las respuestas reales se validan y ajustan los pesos.">
             <defs>
               <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
               <marker id="ah2db" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head db"/></marker>
@@ -2105,7 +2157,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <text class="d-n" x="697" y="62">5</text><text class="d-t" x="697" y="84">Ranking</text><text class="d-s" x="697" y="102">variado: 2 por rama</text><text class="d-s" x="697" y="117">+ semáforo de nota</text><text class="d-s" x="697" y="132">+ opción sorpresa</text>
 
             <rect class="d-box" x="855" y="44" width="140" height="100" rx="10"/>
-            <text class="d-n" x="867" y="62">6</text><text class="d-t" x="867" y="84">Resultado</text><text class="d-s" x="867" y="102">según tu curso</text><text class="d-s" x="867" y="117">con sus razones</text><text class="d-s" x="867" y="132">y el camino</text>
+            <text class="d-n" x="867" y="62">6</text><text class="d-t" x="867" y="84">Resultado</text><text class="d-s" x="867" y="102">estudios, mundos</text><text class="d-s" x="867" y="117">y caminos</text><text class="d-s" x="867" y="132">con sus razones</text>
 
             <line class="d-arrow" x1="147" y1="94" x2="171" y2="94" marker-end="url(#ah2)"/>
             <line class="d-arrow" x1="317" y1="94" x2="341" y2="94" marker-end="url(#ah2)"/>
@@ -2120,7 +2172,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
             <line class="d-arrow db" x1="755" y1="196" x2="755" y2="150" marker-end="url(#ah2db)"/><text class="d-lbl" x="763" y="178">rama, nota</text>
           </svg>
         </div>
-        <figcaption>Las respuestas se convierten en un perfil, el perfil se compara con cada estudio de tres maneras, las tres notas se combinan en una puntuación y el ranking se ordena, se hace variado y se adapta al curso. Con las respuestas reales de la encuesta comprobamos que acierta y ajustamos los pesos.</figcaption>
+        <figcaption>Las respuestas se convierten en un perfil, el perfil se compara con cada estudio de tres maneras, las tres notas se combinan en una puntuación y el ranking se ordena, se hace variado y se completa con mundos profesionales y caminos, iguales para todos los cursos. Con las respuestas reales de la encuesta comprobamos que acierta y ajustamos los pesos.</figcaption>
       </figure>
 
       <div class="card stack">
@@ -2318,26 +2370,27 @@ A. Cuestionario completo · B. Tablas de datos</pre>
         <article class="phase" id="paso-6">
           <div class="roundel">6</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Ranking: variado, con semáforo y según el curso</h3><span class="chip pen">lo que ve el estudiante</span></div>
+            <div class="phase-top"><h3>Ranking: variado, con semáforo, mundos y caminos</h3><span class="chip pen">lo que ve el estudiante</span></div>
             <ol class="process">
               <li><div><b>Ordenar</b> todos los estudios de mayor a menor puntuación, después de los filtros que haya elegido el estudiante (solo públicos, cerca de casa, grados o FP).</div></li>
               <li><div><b>Hacerlo variado.</b> En el top 5, como mucho 2 estudios de la misma rama, mientras haya alternativas de otras ramas que pasen del 50 %. Los parecidos que se quedan fuera no desaparecen: salen como «También encaja».</div></li>
               <li><div><b>Opción sorpresa.</b> El mejor estudio de una rama que no está en el top 5, si pasa del 50 %. Sirve para descubrir opciones.</div></li>
-              <li><div><b>Semáforo de nota.</b> Compara la nota esperada con la de corte: alcanzable, ajustada o reto. Nunca quita nada del ranking.</div></li>
+              <li><div><b>Ver todos.</b> Un botón enseña el ranking entero, porque en la encuesta mucha gente pidió «totes les opcions».</div></li>
+              <li><div><b>Semáforo de nota.</b> Compara la nota esperada con la de corte: alcanzable, ajustada o reto, y dice cuántos puntos faltan. Nunca quita nada del ranking. La nota es opcional: quien aún no la sabe ve la nota de corte sin semáforo.</div></li>
+              <li><div><b>Mundos y caminos.</b> Además del top 5, todos ven sus mundos profesionales (las ramas) y los caminos para llegar (cada modalidad de Bachillerato y la FP).</div></li>
             </ol>
             <p><b class="lab">Ejemplo</b>Laia: Medicina 93 %, Enfermería 86 %, ciclo de Cuidados Auxiliares de Enfermería 76 %, Veterinaria 74 % y Ciencias Ambientales 61 %. También encajan: Psicología (74 %) y el ciclo de Laboratorio Clínico y Biomédico (54 %). Hay tres de Salud porque después de Ciencias Ambientales ninguna otra rama pasa del 50 %, y es mejor un tercero de Salud que un estudio que no encaja.</p>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Curso</th><th>Qué le enseñamos</th><th>Cómo se calcula</th></tr></thead>
+                <thead><tr><th>Lo que ven todos</th><th>Qué es</th><th>Cómo se calcula</th><th>Laia</th></tr></thead>
                 <tbody>
-                  <tr><td><b>Bachillerato</b></td><td>Estudios concretos: grados y ciclos de grado superior, con nota de corte y semáforo</td><td>El ranking tal cual</td></tr>
-                  <tr><td><b>4º ESO</b></td><td>Caminos: cada modalidad de Bachillerato y la FP</td><td>Afinidad de un camino = media de los 3 mejores estudios a los que lleva</td></tr>
-                  <tr><td><b>3º ESO</b></td><td>Los caminos de 4º y qué optativas encajan</td><td>Como 4º, más una tabla de optativas por rama (Fase 2)</td></tr>
-                  <tr><td><b>1º–2º ESO</b></td><td>Mundos profesionales (las ramas), sin notas de corte</td><td>Afinidad de un mundo = media de sus 2 mejores estudios</td></tr>
+                  <tr><td><b>Estudios</b></td><td>Top 5 variado de grados y ciclos, con nota de corte, semáforo y opción sorpresa</td><td>El ranking, con la regla de variedad</td><td>Medicina 93 %, Enfermería 86 %…</td></tr>
+                  <tr><td><b>Mundos profesionales</b></td><td>Las ramas: Salud, Ciencias, Ingeniería y tecnología, Empresa y derecho, Comunicación y artes, Educación y deporte</td><td>Media de los 2 mejores estudios de cada rama</td><td>Salud 90 %, Ciencias 53 %, Educación y deporte 43 %</td></tr>
+                  <tr><td><b>Caminos para llegar</b></td><td>Cada modalidad de Bachillerato y la FP</td><td>Media de los 3 mejores estudios a los que lleva</td><td>Bachillerato de Ciencias y Tecnología 84 %, FP 55 %, Humanidades y Ciencias Sociales 53 %</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="muted small">El algoritmo es el mismo para todos; lo que cambia es el nivel de detalle del resultado. En el simulador lo podéis ver con el botón «Ver el resultado como». Allí Laia tiene los intereses redondeados a números enteros, así que algunos porcentajes cambian un poco.</p>
+            <p class="muted small">Todos, de 1º de ESO a 2º de Bachillerato, ven el resultado completo: a quien está en 1º le sirven sobre todo los mundos; a quien está en 4º, los caminos; y en Bachillerato, los estudios concretos. En el simulador, Laia tiene los intereses redondeados a números enteros, así que algunos porcentajes cambian un poco.</p>
           </div>
         </article>
 
@@ -2353,6 +2406,23 @@ A. Cuestionario completo · B. Tablas de datos</pre>
               <li><div><b>Ojo:</b> si el estudio pide mucho una dimensión en la que puntúa bajo.</div></li>
             </ol>
             <p class="example">«Enfermería, 86 %. Encaja por <b>Ayudar</b> e <b>Investigar</b>; te gustan <b>Biología</b> y <b>Física y Química</b>; y valoras la <b>estabilidad</b>. Camino: Bachillerato de Ciencias y Tecnología. Nota de corte 11,404: con tu 11,5, ajustada.»</p>
+          </div>
+        </article>
+
+        <article class="phase" id="paso-8">
+          <div class="roundel">8</div>
+          <div class="phase-body">
+            <div class="phase-top"><h3>Afinar con lo que te encaja</h3><span class="chip pen">lo pidieron en la encuesta</span></div>
+            <p class="goal">Debajo de cada resultado hay dos botones, «Me encaja» y «No me encaja», y el ranking se recalcula al momento.</p>
+            <p><b class="lab">Por qué</b>En la encuesta alguien pidió «que poguessis contestar a les propostes que et doni». Y tiene sentido: el test no lo sabe todo, y si un estudio no te convence, nos das información nueva.</p>
+            <ol class="process">
+              <li><div><b>«No me encaja».</b> Ese estudio sale del ranking y los de su misma rama bajan 5 puntos.</div></li>
+              <li><div><b>«Me encaja».</b> Los estudios de su rama suben 5 puntos.</div></li>
+              <li><div><b>Con límite.</b> Como mucho ±10 puntos por rama, para que dos clics no lo cambien todo. Y un botón para deshacerlo.</div></li>
+            </ol>
+            <p class="formula">Total afinado = Total + ajuste de su rama (entre −10 y +10)</p>
+            <p><b class="lab">Ejemplo</b>Si Laia dice que Veterinaria no le encaja, Veterinaria sale del ranking y los demás estudios de Salud bajan 5 puntos. Medicina sigue primera (88 %) y entra Psicología (69 %).</p>
+            <p class="muted small">Es la misma idea que el botón «No me interesa» de las plataformas de vídeo, pero aquí se ve exactamente qué cambia y por qué. Técnicamente se llama retroalimentación de relevancia. Probadlo en el simulador.</p>
           </div>
         </article>
       </div>
@@ -2450,9 +2520,10 @@ EN 2 MINUTOS (para un jurado)
 1. El problema: [cifra de la encuesta, p. ej. el X % no tiene claro qué estudiar].
 2. Los datos: perfil RIASEC con 12 preguntas, 2 por dimensión para que sea fiable.
 3. El cálculo: tres encajes. Intereses con correlación (60 %), asignaturas clave (20 %) y valores con una media ponderada (20 %).
-4. El resultado: top 5 variado (máximo 2 por rama), semáforo con notas de corte oficiales y una explicación de cada recomendación. Adaptado al curso: estudios, caminos o mundos profesionales.
+4. El resultado: top 5 variado (máximo 2 por rama), semáforo con notas de corte oficiales y una explicación de cada recomendación. Además, a todos les enseña sus mundos profesionales y los caminos para llegar.
 5. La validación: con [n] respuestas reales, el estudio que querían estudiar sale en su top 5 en el [X] % de los casos. Los pesos los elegimos probando combinaciones con la mitad de los datos y comprobando con la otra mitad.
-6. La ética: no usa el género, no guarda datos, no descarta por la nota y siempre explica por qué.</pre>
+6. Lo que pidió el instituto: el [54] % la usaría y el [38] % quizás. Pedían muchas opciones, según sus gustos, con salidas y sueldos y poder responder a lo que propone: por eso TriaBé da un top 5 variado y se puede afinar con «Me encaja / No me encaja».
+7. La ética: no usa el género, no guarda datos, no descarta por la nota y siempre explica por qué.</pre>
         </div>
         <div class="stack">
           <h3>Preguntas que os pueden hacer</h3>
@@ -2491,8 +2562,10 @@ EN 2 MINUTOS (para un jurado)
             <tr><td class="mono">camino</td><td>Bachillerato de Ciencias y Tecnología</td><td>Tablas de ponderaciones</td></tr>
             <tr><td class="mono">ponderan</td><td>Biología, Química…</td><td>Tablas de ponderaciones de la PAU</td></tr>
             <tr><td class="mono">R I A S E C</td><td>3 · 3 · 1 · 5 · 1 · 3</td><td>Nosotros: 2–3 personas puntúan y hacemos la media</td></tr>
+            <tr><td class="mono">estabilidad</td><td>5 (de 1 a 5)</td><td>AQU Catalunya: contratos estables y personas con trabajo</td></tr>
             <tr><td class="mono">sueldo</td><td>2.742 € brutos/mes (media de Salud, 2026)</td><td>AQU Catalunya: encuesta de inserción laboral</td></tr>
             <tr><td class="mono">salidas</td><td>Enfermero/a de hospital, de atención primaria o escolar</td><td>Web del centro · Tria educativa</td></tr>
+            <tr><td class="mono">web</td><td>Enlace a la página oficial del grado o del ciclo</td><td>Web del centro · Canal Universitats · Preinscripció</td></tr>
             <tr><td class="mono">fuente</td><td>enlace + fecha de consulta</td><td>—</td></tr>
           </tbody>
         </table>
@@ -3210,8 +3283,9 @@ const semaforo = (e, nota) => {
   if (e.corte <= 5.0001) return { cls: 'good', ic: '✓', t: 'Sin nota de corte' };
   const d = nota - e.corte;
   if (d >= 0.5) return { cls: 'good', ic: '✓', t: 'Alcanzable' };
-  if (d >= -0.5) return { cls: 'warn', ic: '≈', t: 'Ajustada' };
-  return { cls: 'serious', ic: '↑', t: 'Reto' };
+  if (d >= 0) return { cls: 'warn', ic: '≈', t: 'Ajustada' };
+  if (d >= -0.5) return { cls: 'warn', ic: '≈', t: 'Ajustada · faltan ' + fmt(-d, 2) };
+  return { cls: 'serious', ic: '↑', t: 'Reto · faltan ' + fmt(-d, 2) };
 };
 const explain = sc => {
   const idx = [0, 1, 2, 3, 4, 5];
@@ -3311,23 +3385,38 @@ PRESETS.forEach(p => {
     likeSet.clear(); p.li.forEach(k => likeSet.add(k));
     notaSet.clear(); p.no.forEach(k => notaSet.add(k));
     notaEl.value = p.nota;
+    resetFb();
     markPreset(p.id);
     render();
   });
   presetBox.appendChild(b);
 });
 [...sliders, ...valSliders, notaEl].forEach(s => s.addEventListener('input', () => { markPreset(''); render(); }));
-let typeFilter = 'all', curso = 'batx';
+let typeFilter = 'all';
+/* Afinar: estudios descartados y ajuste por rama (entre −10 y +10) */
+const fb = { no: new Set(), si: new Set(), adj: {} };
+const resetFb = () => { fb.no.clear(); fb.si.clear(); fb.adj = {}; };
+const bump = (rama, d) => { fb.adj[rama] = Math.max(-10, Math.min(10, (fb.adj[rama] || 0) + d)); };
 $$('#fType button').forEach(b => b.addEventListener('click', () => {
   typeFilter = b.dataset.type;
   $$('#fType button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   render();
 }));
-$$('#fCurso button').forEach(b => b.addEventListener('click', () => {
-  curso = b.dataset.curso;
-  $$('#fCurso button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+$('#noNota').addEventListener('change', () => render());
+$('#simResults').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-fb]');
+  if (!b) return;
+  const e = ESTUDIOS.find(x => x.n === b.dataset.n);
+  if (!e) return;
+  if (b.dataset.fb === 'no') { fb.no.add(e.n); fb.si.delete(e.n); bump(e.rama, -5); }
+  else if (!fb.si.has(e.n)) { fb.si.add(e.n); bump(e.rama, 5); }
   render();
-}));
+});
+$('#simFb').addEventListener('click', ev => {
+  if (!ev.target.closest('button')) return;
+  resetFb();
+  render();
+});
 $('#fPublic').addEventListener('change', () => render());
 $('#fNear').addEventListener('change', () => render());
 
@@ -3353,11 +3442,11 @@ const renderCalc = (st, t) => {
     '<li><b>Intereses (I).</b> Suma de productos ' + fmt(sc.dot, 2) + ' ÷ (' + fmt(sc.nu, 2) + ' × ' + fmt(sc.nc, 2) + ') = r = ' + fmt(sc.r, 2) + ' → I = máximo(0; r) × 100 = <b>' + fmt(sc.I, 1) + '</b></li>' +
     '<li><b>Asignaturas (A).</b> ' + sc.asg.map(x => x.k + ': ' + (x.g + x.b)).join(' · ') + ' → ' + sc.pts + ' de 6 → A = <b>' + fmt(sc.A, 1) + '</b></li>' +
     '<li><b>Valores (V).</b> (' + sc.vp.map(x => x.w + ' × ' + x.f).join(' + ') + ') ÷ (5 × ' + sc.sw + ') → V = <b>' + fmt(sc.V, 1) + '</b></li>' +
-    '<li><b>Total</b> = 0,6 × ' + fmt(sc.I, 1) + ' + 0,2 × ' + fmt(sc.A, 1) + ' + 0,2 × ' + fmt(sc.V, 1) + ' = <b>' + fmt(sc.total, 1) + ' %</b></li></ol>';
+    '<li><b>Total</b> = 0,6 × ' + fmt(sc.I, 1) + ' + 0,2 × ' + fmt(sc.A, 1) + ' + 0,2 × ' + fmt(sc.V, 1) + (sc.adj ? ' ' + (sc.adj > 0 ? '+' : '−') + ' ' + Math.abs(sc.adj) + ' (afinado)' : '') + ' = <b>' + fmt(sc.total, 1) + ' %</b></li></ol>';
 };
 
 const studyItem = (t, idx, nota, extraCls, rk) => {
-  const sem = semaforo(t.e, nota);
+  const sem = (nota === null && t.e.tipo === 'grado') ? null : semaforo(t.e, nota || 0);
   const meta = t.e.tipo === 'fp' ? t.e.c + ' · ' + t.e.city + ' y alrededores' : t.e.c + ' · ' + (t.e.pub ? 'pública' : 'privada') + ' · ' + t.e.city;
   const li = document.createElement('li');
   li.className = 'res' + (extraCls ? ' ' + extraCls : '');
@@ -3366,8 +3455,9 @@ const studyItem = (t, idx, nota, extraCls, rk) => {
     '<div><div class="nm">' + t.e.n + '</div><div class="meta">' + meta + '</div>' +
     '<div class="tags">' + (extraCls ? '<span class="chip pen">Opción sorpresa</span>' : '') + '<span class="chip">' + typeLabel(t.e) + '</span><span class="chip">' + RAMAS[t.e.rama].n + '</span>' +
     (t.e.corte ? '<span class="chip">Corte 2026: ' + fmtCorte(t.e.corte) + '</span>' : '') +
-    '<span class="pill ' + sem.cls + '"><i>' + sem.ic + '</i> ' + sem.t + '</span></div>' +
+    (sem ? '<span class="pill ' + sem.cls + '"><i>' + sem.ic + '</i> ' + sem.t + '</span>' : '') + '</div>' +
     '<div class="why">' + explain(t.sc) + ' Camino: ' + t.e.via + '.</div>' + jobsLine(t.e) +
+    '<div class="fb"><button type="button" data-fb="si" data-n="' + t.e.n + '" aria-pressed="' + fb.si.has(t.e.n) + '">Me encaja</button><button type="button" data-fb="no" data-n="' + t.e.n + '">No me encaja</button></div>' +
     (t.also && t.also.length ? '<div class="also">También encaja: ' + t.also.map(x => x.e.n + ' (' + shownPct(x.sc.total) + ' %)').join(' · ') + '</div>' : '') +
     '</div>' + affBar(t.sc.total);
   return li;
@@ -3393,13 +3483,26 @@ function render() {
   subjUI.forEach(x => x.b.setAttribute('aria-pressed', String(x.set.has(x.k))));
   $('#likeN').textContent = likeSet.size + '/3';
   $('#notaN').textContent = notaSet.size + '/3';
-  const nota = Number(notaEl.value);
-  $('#notaOut').textContent = fmt(nota, 1) + ' / 14';
+  const sinNota = $('#noNota').checked;
+  notaEl.disabled = sinNota;
+  const nota = sinNota ? null : Number(notaEl.value);
+  $('#notaOut').textContent = sinNota ? '—' : fmt(nota, 1) + ' / 14';
   const onlyPub = $('#fPublic').checked, onlyNear = $('#fNear').checked;
   const ranked = ESTUDIOS
     .filter(e => (!onlyPub || e.pub) && (!onlyNear || e.near) && (typeFilter === 'all' || e.tipo === typeFilter))
-    .map(e => ({ e, sc: score(st, e) }))
+    .filter(e => !fb.no.has(e.n))
+    .map(e => {
+      const sc = score(st, e);
+      sc.adj = fb.adj[e.rama] || 0;
+      sc.total += sc.adj;
+      return { e, sc };
+    })
     .sort((a, b) => b.sc.total - a.sc.total);
+  const fbBox = $('#simFb');
+  const adjTxt = Object.entries(fb.adj).filter(([, v]) => v).map(([k, v]) => RAMAS[k].n + ' ' + (v > 0 ? '+' : '−') + Math.abs(v));
+  fbBox.hidden = !adjTxt.length && !fb.no.size;
+  fbBox.innerHTML = '<span><b>Has afinado:</b> ' + (adjTxt.length ? adjTxt.join(' · ') : 'sin cambios por rama') + (fb.no.size ? ' · ' + fb.no.size + ' descartado' + (fb.no.size > 1 ? 's' : '') : '') + '</span><button class="btn sm" type="button">Deshacer</button>';
+  $('#simAll').innerHTML = ranked.map(x => '<li><b>' + x.e.n + '</b> · ' + shownPct(x.sc.total) + ' % <span class="muted">· ' + RAMAS[x.e.rama].n + '</span></li>').join('');
 
   const sd = vlen(center(st.v)) / Math.sqrt(6);
   const conf = sd >= 2 ? { cls: 'good', t: 'Alta' } : sd >= 1 ? { cls: 'warn', t: 'Media' } : { cls: 'serious', t: 'Baja' };
@@ -3414,7 +3517,7 @@ function render() {
   path.hidden = true;
   if (!ranked.length) {
     ol.innerHTML = '<li class="res" style="grid-template-columns:minmax(0,1fr)"><p class="muted">Ningún estudio cumple estos filtros. Quita alguno.</p></li>';
-  } else if (curso === 'batx') {
+  } else {
     const { top, sorpresa } = varied(ranked);
     top.forEach((t, idx) => ol.appendChild(studyItem(t, idx, nota, '', idx + 1)));
     if (sorpresa) ol.appendChild(studyItem(sorpresa, 0, nota, 'sorpresa', '✦'));
@@ -3423,15 +3526,13 @@ function render() {
     let best = null, bestN = 0;
     counts.forEach((n, via) => { if (n > bestN) { best = via; bestN = n; } });
     if (best) { path.hidden = false; path.innerHTML = 'Camino que más se repite en tu top 5: <b>' + best + '</b> (' + bestN + ' de ' + top.length + ').'; }
-  } else if (curso === '4t') {
-    groupBy(ranked, camino4, 3).forEach((g, idx) => ol.appendChild(groupItem(g, idx, g.key.charAt(0).toUpperCase() + g.key.slice(1), '', 'Lleva a')));
-    path.hidden = false;
-    path.innerHTML = 'En 4º enseñamos <b>caminos</b>: la afinidad de cada uno es la media de los 3 mejores estudios a los que lleva.';
-  } else {
-    groupBy(ranked, e => e.rama, 2).forEach((g, idx) => ol.appendChild(groupItem(g, idx, RAMAS[g.key].n, RAMAS[g.key].d, 'Por ejemplo')));
-    path.hidden = false;
-    path.innerHTML = 'En 1º–3º enseñamos <b>mundos profesionales</b>: la afinidad de cada uno es la media de sus 2 mejores estudios.';
   }
+  /* Mundos y caminos: los ve todo el mundo, sea del curso que sea */
+  const mundos = $('#simMundos'), caminos = $('#simCaminos');
+  mundos.innerHTML = '';
+  caminos.innerHTML = '';
+  groupBy(ranked, e => e.rama, 2).slice(0, 3).forEach((g, idx) => mundos.appendChild(groupItem(g, idx, RAMAS[g.key].n, RAMAS[g.key].d, 'Por ejemplo')));
+  groupBy(ranked, camino4, 3).forEach((g, idx) => caminos.appendChild(groupItem(g, idx, g.key.charAt(0).toUpperCase() + g.key.slice(1), '', 'Lleva a')));
 
   const first = ranked[0];
   radarYou.setAttribute('points', polyPts(st.v.map(v => v / 10), RR));
@@ -3466,13 +3567,15 @@ El sistema es (versión 2):
 3. A = puntos de las 3 asignaturas clave del estudio (+1 si le gusta, +1 si saca buena nota) ÷ 6 × 100.
 4. V = media ponderada de sueldo, estabilidad, Ayudar (S) y Crear (A) del estudio, con la importancia (1–5) que les da el estudiante.
 5. Total = 0,6·I + 0,2·A + 0,2·V, y confianza según la desviación típica del perfil.
-6. Top 5 variado (como mucho 2 por rama mientras haya alternativas de más del 50 %), opción sorpresa y semáforo comparando la nota esperada con la nota de corte.
+6. Top 5 variado (como mucho 2 por rama mientras haya alternativas de más del 50 %), opción sorpresa y semáforo comparando la nota esperada (opcional) con la nota de corte.
+7. Para todos los cursos igual: también los mundos profesionales (media de los 2 mejores estudios de cada rama) y los caminos (media de los 3 mejores estudios de cada modalidad de Bachillerato y de la FP).
+8. Afinar: botones «Me encaja / No me encaja» en cada resultado; «no» quita el estudio y baja 5 puntos su rama, «sí» la sube 5 (como mucho ±10 por rama), con un botón para deshacer.
 
 Revisa si tiene fallos o casos raros, propón mejoras y explícalo para que lo entienda alguien de 1º de ESO. Todavía no escribas código.` },
   { label: 'Sesión A', text: `[Pega aquí el contexto]
 
 Crea la primera versión de la web en un solo archivo HTML:
-- Portada con el nombre TriaBé, un selector de curso (de 1º de ESO a 2º de Bachillerato) y un botón para empezar.
+- Portada con el nombre TriaBé y un botón para empezar. Es igual para todos los cursos, de 1º de ESO a 2º de Bachillerato.
 - El cuestionario de abajo, con las preguntas de una en una, barra de progreso y botón para volver atrás.
 - Las respuestas se guardan solo en el navegador.
 - Diseño limpio y legible en un Chromebook.
@@ -3484,13 +3587,13 @@ PREGUNTAS:
 
 Añade el cálculo de resultados a la web que ya tenemos (te la pego abajo). El algoritmo es este: [pegar]
 
-Al terminar el cuestionario, muestra el perfil del estudiante en un hexágono RIASEC y el top 5 de estudios con su % de afinidad. No cambies las preguntas ni el diseño.
+Al terminar el cuestionario, muestra el perfil del estudiante en un hexágono RIASEC, el top 5 de estudios con su % de afinidad, sus mundos profesionales y los caminos para llegar. No cambies las preguntas ni el diseño.
 
 WEB ACTUAL:
 [pegar]` },
   { label: 'Sesión C', text: `[Pega aquí el contexto]
 
-Añade nuestra base de datos (en CSV, abajo) a la web. Para cada resultado muestra: centro, pública o privada, municipio, nota de corte con su año, semáforo según la nota esperada, las salidas de ejemplo, el sueldo de referencia, el camino para llegar (Bachillerato o FP) y las dos razones principales de la recomendación. No cambies el algoritmo.
+Añade nuestra base de datos (en CSV, abajo) a la web. Para cada resultado muestra: centro, pública o privada, municipio, nota de corte con su año, semáforo según la nota esperada, las salidas de ejemplo, el sueldo de referencia, el camino para llegar (Bachillerato o FP), el enlace a la web oficial y las dos razones principales de la recomendación. No cambies el algoritmo.
 
 BASE DE DATOS (CSV):
 [pegar]` },
@@ -3540,6 +3643,7 @@ const GLOSS = [
   ['Fiabilidad', 'Que un test mida bien lo que dice medir. Si las dos preguntas de una dimensión van juntas, la dimensión es fiable.'],
   ['Media ponderada', 'Una media en la que unas cosas cuentan más que otras, como la nota final de una asignatura.'],
   ['Peso', 'Lo que cuenta cada parte en una media ponderada. En TriaBé: 0,6 intereses, 0,2 asignaturas y 0,2 valores.'],
+  ['Retroalimentación de relevancia', 'Cuando el usuario dice qué resultados le sirven y cuáles no, y el sistema recalcula el ranking con esa información.'],
   ['Sistema de recomendación', 'Programa que sugiere opciones comparando a la persona con cada opción, como los de música o series.'],
   ['Sobreajuste', 'Cuando algo funciona muy bien con los datos con los que se ha ajustado pero mal con datos nuevos. Por eso se comprueba con otra mitad de los datos.'],
   ['Algoritmo', 'Serie de pasos exactos para resolver un problema. El nuestro convierte respuestas en recomendaciones.'],
