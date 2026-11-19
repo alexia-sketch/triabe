@@ -526,6 +526,19 @@ tr.sprint td{background:var(--good-wash)}
 .res .also{font-size:.84rem;color:var(--ink-3);margin-top:6px}
 .res.sorpresa{background:var(--pen-wash);border-radius:10px;padding:14px 12px;border-top:0;margin-top:6px}
 .calc-steps{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.sheetmock{overflow-x:auto;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.sheetmock .sm-tab{display:inline-block;font:700 .8rem/1 var(--f-body);padding:8px 12px;background:var(--paper-2);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);border-bottom-right-radius:8px;color:var(--pen)}
+.sheetmock table{font:500 .8rem/1.35 var(--f-mono);border-collapse:collapse;width:100%;min-width:560px}
+.sheetmock th,.sheetmock thead th{background:var(--paper-2);color:var(--ink-3);font:600 .74rem/1.3 var(--f-mono);text-transform:none;letter-spacing:0;text-align:center;padding:4px 8px;border:1px solid var(--rule);white-space:nowrap}
+.sheetmock td{padding:5px 8px;border:1px solid var(--rule);white-space:nowrap;color:var(--ink)}
+.sheetmock td.in{background:var(--warn-wash)}
+.sheetmock td.fx{color:var(--pen);font-weight:600}
+.sheetmock td.sep,.sheetmock th.sep{background:var(--paper);border-top:0;border-bottom:0;padding:0 4px}
+.sheetmock tr.gaprow td{color:var(--ink-3);font-style:italic}
+.d-box.in{fill:var(--warn-wash);stroke:var(--warn)}
+.fxtable td:first-child{width:130px}
+.fxtable td:nth-child(2){width:42%}
+.fxtable code{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
 .sim-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--rule);padding-top:14px}
 .sim-groups .res{grid-template-columns:24px minmax(0,1fr)}
 .sim-groups .res .aff{grid-column:2}
@@ -2428,40 +2441,144 @@ A. Cuestionario completo · B. Tablas de datos</pre>
       </div>
 
       <div class="card stack" id="tut-sheets">
-        <h3>Montarlo en Google Sheets, paso a paso</h3>
-        <p class="muted small">Así se prueba antes de pedírselo a Claude en las sesiones de Navidad. Con la hoja en catalán o castellano, las fórmulas separan con punto y coma. Si Sheets no reconoce el nombre de una función en inglés, prueba con el castellano (CORREL = COEF.DE.CORREL).</p>
-        <ol class="process">
-          <li><div><b>Pestaña «Estudios».</b> Una fila por estudio. Columnas: A nombre · B rama · C camino · D–I perfil R, I, A, S, E, C (0–5) · J–L las 3 asignaturas clave · M sueldo (1–5) · N estabilidad (1–5) · O nota de corte.</div></li>
-          <li><div><b>Pestaña «Persona».</b> B2:G2 el perfil (0–10) · B5:B7 asignaturas que le gustan · C5:C7 asignaturas con buena nota · B10:E10 importancia de dinero, estabilidad, ayudar y crear (1–5) · B13 nota esperada · B16:D16 los pesos 0,6 · 0,2 · 0,2.</div></li>
-          <li><div><b>Pestaña «Cálculo».</b> Una fila por estudio con las fórmulas de abajo (fila 2 = estudio de la fila 2 de «Estudios»), y se arrastran hacia abajo.</div></li>
-          <li><div><b>Pestaña «Ranking».</b> Ordena el cálculo: <code>=SORT(Cálculo!A2:H30; 7; FALSE)</code>. Para la variedad, una columna que cuente cuántos van de cada rama: <code>=COUNTIF($B$2:B2; B2)</code>, y en el top 5 solo los que tengan 1 o 2.</div></li>
-          <li><div><b>Pestaña «Casos de prueba».</b> 8–10 personas ficticias con el resultado que esperaríais. Se cambia «Persona» por cada caso y se apunta si sale en el top 3.</div></li>
-        </ol>
-        <div class="copybox">
-          <div class="copybox-h">
-            <b>Fórmulas de la pestaña «Cálculo»</b>
-            <button class="btn sm" type="button" data-copy="sheetsText">Copiar</button>
-          </div>
-<pre id="sheetsText">A2  Estudio:       =Estudios!A2
-B2  Rama:          =Estudios!B2
-C2  I (intereses): =MAX(0; CORREL(Persona!$B$2:$G$2; Estudios!D2:I2)) * 100
-D2  A (asignat.):  =SUMPRODUCT(COUNTIF(Persona!$B$5:$B$7; Estudios!J2:L2) + COUNTIF(Persona!$C$5:$C$7; Estudios!J2:L2)) / 6 * 100
-E2  V (valores):   =(Persona!$B$10*Estudios!M2 + Persona!$C$10*Estudios!N2 + Persona!$D$10*Estudios!G2 + Persona!$E$10*Estudios!F2) / (5 * SUM(Persona!$B$10:$E$10)) * 100
-F2  Semáforo:      =IF(Estudios!O2=""; "Por plazas"; IF(Persona!$B$13-Estudios!O2>=0,5; "Alcanzable"; IF(Persona!$B$13-Estudios!O2>=-0,5; "Ajustada"; "Reto")))
-G2  Total:         =Persona!$B$16*C2 + Persona!$C$16*D2 + Persona!$D$16*E2
-H2  Camino:        =Estudios!C2
+        <h3>El algoritmo en Google Sheets: la hoja ya está hecha</h3>
+        <p>En el Drive de la cuenta del instituto hay una hoja llamada <b>«TriaBé · Algoritmo v2»</b> con todo montado y con Laia de ejemplo. No hace falta escribir ninguna fórmula: se abre, se cambian las celdas amarillas y se mira el resultado.</p>
+        <p><a class="btn primary sm" href="https://docs.google.com/spreadsheets/d/1NkaA-gD59BNO8e5V1R3qmfr5hzvuk7T66xigN7yaHQ4/edit" target="_blank" rel="noopener">Abrir la hoja</a> <span class="muted small">Se abre con la cuenta @eljoncar.cat.</span></p>
 
-Confianza (en «Persona»): =STDEV.P(B2:G2)   → 2 o más: alta · de 1 a 2: media · menos de 1: baja
-Perfil desde la encuesta: =(AVERAGE(celda de R1; celda de R2) - 1) * 2,5   (con «Gens» = 1 … «Moltíssim» = 5)</pre>
+        <figure class="fig">
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 1000 210" role="img" aria-label="Las pestañas de la hoja: en Persona se rellenan las respuestas; Estudios es la base de datos; Cálculo junta las dos y calcula I, A, V y el total de cada estudio; Ranking los ordena y saca el top 5, los mundos y los caminos.">
+              <defs>
+                <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-head"/></marker>
+              </defs>
+              <rect class="d-box in" x="10" y="20" width="220" height="74" rx="10"/>
+              <text class="d-n" x="24" y="40">PESTAÑA · TÚ LA RELLENAS</text><text class="d-t" x="24" y="62">Persona</text><text class="d-s" x="24" y="80">respuestas, asignaturas, valores, nota</text>
+              <rect class="d-box db" x="10" y="120" width="220" height="74" rx="10"/>
+              <text class="d-n" x="24" y="140">PESTAÑA · BASE DE DATOS</text><text class="d-t" x="24" y="162">Estudios</text><text class="d-s" x="24" y="180">una fila por estudio</text>
+              <rect class="d-box key" x="330" y="70" width="280" height="74" rx="10"/>
+              <text class="d-n" x="344" y="90">PESTAÑA · FÓRMULAS, NO SE TOCA</text><text class="d-t" x="344" y="112">Cálculo</text><text class="d-s" x="344" y="130">I, A, V, total y semáforo de cada estudio</text>
+              <rect class="d-box key" x="710" y="70" width="280" height="74" rx="10"/>
+              <text class="d-n" x="724" y="90">PESTAÑA · EL RESULTADO</text><text class="d-t" x="724" y="112">Ranking</text><text class="d-s" x="724" y="130">ordenado, top 5 ✓, mundos y caminos</text>
+              <path class="d-arrow" d="M232,57 H280 V95 H326" marker-end="url(#ah3)"/>
+              <path class="d-arrow" d="M232,157 H280 V119 H326" marker-end="url(#ah3)"/>
+              <line class="d-arrow" x1="612" y1="107" x2="706" y2="107" marker-end="url(#ah3)"/>
+              <text class="d-lbl" x="659" y="99" text-anchor="middle">ordenar</text>
+            </svg>
+          </div>
+          <figcaption>Cómo están conectadas las pestañas. Hay una quinta, «Cómo usarla», con estas instrucciones.</figcaption>
+        </figure>
+
+        <h4>Para usarla, en 3 pasos</h4>
+        <ol class="process">
+          <li><div><b>Abre la pestaña «Persona»</b> y cambia solo las celdas amarillas: las 12 respuestas de intereses (del 1 al 5), las asignaturas (se eligen de una lista), lo que te importa (del 1 al 5) y la nota.</div></li>
+          <li><div><b>Abre «Ranking».</b> Los estudios ya salen ordenados de mayor a menor puntuación. La columna «Top 5 variado» marca con ✓ los cinco que se enseñarían, y a la derecha están los mundos profesionales y los caminos.</div></li>
+          <li><div><b>Para probar otra persona</b> (un caso de prueba o vosotros mismos), cambia otra vez las celdas amarillas de «Persona». Para volver a Laia, deshaz los cambios con Ctrl + Z o copia sus valores de la tabla de abajo.</div></li>
+        </ol>
+        <div class="note">
+          <span class="ico">i</span>
+          <p><strong>Comprobación:</strong> con Laia, en «Cálculo» Enfermería da 86,0 y Medicina 93,3. Son los mismos números que en los pasos de este tutorial: la hoja hace exactamente esas cuentas.</p>
         </div>
-        <p class="muted small">En la columna E, G es la dimensión S (Ayudar) y F la dimensión A (Crear) del estudio. Comprobad que con Laia os sale lo mismo que aquí: Enfermería 86 y Medicina 93.</p>
+
+        <h4>Qué hay en cada pestaña (así se ve con Laia)</h4>
+        <p class="muted small">Amarillo = lo que se rellena. Azul = fórmula.</p>
+        <div class="sheetmock">
+          <div class="sm-tab">Persona</div>
+          <table>
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+            <tbody>
+              <tr><th>4</th><td><b>Pregunta de la encuesta</b></td><td><b>Dimensión</b></td><td><b>Respuesta (1–5)</b></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>5</th><td>Arreglar o muntar coses amb les mans</td><td>R</td><td class="in">2</td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>6</th><td>Investigar per què passen les coses…</td><td>I</td><td class="in">4</td><td></td><td></td><td></td><td></td></tr>
+              <tr class="gaprow"><th>…</th><td colspan="7">… hasta la fila 16, las 12 preguntas</td></tr>
+              <tr><th>19</th><td><b>Dimensión</b></td><td><b>R</b></td><td><b>I</b></td><td><b>A</b></td><td><b>S</b></td><td><b>E</b></td><td><b>C</b></td></tr>
+              <tr><th>20</th><td>Perfil</td><td class="fx">3,75</td><td class="fx">8,75</td><td class="fx">1,25</td><td class="fx">10,00</td><td class="fx">2,50</td><td class="fx">6,25</td></tr>
+              <tr><th>21</th><td>Confianza</td><td class="fx">3,20</td><td class="fx">Alta</td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>24</th><td>Me gustan</td><td class="in">Biología</td><td class="in">Física y Química</td><td class="in">Lengua y literatura</td><td></td><td></td><td></td></tr>
+              <tr><th>25</th><td>Saco buena nota</td><td class="in">Biología</td><td class="in">Matemáticas</td><td class="in">Física y Química</td><td></td><td></td><td></td></tr>
+              <tr><th>28</th><td></td><td><b>Dinero</b></td><td><b>Estable</b></td><td><b>Ayudar</b></td><td><b>Crear</b></td><td></td><td></td></tr>
+              <tr><th>29</th><td>Importancia</td><td class="in">3</td><td class="in">5</td><td class="in">5</td><td class="in">2</td><td></td><td></td></tr>
+              <tr><th>32</th><td>Nota</td><td class="in">11,5</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><th>36</th><td>Peso (I · A · V)</td><td class="in">0,6</td><td class="in">0,2</td><td class="in">0,2</td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheetmock">
+          <div class="sm-tab">Estudios</div>
+          <table>
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D–I</th><th>J–L</th><th>M</th><th>N</th><th>O</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td><b>Estudio</b></td><td><b>Rama</b></td><td><b>Camino</b></td><td><b>R I A S E C</b></td><td><b>3 asignaturas clave</b></td><td><b>Sueldo</b></td><td><b>Estab.</b></td><td><b>Corte</b></td></tr>
+              <tr><th>3</th><td>Enfermería</td><td>Salud</td><td>Batx. CyT</td><td>3 3 1 5 1 3</td><td>Biología · FyQ · Lengua</td><td>3</td><td>5</td><td>11,404</td></tr>
+              <tr class="gaprow"><th>…</th><td colspan="8">… una fila por estudio, hasta la 27</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheetmock">
+          <div class="sm-tab">Cálculo</div>
+          <table>
+            <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead>
+            <tbody>
+              <tr><th>1</th><td><b>Estudio</b></td><td><b>Rama</b></td><td><b>Camino</b></td><td><b>I</b></td><td><b>A</b></td><td><b>V</b></td><td><b>Total</b></td><td><b>Semáforo</b></td></tr>
+              <tr><th>2</th><td>Medicina</td><td>Salud</td><td>Batx. CyT</td><td class="fx">98,0</td><td class="fx">83,3</td><td class="fx">89,3</td><td class="fx">93,3</td><td class="fx">Reto · faltan 1,19</td></tr>
+              <tr><th>3</th><td>Enfermería</td><td>Salud</td><td>Batx. CyT</td><td class="fx">88,4</td><td class="fx">83,3</td><td class="fx">81,3</td><td class="fx">86,0</td><td class="fx">Ajustada</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sheetmock">
+          <div class="sm-tab">Ranking</div>
+          <table>
+            <thead><tr><th></th><th>A</th><th>G</th><th>H</th><th>I</th><th>J</th><th class="sep"></th><th>L</th><th>M</th></tr></thead>
+            <tbody>
+              <tr><th>2</th><td><b>Estudio</b></td><td><b>Total</b></td><td><b>Semáforo</b></td><td><b>Nº en su rama</b></td><td><b>Top 5</b></td><td class="sep"></td><td><b>Mundo</b></td><td><b>Afinidad</b></td></tr>
+              <tr><th>3</th><td>Medicina</td><td class="fx">93,3</td><td class="fx">Reto · faltan 1,19</td><td class="fx">1</td><td class="fx">✓</td><td class="sep"></td><td>Salud</td><td class="fx">89,7</td></tr>
+              <tr><th>4</th><td>Enfermería</td><td class="fx">86,0</td><td class="fx">Ajustada</td><td class="fx">2</td><td class="fx">✓</td><td class="sep"></td><td>Ciencias</td><td class="fx">52,8</td></tr>
+              <tr><th>5</th><td>CFGM Cuidados Aux. de Enfermería</td><td class="fx">75,9</td><td class="fx">Por plazas</td><td class="fx">3</td><td class="fx"></td><td class="sep"></td><td>Ingeniería y tecnología</td><td class="fx">36,8</td></tr>
+              <tr><th>6</th><td>Veterinaria</td><td class="fx">73,7</td><td class="fx">Ajustada · faltan 0,32</td><td class="fx">4</td><td class="fx"></td><td class="sep"></td><td>…</td><td></td></tr>
+              <tr><th>8</th><td>Ciencias Ambientales</td><td class="fx">60,7</td><td class="fx">Alcanzable</td><td class="fx">1</td><td class="fx">✓</td><td class="sep"></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">En la hoja, el top 5 variado es más sencillo que en la web: marca con ✓ los primeros que no pasan de 2 por rama. La web, además, completa el top 5 con los mejores que se han quedado fuera si no hay alternativas de más del 50 % (Paso 6).</p>
+
+        <h4>Cada fórmula, en palabras</h4>
+        <div class="table-wrap">
+          <table class="fxtable">
+            <thead><tr><th>Dónde</th><th>Fórmula</th><th>Qué hace</th></tr></thead>
+            <tbody>
+              <tr><td>Persona · B20<br><span class="muted small">(perfil R)</span></td><td><code>=(PROMEDIO.SI($B$5:$B$16;"R";$C$5:$C$16)-1)*2,5</code></td><td>Busca las respuestas de las preguntas de la dimensión R, hace la media, le resta 1 y lo multiplica por 2,5 (Paso 1). Las columnas C a G son iguales, cambiando la letra.</td></tr>
+              <tr><td>Persona · B21<br><span class="muted small">(confianza)</span></td><td><code>=STDEV.P(B20:G20)</code></td><td>La desviación típica del perfil: cuánto destacas en unas dimensiones más que en otras (Paso 5).</td></tr>
+              <tr><td>Cálculo · D<br><span class="muted small">(I · intereses)</span></td><td><code>=MAX(0;COEF.DE.CORREL(Persona!$B$20:$G$20;Estudios!D3:I3))*100</code></td><td>COEF.DE.CORREL (la correlación) compara tu perfil con el del estudio y hace de golpe los tres movimientos del Paso 2. MAX(0;…) pone 0 si sale negativo.</td></tr>
+              <tr><td>Cálculo · E<br><span class="muted small">(A · asignaturas)</span></td><td><code>=(CONTAR.SI(Persona!$B$24:$D$25;Estudios!J3)+CONTAR.SI(…;Estudios!K3)+CONTAR.SI(…;Estudios!L3))/6*100</code></td><td>Para cada asignatura clave del estudio, cuenta cuántas veces aparece en tus dos filas («me gustan» y «buena nota»): 0, 1 o 2. Lo suma y lo divide entre 6 (Paso 3).</td></tr>
+              <tr><td>Cálculo · F<br><span class="muted small">(V · valores)</span></td><td><code>=(Persona!$B$29*Estudios!M3+Persona!$C$29*Estudios!N3+Persona!$D$29*Estudios!G3+Persona!$E$29*Estudios!F3)/(5*SUMA(Persona!$B$29:$E$29))*100</code></td><td>Multiplica lo que te importa cada cosa por lo que la ofrece el estudio (sueldo, estabilidad, Ayudar y Crear), lo suma y lo divide entre el máximo posible (Paso 4).</td></tr>
+              <tr><td>Cálculo · G<br><span class="muted small">(total)</span></td><td><code>=Persona!$B$36*D3+Persona!$C$36*E3+Persona!$D$36*F3</code></td><td>0,6 × I + 0,2 × A + 0,2 × V, con los pesos de la fila 36 de «Persona» (Paso 5).</td></tr>
+              <tr><td>Cálculo · H<br><span class="muted small">(semáforo)</span></td><td><code>=SI(Estudios!O3="";"Por plazas";SI(…))</code></td><td>Resta tu nota menos la de corte. Si sobra medio punto o más, «Alcanzable»; si falta poco, «Ajustada»; si falta más, «Reto» y cuántos puntos faltan.</td></tr>
+              <tr><td>Ranking · A3</td><td><code>=SORT('Cálculo'!A2:H27;7;FALSO)</code></td><td>Copia la pestaña «Cálculo» ordenada por la columna 7 (el total), de mayor a menor (FALSO = de mayor a menor).</td></tr>
+              <tr><td>Ranking · I y J</td><td><code>=CONTAR.SI($B$3:B3;B3)</code></td><td>Cuenta cuántos estudios de la misma rama hay hasta esa fila. En J sale ✓ si es el 1º o el 2º de su rama y todavía no hay 5 ✓.</td></tr>
+              <tr><td>Ranking · M<br><span class="muted small">(mundos y caminos)</span></td><td><code>=PROMEDIO(ARRAY_CONSTRAIN(SORT(FILTER('Cálculo'!$G$2:$G$27;'Cálculo'!$B$2:$B$27=L3);1;FALSO);2;1))</code></td><td>Coge los totales de esa rama (FILTER), los ordena (SORT), se queda con los 2 mejores (ARRAY_CONSTRAIN) y hace la media. En los caminos, con los 3 mejores.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Así es como se ven en la hoja: como está en castellano, las funciones salen traducidas (PROMEDIO.SI, CONTAR.SI, COEF.DE.CORREL, SI, SUMA…) y los argumentos van separados por punto y coma. Si escribís una fórmula nueva, también vale el nombre en inglés (COUNTIF, CORREL…): Sheets lo traduce solo. Si sale <code>#ERROR!</code>, casi siempre es una coma donde tocaba un punto y coma.</p>
+
+        <details class="card rep">
+          <summary><b>Si queréis montarla vosotros desde cero</b><span>para entenderla aún mejor</span></summary>
+          <div class="stack">
+            <ol class="process">
+              <li><div><b>Crea las 4 pestañas</b> con estos nombres exactos: Persona, Estudios, Cálculo y Ranking.</div></li>
+              <li><div><b>Copia los textos y los datos</b> de las tablas de arriba: las preguntas y las celdas amarillas de «Persona», y la base de datos en «Estudios».</div></li>
+              <li><div><b>Escribe las fórmulas de la fila 2 de «Cálculo»</b> (las de la tabla, cambiando el 3 por un 2) y arrástralas hacia abajo hasta la última fila de estudios: Sheets cambia el número de fila solo, y lo que lleva $ se queda fijo.</div></li>
+              <li><div><b>En «Ranking»</b>, escribe el SORT en A3 y las columnas I, J y M.</div></li>
+              <li><div><b>Comprueba con Laia:</b> Enfermería tiene que dar 86,0 y Medicina 93,3.</div></li>
+            </ol>
+          </div>
+        </details>
       </div>
 
       <div class="card stack" id="tut-validar">
         <h3>Comprobarlo con las respuestas reales de la encuesta</h3>
         <p>Esto es lo que más eleva el proyecto: no decimos «creemos que funciona», lo medimos. Todo con datos anónimos y sin publicar nada de grupos de menos de 5 personas.</p>
         <ol class="process">
-          <li><div><b>¿Mide bien el test? (fiabilidad).</b> Las dos preguntas de cada dimensión deberían ir juntas. En la pestaña «limpio», la correlación entre las dos columnas de cada pareja, por ejemplo <code>=CORREL(R2:R200; X2:X200)</code> para R1 y R2. Más de 0,3, bien; cerca de 0, una de las dos preguntas no mide lo mismo y hay que reescribirla en el cuestionario final.</div></li>
+          <li><div><b>¿Mide bien el test? (fiabilidad).</b> Las dos preguntas de cada dimensión deberían ir juntas. En la pestaña «limpio», la correlación entre las dos columnas de cada pareja, por ejemplo <code>=COEF.DE.CORREL(R2:R200; X2:X200)</code> para R1 y R2 (en inglés, CORREL). Más de 0,3, bien; cerca de 0, una de las dos preguntas no mide lo mismo y hay que reescribirla en el cuestionario final.</div></li>
           <li><div><b>¿Acierta?</b> Con quienes respondieron «Què t'agradaria estudiar», clasificad su respuesta en un estudio o una rama del catálogo. Calculad su top 5 con sus propias respuestas. Acierto = % de personas cuyo estudio deseado sale en su top 5 (o cuya rama sale entre sus 2 primeros mundos, en ESO). Objetivo: 60 % o más.</div></li>
           <li><div><b>Ajustar los pesos (búsqueda en rejilla).</b> Repetid el acierto con varias combinaciones y quedaos con la mejor: es lo que hace el aprendizaje automático al entrenar, pero a mano y explicado. Para no hacer trampas, buscad los pesos con la mitad de las respuestas y comprobad el acierto con la otra mitad.</div></li>
           <li><div><b>Perfiles de los estudios con datos reales.</b> Si 5 o más alumnos quieren el mismo estudio, la media de sus perfiles RIASEC es un perfil real. Combinadlo con el de los jueces: perfil final = (jueces + alumnos) ÷ 2.</div></li>
