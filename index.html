@@ -7,21 +7,21 @@
 <meta name="description" content="Guía del equipo TriaBé: dónde estamos, ruta, roles, encuesta, algoritmo y base de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: cuaderno de cuadrícula. Índice fijo a la izquierda y columna de lectura a la derecha; la ruta se dibuja como un plano de metro. */
 :root{
   --paper:#f5f7fb; --paper-2:#e9edf6; --card:#ffffff;
-  --ink:#141a33; --ink-2:#434a69; --ink-3:#686e8e;
-  --rule:#dbe0ec; --grid:rgba(35,64,200,.055);
-  --pen:#2340c8; --pen-strong:#1a2f99; --pen-wash:rgba(35,64,200,.08); --on-pen:#ffffff;
+  --ink:#17153B; --ink-2:#434a69; --ink-3:#686e8e;
+  --rule:#dbe0ec; --grid:rgba(59,91,255,.05);
+  --pen:#3B5BFF; --pen-strong:#2440D6; --pen-wash:rgba(59,91,255,.08); --on-pen:#ffffff;
   --marker:#fff06b;
-  --s1:#2340c8; --s2:#eb6834;
+  --s1:#3B5BFF; --s2:#eb6834;
   --good:#0ca30c; --warn:#fab219; --serious:#ec835a;
   --good-ink:#0a6b0a; --warn-ink:#7a5200; --serious-ink:#a3441f;
   --good-wash:rgba(12,163,12,.10); --warn-wash:rgba(250,178,25,.18); --serious-wash:rgba(236,131,90,.16);
   --shadow:0 1px 2px rgba(20,26,51,.06),0 10px 28px -16px rgba(20,26,51,.25);
-  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-display:"Outfit","Segoe UI",system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
@@ -91,7 +91,7 @@ code,kbd{font-family:var(--f-mono);font-size:.86em;background:var(--paper-2);bor
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 .topbar-in{max-width:1240px;margin:0 auto;padding:10px max(16px,3vw);display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
-.brand svg{flex:none}
+.brand svg{flex:none;height:27px;width:auto}
 .brand b{font-family:var(--f-display);font-weight:800;font-size:1.05rem;white-space:nowrap}
 .brand span{font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .spacer{flex:1}
@@ -130,12 +130,12 @@ main{min-width:0}
 .note{display:flex;gap:12px;align-items:flex-start;background:var(--pen-wash);border-radius:var(--r);padding:14px 16px}
 .note .ico{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pen);color:var(--on-pen);font:700 .9rem/1 var(--f-mono)}
 .note.warn{background:var(--warn-wash)}
-.note.warn .ico{background:var(--warn);color:#141a33}
+.note.warn .ico{background:var(--warn);color:#17153B}
 
 /* ---------- portada ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:28px 40px}
 .hero h1{font-size:clamp(2.6rem,1.4rem + 5vw,4.6rem);font-weight:800;letter-spacing:-.03em;line-height:.98}
-.hero h1 em{font-style:normal;color:var(--pen)}
+.hero h1 em{font-style:normal;color:#fff;background:var(--pen);border-radius:.24em;padding:0 .14em .04em;margin-left:.04em}
 .hero .lead{font-size:1.2rem;margin-top:16px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .facts div{padding:12px 14px 12px 0;display:flex;flex-direction:column;gap:2px}
@@ -562,11 +562,8 @@ tr.sprint td{background:var(--good-wash)}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#inicio" aria-label="TriaBé, ir al inicio">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
-        <polygon points="15,2 26.3,8.5 26.3,21.5 15,28 3.7,21.5 3.7,8.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
-        <polygon points="15,6 23,11 21,19.5 15,25 7,20 9.5,12" fill="var(--s1)" fill-opacity=".22" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <b>TriaBé</b>
+      <svg viewBox="-8 -100 348 156" aria-hidden="true"><text x="0" y="0" font-family="Outfit, 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="100" fill="currentColor">Tria</text><rect x="182.15" y="-92" width="139.2" height="112" rx="28" fill="#3B5BFF"/><text x="194.15" y="0" font-family="Outfit, 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="100" fill="#FFFFFF">Bé</text><path transform="translate(304.15,4) rotate(-12) scale(0.85)" d="M0,0 V36 L9,28 L15,42 L22,39 L16,25 L28,25 Z" fill="currentColor" stroke="var(--card)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/></svg>
+      <b class="sr">TriaBé</b>
       <span>Guía del equipo</span>
     </a>
     <div class="spacer"></div>
@@ -624,13 +621,13 @@ tr.sprint td{background:var(--good-wash)}
           <h1 id="t-inicio" style="margin-top:12px">Tria<em>Bé</em></h1>
           <p class="lead">La guía del equipo: qué estamos construyendo, en qué punto estamos y qué toca cada semana hasta finales de enero. Léela entera una vez y vuelve a ella cada semana.</p>
           <dl class="facts">
-            <div><dt>Equipo</dt><dd>5 personas</dd></div>
+            <div><dt>Equipo</dt><dd>4 personas</dd></div>
             <div><dt>Para</dt><dd>1º ESO – 2º Batx.</dd></div>
             <div><dt>Meta</dt><dd>Finales de enero</dd></div>
-            <div><dt>Resultado</dt><dd>Informe + web</dd></div>
+            <div><dt>Resultado</dt><dd>Web + informe</dd></div>
           </dl>
           <div class="nowbox">
-            <p><span class="eyebrow" id="nowEyebrow">Dónde estamos · noviembre</span><br><span id="nowText">La encuesta está abierta: ahora tiene que llegar a todos los cursos.</span></p>
+            <p><span class="eyebrow" id="nowEyebrow">Dónde estamos · diciembre</span><br><span id="nowText">La base de datos está casi lista: en Navidad construimos la web.</span></p>
             <a class="btn primary" href="#ahora" id="nowLink">Ver dónde estamos →</a>
           </div>
         </div>
@@ -705,7 +702,7 @@ tr.sprint td{background:var(--good-wash)}
       <ol class="steps">
         <li><b>Responde</b><span>30–40 preguntas sobre intereses, asignaturas, valores y preferencias (unos 10 minutos).</span></li>
         <li><b>Se calcula su perfil</b><span>Las respuestas se convierten en seis números: su perfil de intereses RIASEC, más sus valores.</span></li>
-        <li><b>Se compara con estudios reales</b><span>20–25 opciones de Bachillerato, FP y grados, cada una con su propio perfil y sus datos oficiales.</span></li>
+        <li><b>Se compara con estudios reales</b><span>Unos 100 estudios de FP, ensenyaments artístics y grados, cada uno con su propio perfil y sus datos oficiales.</span></li>
         <li><b>Recibe y entiende</b><span>Top 5 con % de afinidad, nota de corte, salidas y sueldo, el camino para llegar y las razones de cada recomendación.</span></li>
       </ol>
       <div class="grid2">
@@ -725,9 +722,9 @@ tr.sprint td{background:var(--good-wash)}
           </div>
         </div>
         <div class="card stack">
-          <p class="eyebrow">Por qué empezamos por los datos</p>
-          <p>El proyecto nace del curso de análisis de datos e IA de la UPF. Por eso no inventamos las preguntas a ojo: primero <mark>recogemos datos reales de todo el instituto</mark>, de 1º de ESO a 2º de Bachillerato, los analizamos en un <mark>informe de investigación</mark> con gráficos y después diseñamos la web a partir de lo que digan.</p>
-          <p class="muted small">Así tenemos dos resultados en vez de uno: el informe (que ya tiene valor por sí solo) y la web.</p>
+          <p class="eyebrow">Por qué todo sale de datos reales</p>
+          <p>El proyecto nace del curso de análisis de datos e IA de la UPF. Por eso no inventamos nada a ojo: hicimos una <mark>encuesta a todo el instituto</mark> (103 respuestas) para saber qué necesitan, y <mark>cada dato de la web sale de una fuente oficial</mark>, con su enlace y su fecha.</p>
+          <p class="muted small">Desde el 4 de diciembre construimos primero la base de datos y la web. El informe de la encuesta va después, cuando haya respuestas de todos los cursos. Seguimos teniendo dos resultados: la web y el informe.</p>
         </div>
       </div>
       <div class="card stack">
@@ -757,9 +754,9 @@ tr.sprint td{background:var(--good-wash)}
     <!-- ================= DÓNDE ESTAMOS ================= -->
     <section class="sec" id="ahora" aria-labelledby="t-ahora">
       <div class="sec-head">
-        <p class="eyebrow">Dónde estamos · 19 de noviembre de 2026</p>
-        <h2 id="t-ahora">La encuesta ya está en marcha: ahora tiene que llegar a todos los cursos</h2>
-        <p class="lead">Llevamos 94 respuestas y casi no hay de 1º ni de 3º de ESO. Aún faltan muchas: para que el informe hable de todo el instituto, tienen que publicarla los tutores de 1º, 2º y 3º de ESO y de Bachillerato. Mientras llegan, avanzamos el algoritmo con el «Tutorial del algoritmo».</p>
+        <p class="eyebrow">Dónde estamos · 7 de diciembre de 2026</p>
+        <h2 id="t-ahora">La base de datos está casi lista: en Navidad, la web</h2>
+        <p class="lead">Ya hay 100 estudios con datos oficiales y las notas de corte de 2026 de los 58 grados. Desde el 4 de diciembre hacemos primero la base de datos y la web; el informe, después. La encuesta lleva 103 respuestas y sigue abierta hasta después de Navidad, porque casi no hay de 1º ni de 3º de ESO.</p>
         <dl class="inthis"><dt>Qué hay</dt><dd>Lo que ya está hecho, los próximos pasos para ir marcando y los mensajes para Orientació y los tutores, listos para copiar.</dd><dt>Úsala</dt><dd>Al empezar cada reunión, para saber qué toca.</dd></dl>
       </div>
 
@@ -773,6 +770,12 @@ tr.sprint td{background:var(--good-wash)}
             <li><time>Nov</time><span><b>Reunión con Orientació</b>, que sigue el proyecto, y con la <b>tutora de 4º</b>, a quien aún le tenemos que contar los detalles.</span></li>
             <li><time>12 nov</time><span><b>Publicada</b> en el Classroom de tutoría de 4º. Primeras 25 respuestas.</span></li>
             <li><time>19 nov</time><span><b>94 respuestas.</b> El 92 % usaría TriaBé (sí o quizás). Casi no hay respuestas de 1º y 3º de ESO. Empezamos el algoritmo v2 con lo que pidieron.</span></li>
+            <li><time>Nov</time><span><b>Algoritmo v2</b> diseñado y probado en Google Sheets.</span></li>
+            <li><time>4 dic</time><span><b>Somos cuatro y cambiamos el orden:</b> primero la base de datos y la web; el informe, después. La encuesta (103 respuestas) sigue abierta en Navidad.</span></li>
+            <li><time>4 dic</time><span><b>Estudio de la competencia:</b> 7 webs revisadas. Ninguna gratuita junta el test, las notas de corte, las ponderaciones y el camino desde tu curso.</span></li>
+            <li><time>5 dic</time><span><b>Eslogan</b> «Tria bé avui el camí de demà.» y <b>fuentes oficiales</b> de la base de datos: Idescat y los Ministerios de Universidades y de Educación.</span></li>
+            <li><time>6 dic</time><span><b>100 estudios en borrador</b> (58 grados, 21 CFGS, 14 CFGM y 7 de ensenyaments artístics), elegidos a partir de la encuesta. Logo: gusta el del botón «Bé» (aún no es definitivo).</span></li>
+            <li><time>7 dic</time><span><b>Notas de corte de 2026:</b> 270 ofertas de los 58 grados, con plazas, precio y tipo de centro, comprobadas con el Canal Universitats.</span></li>
           </ol>
         </div>
         <div class="card stack">
@@ -781,16 +784,16 @@ tr.sprint td{background:var(--good-wash)}
           </div>
           <div class="progress"><div class="bar"><i id="ahoraBar"></i></div><output id="ahoraCount">0 de 10</output></div>
           <ul class="checklist" data-list="ahora">
-            <li><label><input type="checkbox" id="ah-1"><span>Escribir a Orientació para que llegue a los tutores de los otros cursos<small>Mensaje listo abajo.</small></span></label></li>
-            <li><label><input type="checkbox" id="ah-2"><span>Pasar a los tutores el texto para su Classroom</span></label></li>
-            <li><label><input type="checkbox" id="ah-3"><span>Anunciarla en la tutoría de 4º del jueves 19 de noviembre</span></label></li>
-            <li><label><input type="checkbox" id="ah-4"><span>Contarle los detalles del proyecto a la tutora de 4º<small>Con el documento impreso para tutoría.</small></span></label></li>
-            <li><label><input type="checkbox" id="ah-5"><span>Pestaña «Seguiment» en la hoja: respuestas por curso</span></label></li>
-            <li><label><input type="checkbox" id="ah-6"><span>Al menos 30 respuestas en cada curso</span></label></li>
-            <li><label><input type="checkbox" id="ah-7"><span>Cerrar la encuesta el viernes 27 de noviembre</span></label></li>
-            <li><label><input type="checkbox" id="ah-8"><span>Pestaña «limpio» y diccionario de datos<small>Sin tocar nunca la pestaña «Respostes».</small></span></label></li>
-            <li><label><input type="checkbox" id="ah-9"><span>Empezar el algoritmo en Sheets<small>No hace falta esperar a que acabe la encuesta.</small></span></label></li>
-            <li><label><input type="checkbox" id="ah-10"><span>Mirar las fechas límite de los concursos</span></label></li>
+            <li><label><input type="checkbox" id="dic-1"><span>Reunión con Orientació el miércoles 9 de diciembre<small>Con el documento de actualización impreso (7-tutoria).</small></span></label></li>
+            <li><label><input type="checkbox" id="dic-2"><span>Revisar los 100 estudios: unos 14 cada uno<small>Los pros y contras están juntos en <code>textos-para-revisar.tsv</code>.</small></span></label></li>
+            <li><label><input type="checkbox" id="dic-3"><span>Decidir si entran los 14 grados dudosos de la hoja Ofertas</span></label></li>
+            <li><label><input type="checkbox" id="dic-4"><span>Recordar la encuesta a los tutores (18–20 dic)<small>Mensaje y texto listos abajo.</small></span></label></li>
+            <li><label><input type="checkbox" id="dic-5"><span>Cuestionario de la web: unas 35 preguntas (17–23 dic)</span></label></li>
+            <li><label><input type="checkbox" id="dic-6"><span>Construir la web y conectarla a los datos (27–30 dic)</span></label></li>
+            <li><label><input type="checkbox" id="dic-7"><span>Pruebas, pulido y versión en castellano (3–7 ene)</span></label></li>
+            <li><label><input type="checkbox" id="dic-8"><span>Elegir el logo definitivo</span></label></li>
+            <li><label><input type="checkbox" id="dic-9"><span>Mirar la inscripción de los mSchools Awards (principios de enero)</span></label></li>
+            <li><label><input type="checkbox" id="dic-10"><span>Cuando se cierre la encuesta: pestaña «limpio» y análisis<small>Sin tocar nunca la pestaña «Respostes».</small></span></label></li>
           </ul>
           <p class="muted small">Las marcas se guardan solo en este navegador.</p>
         </div>
@@ -802,7 +805,7 @@ tr.sprint td{background:var(--good-wash)}
             <b>Mensaje para Orientació</b>
             <button class="btn sm" type="button" data-copy="msgOrientacio">Copiar</button>
           </div>
-<pre id="msgOrientacio">Hola! L'enquesta de TriaBé només s'ha publicat al Classroom de 4t d'ESO i, de moment, gairebé totes les respostes (25) són de 4t. Per poder fer l'informe de tots els cursos, ens ajudaries a demanar als tutors de 1r, 2n i 3r d'ESO i de Batxillerat que la publiquin al seu Classroom de tutoria i, si poden, que deixin 10 minuts per respondre-la a classe? Et passem el text i l'enllaç perquè només l'hagin d'enganxar. Moltes gràcies!
+<pre id="msgOrientacio">Hola! Et volíem explicar com va TriaBé: ja tenim 100 estudis amb dades oficials i les notes de tall de 2026, i aquest Nadal construïm la web. L'enquesta segueix oberta (103 respostes), però encara en falten de 1r i 3r d'ESO. Ens ajudaries a demanar als tutors que la recordin a classe abans de vacances, entre el 18 i el 20 de desembre? Et passem el text i l'enllaç perquè només l'hagin d'enganxar. Moltes gràcies!
 Equip TriaBé</pre>
         </div>
         <div class="copybox">
@@ -826,7 +829,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
       <div class="sec-head">
         <p class="eyebrow">La ruta, fase a fase</p>
         <h2 id="t-ruta">Ocho fases, de noviembre a finales de enero</h2>
-        <p class="lead">La encuesta empezó más tarde de lo previsto, así que varias fases van en paralelo: el algoritmo y la base de datos no esperan a la encuesta. En Navidad (22 de diciembre – 8 de enero) quedamos días enteros: ahí construimos la web. Cada fase termina con un entregable que sirve por sí solo. Pulsa una estación para ir a su ficha.</p>
+        <p class="lead">Desde el 4 de diciembre, primero la base de datos y la web; el informe de la encuesta va después, cuando haya respuestas de todos los cursos. En Navidad (del 17 de diciembre al 7 de enero, menos del 24 al 26 y del 31 al 2) quedamos días enteros: ahí construimos la web. Cada fase termina con un entregable que sirve por sí solo. Pulsa una estación para ir a su ficha.</p>
         <dl class="inthis"><dt>Qué hay</dt><dd>El plano de la ruta (pulsa una estación), el calendario semana a semana (se despliega con ▸) y la ficha de cada fase con lo que se entrega, las herramientas y quién la lleva.</dd><dt>Úsala</dt><dd>Para saber qué toca esta semana y qué viene después.</dd></dl>
       </div>
 
@@ -847,36 +850,35 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <text class="m-code" x="150" y="78" text-anchor="middle">FASE 0</text>
               <text class="m-name" x="150" y="98" text-anchor="middle">Encuesta</text>
               <circle class="m-st" cx="150" cy="120" r="9"/>
-              <text class="m-when" x="150" y="150" text-anchor="middle">S1–S3</text>
-              <text class="m-month" x="150" y="165" text-anchor="middle">nov</text>
+              <text class="m-when" x="150" y="150" text-anchor="middle">abierta</text>
+              <text class="m-month" x="150" y="165" text-anchor="middle">nov – ene</text>
             </a>
-            <text class="m-hand" x="150" y="190" text-anchor="middle">estamos aquí</text>
             <a class="m-link" href="#fase-1" aria-label="Fase 1, informe de investigación">
               <text class="m-code" x="260" y="78" text-anchor="middle">FASE 1</text>
               <text class="m-name" x="260" y="98" text-anchor="middle">Informe</text>
               <circle class="m-st" cx="260" cy="120" r="9"/>
-              <text class="m-when" x="260" y="150" text-anchor="middle">S4–S5</text>
-              <text class="m-month" x="260" y="165" text-anchor="middle">nov–dic</text>
+              <text class="m-when" x="260" y="150" text-anchor="middle">después</text>
+              <text class="m-month" x="260" y="165" text-anchor="middle">de la web</text>
             </a>
             <a class="m-link" href="#fase-2" aria-label="Fase 2, cuestionario final">
               <text class="m-code" x="370" y="78" text-anchor="middle">FASE 2</text>
               <text class="m-name" x="370" y="98" text-anchor="middle">Cuestionario</text>
               <circle class="m-st" cx="370" cy="120" r="9"/>
-              <text class="m-when" x="370" y="150" text-anchor="middle">S6</text>
-              <text class="m-month" x="370" y="165" text-anchor="middle">dic</text>
+              <text class="m-when" x="370" y="150" text-anchor="middle">N1</text>
+              <text class="m-month" x="370" y="165" text-anchor="middle">17–23 dic</text>
             </a>
             <a class="m-link" href="#fase-3" aria-label="Fase 3, algoritmo">
               <text class="m-code" x="480" y="78" text-anchor="middle">FASE 3</text>
               <text class="m-name" x="480" y="98" text-anchor="middle">Algoritmo</text>
               <circle class="m-st" cx="480" cy="120" r="9"/>
-              <text class="m-when" x="480" y="150" text-anchor="middle">S2–S4</text>
-              <text class="m-month" x="480" y="165" text-anchor="middle">nov–dic</text>
+              <text class="m-when" x="480" y="150" text-anchor="middle">hecho</text>
             </a>
             <a class="m-link" href="#fase-4" aria-label="Fase 4, base de datos, en paralelo">
               <circle class="m-st" cx="510" cy="190" r="9"/>
-              <text class="m-code" x="510" y="222" text-anchor="middle">FASE 4 · S2–S6 · EN PARALELO</text>
+              <text class="m-code" x="510" y="222" text-anchor="middle">FASE 4 · NOV – DIC · EN PARALELO</text>
               <text class="m-name" x="510" y="241" text-anchor="middle">Base de datos</text>
             </a>
+            <text class="m-hand" x="400" y="196" text-anchor="end">estamos aquí</text>
             <a class="m-link" href="#fase-5" aria-label="Fase 5, construcción de la web">
               <text class="m-code" x="620" y="78" text-anchor="middle">FASE 5</text>
               <text class="m-name" x="620" y="98" text-anchor="middle">Web</text>
@@ -925,13 +927,13 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
               <tr class="gap" data-start="2026-09-28" data-days="42"><td class="mono">✓</td><td>28 sep – 6 nov</td><td>Hecho: nombre TriaBé, encuesta por cursos en catalán, prueba piloto, documento para tutoría y reunión con Orientació y la tutora de 4º</td></tr>
               <tr data-start="2026-11-09"><td class="mono">S1</td><td>9 – 13 nov</td><td>Fase 0 · Encuesta publicada en el Classroom de 4º (jueves 12) y primeras respuestas</td></tr>
               <tr data-start="2026-11-16"><td class="mono">S2</td><td>16 – 20 nov</td><td>Fase 0 · Llevarla a todos los cursos (Orientació y tutores) y anunciarla en la tutoría del jueves 19 · Fase 3 · Empezar el algoritmo en Sheets · Fase 4 · Plantilla y reparto</td></tr>
-              <tr data-start="2026-11-23"><td class="mono">S3</td><td>23 – 27 nov</td><td>Fase 0 · Recordatorios a los cursos con pocas respuestas y cierre el viernes 27 · Fase 3 · Prototipo en Sheets · Fase 4 · Investigar</td></tr>
-              <tr data-start="2026-11-30"><td class="mono">S4</td><td>30 nov – 4 dic</td><td>Fase 1 · Limpiar los datos, análisis y gráficos · Fase 3 · Casos de prueba · Fase 4 · Investigar</td></tr>
-              <tr data-start="2026-12-07"><td class="mono">S5</td><td>7 – 11 dic</td><td>Fase 1 · Redactar el informe y entregarlo a Orientació el viernes 11 · Fase 4 · Investigar</td></tr>
-              <tr data-start="2026-12-14"><td class="mono">S6</td><td>14 – 18 dic</td><td>Fase 2 · Cuestionario final y catálogo de estudios · Fase 4 · Perfiles y revisión · Todo listo para el sprint de Navidad</td></tr>
-              <tr class="sprint" data-start="2026-12-21"><td class="mono">N1</td><td>22 – 23 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones A y B: cuestionario y algoritmo conectado</td></tr>
-              <tr class="sprint" data-start="2026-12-28"><td class="mono">N2</td><td>28 – 30 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones C y D: base de datos, semáforo, diseño y privacidad</td></tr>
-              <tr class="sprint" data-start="2027-01-04"><td class="mono">N3</td><td>4 – 8 ene</td><td>Sprint de Navidad · Fase 5 · Pulir y probar entre nosotros: web v1 lista para enseñar</td></tr>
+              <tr data-start="2026-11-23"><td class="mono">S3</td><td>23 – 27 nov</td><td>Fase 0 · Recordatorios a los cursos con pocas respuestas · Fase 3 · Algoritmo v2 probado en Sheets · Fase 4 · Plantilla de estudios</td></tr>
+              <tr data-start="2026-11-30"><td class="mono">S4</td><td>30 nov – 4 dic</td><td>Fase 4 · Plantilla, fuentes y primeros estudios · El 4 de diciembre cambiamos el orden: primero la base de datos y la web; la encuesta sigue abierta</td></tr>
+              <tr data-start="2026-12-07"><td class="mono">S5</td><td>7 – 11 dic</td><td>Fase 4 · Notas de corte de los 58 grados y revisión de los 100 estudios · Miércoles 9: reunión con Orientació</td></tr>
+              <tr data-start="2026-12-14" data-days="3"><td class="mono">S6</td><td>14 – 16 dic</td><td>Fase 4 · Acabar la revisión de los estudios · Fase 2 · Preparar el cuestionario</td></tr>
+              <tr class="sprint" data-start="2026-12-17"><td class="mono">N1</td><td>17 – 23 dic</td><td>Sprint de Navidad · Fase 2 · Cuestionario de la web (unas 35 preguntas) · Fase 0 · Recordatorio a los tutores (18–20) · Fase 5 · Sesiones A y B: cuestionario y algoritmo conectado</td></tr>
+              <tr class="sprint" data-start="2026-12-24" data-days="10"><td class="mono">N2</td><td>27 – 30 dic</td><td>Sprint de Navidad · Fase 5 · Sesiones C y D: la web conectada a la base de datos, semáforo, diseño y privacidad (del 24 al 26 y del 31 al 2, fiesta)</td></tr>
+              <tr class="sprint" data-start="2027-01-03" data-days="8"><td class="mono">N3</td><td>3 – 7 ene</td><td>Sprint de Navidad · Fase 5 · Pruebas, pulido y versión completa en castellano: web v1 lista para enseñar</td></tr>
               <tr data-start="2027-01-11"><td class="mono">S7</td><td>11 – 15 ene</td><td>Fase 6 · Pruebas con usuarios de varios cursos</td></tr>
               <tr data-start="2027-01-18"><td class="mono">S8</td><td>18 – 22 ene</td><td>Fase 6 · Validación con Bachillerato, exalumnos y Orientació, y arreglos: TriaBé v1 cerrado el viernes 22</td></tr>
               <tr data-start="2027-01-25"><td class="mono">S9</td><td>25 – 29 ene</td><td>Fase 7 · Preparar la demo, el póster y las inscripciones a concursos</td></tr>
@@ -946,13 +948,14 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-0">
           <div class="roundel">0</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Encuesta exploratoria</h3><span class="chip pen">S1–S3 · noviembre</span></div>
+            <div class="phase-top"><h3>Encuesta exploratoria</h3><span class="chip pen">Abierta · de noviembre a enero</span></div>
             <p class="goal">Recoger datos reales de todo el instituto, de 1º de ESO a 2º de Bachillerato, antes de diseñar nada.</p>
             <ul class="weeks">
               <li><span class="wk">Hecho</span><div><b>Diseñada y probada.</b> En catalán, con una sección para cada curso (1º–2º, 3º, 4º y Bachillerato) y la misma parte de intereses para todos. Prueba piloto el 3 de noviembre.</div></li>
               <li><span class="wk">S1</span><div><b>Publicada.</b> El jueves 12 de noviembre en el Classroom de tutoría de 4º. Primeras 25 respuestas, casi todas de 4º.</div></li>
               <li><span class="wk">S2</span><div><b>Llegar a todos los cursos.</b> Orientació pide a los tutores de 1º, 2º y 3º de ESO y de Bachillerato que la publiquen, y se anuncia en la tutoría del jueves 19. Objetivo: al menos 30 respuestas por curso.</div></li>
-              <li><span class="wk">S3</span><div><b>Recordar y cerrar.</b> Cada día miramos las respuestas por curso y avisamos a los que vayan flojos. Cierre el viernes 27 de noviembre.</div></li>
+              <li><span class="wk">S3–S5</span><div><b>Seguir abierta.</b> 103 respuestas el 4 de diciembre, pero casi ninguna de 1º y 3º de ESO. Por eso no se cierra: sigue abierta durante Navidad.</div></li>
+              <li><span class="wk">N1</span><div><b>Recordatorio.</b> Entre el 18 y el 20 de diciembre, los tutores la recuerdan en clase antes de vacaciones.</div></li>
             </ul>
             <dl class="phase-foot">
               <div><dt>Entregable</dt><dd>Hoja de datos limpia, respuestas por curso y % de participación</dd></div>
@@ -966,12 +969,13 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-1">
           <div class="roundel">1</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Informe de investigación</h3><span class="chip pen">S4–S5 · 30 nov – 11 dic</span></div>
+            <div class="phase-top"><h3>Informe de investigación</h3><span class="chip pen">Después de la web</span></div>
             <p class="goal">Convertir los datos en un mini trabajo de investigación profesional, con gráficos y conclusiones, que demuestre que TriaBé hace falta.</p>
             <ul class="weeks">
-              <li><span class="wk">S4</span><div><b>Limpiar y analizar.</b> Pestaña «limpio», porcentajes, medias y tablas cruzadas, en total y por curso. De 6 a 8 gráficos claros en Sheets o Datawrapper. Extra: descubrir perfiles de estudiantes con clustering en Colab.</div></li>
-              <li><span class="wk">S5</span><div><b>Redactar y entregar.</b> Cada persona escribe una parte siguiendo la estructura del Kit, revisión cruzada y un póster de una página. Lo entregamos a Orientació el viernes 11 de diciembre.</div></li>
+              <li><span class="wk">Paso 1</span><div><b>Limpiar y analizar.</b> Pestaña «limpio», porcentajes, medias y tablas cruzadas, en total y por curso. De 6 a 8 gráficos claros en Sheets o Datawrapper. Extra: descubrir perfiles de estudiantes con clustering en Colab.</div></li>
+              <li><span class="wk">Paso 2</span><div><b>Redactar y entregar.</b> Cada persona escribe una parte siguiendo la estructura del Kit, revisión cruzada y un póster de una página. Lo entregamos a Orientació.</div></li>
             </ul>
+            <p class="muted small">Se aplazó el 4 de diciembre: faltan respuestas de algunos cursos y preferimos tener la web antes. La fecha de entrega aún no está decidida.</p>
             <dl class="phase-foot">
               <div><dt>Entregable</dt><dd>Informe v1 (6–10 páginas) y póster de una página</dd></div>
               <div><dt>Herramientas</dt><dd>Sheets, Datawrapper, Colab (opcional), Docs, Canva</dd></div>
@@ -984,14 +988,14 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-2">
           <div class="roundel">2</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Cuestionario final</h3><span class="chip pen">S6 · diciembre</span></div>
+            <div class="phase-top"><h3>Cuestionario final</h3><span class="chip pen">N1 · 17–23 dic</span></div>
             <p class="goal">Diseñar las preguntas de la web a partir de lo que dijeron los datos.</p>
             <ul class="weeks">
-              <li><span class="wk">S6</span><div><b>Dimensiones y preguntas.</b> Seis intereses RIASEC, asignaturas, valores laborales y preferencias prácticas (pública o privada, dónde estudiar, duración). De 30 a 40 preguntas, las mismas para todos los cursos, que entienda alguien de 1º de ESO.</div></li>
-              <li><span class="wk">S6</span><div><b>Catálogo.</b> Elegimos los 20–25 resultados de la v1 (modalidades de Bachillerato, ciclos de FP y grados), empezando por lo que más pidió el instituto en la encuesta.</div></li>
+              <li><span class="wk">N1</span><div><b>Dimensiones y preguntas.</b> Seis intereses RIASEC, asignaturas, valores laborales y preferencias prácticas (pública o privada, dónde estudiar, duración). Unas 35 preguntas, las mismas para todos los cursos, que entienda alguien de 1º de ESO.</div></li>
+              <li><span class="wk">Hecho</span><div><b>Catálogo.</b> Unos 100 estudios (grados, ciclos de FP y ensenyaments artístics), elegidos el 6 de diciembre a partir de lo que pidió el instituto en la encuesta y de lo que encaja con sus intereses.</div></li>
             </ul>
             <dl class="phase-foot">
-              <div><dt>Entregable</dt><dd>Doc «Cuestionario v1» y lista de 20–25 resultados</dd></div>
+              <div><dt>Entregable</dt><dd>Doc «Cuestionario v1»</dd></div>
               <div><dt>Herramientas</dt><dd>Google Docs, Google Sheets</dd></div>
               <div><dt>Claude</dt><dd>Opcional: comprobar que las preguntas se entienden y no tienen sesgos</dd></div>
               <div><dt>Quién</dt><dd>Diseño y comunicación redacta; todos revisan</dd></div>
@@ -1002,10 +1006,10 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-3">
           <div class="roundel">3</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Algoritmo</h3><span class="chip pen">S2–S4 · ya se puede empezar</span></div>
+            <div class="phase-top"><h3>Algoritmo</h3><span class="chip pen">Hecho · noviembre</span></div>
             <p class="goal">Tener el algoritmo funcionando en una hoja de cálculo antes de programarlo. No depende de la encuesta, así que empieza ya.</p>
             <ul class="weeks">
-              <li><span class="wk">S2–S3</span><div><b>Prototipo en Sheets.</b> Perfil, tres encajes (intereses, asignaturas y valores) y puntuación final, con las fórmulas y la hoja del «Tutorial del algoritmo». Sesión con Claude para revisar el sistema.</div></li>
+              <li><span class="wk">Hecho</span><div><b>Prototipo en Sheets.</b> Perfil, tres encajes (intereses, asignaturas y valores) y puntuación final, con las fórmulas y la hoja del «Tutorial del algoritmo». Sesión con Claude para revisar el sistema.</div></li>
               <li><span class="wk">S4</span><div><b>Casos de prueba.</b> De 8 a 10 «personas ficticias» de distintos cursos con el resultado que esperaríamos. Comprobamos, ajustamos pesos y apuntamos cada cambio en el diario.</div></li>
             </ul>
             <dl class="phase-foot">
@@ -1020,17 +1024,18 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-4">
           <div class="roundel branch">4</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Base de datos de estudios</h3><span class="chip pen">S2–S6 · en paralelo</span></div>
+            <div class="phase-top"><h3>Base de datos de estudios</h3><span class="chip pen">Noviembre – diciembre · en paralelo</span></div>
             <p class="goal">Datos reales y con fuente de cada estudio del catálogo. Se hace a la vez que la encuesta y el algoritmo.</p>
             <ul class="weeks">
-              <li><span class="wk">S2</span><div><b>Plantilla y reparto.</b> Creamos la hoja con los campos de la sección «Base de datos» y cada persona se queda 4 o 5 estudios.</div></li>
-              <li><span class="wk">S3–S5</span><div><b>Investigar.</b> Notas de corte, centros, pública o privada, sueldo e inserción laboral. Siempre con la fuente y la fecha de consulta.</div></li>
-              <li><span class="wk">S6</span><div><b>Perfiles y revisión.</b> Dos o tres personas puntúan por separado el perfil RIASEC de cada estudio y hacemos la media. Revisión cruzada de todos los datos.</div></li>
+              <li><span class="wk">Hecho</span><div><b>Plantilla y fuentes.</b> 33 campos por estudio. Los datos salen de fuentes oficiales (Idescat, Ministerios de Universidades y de Educación, Canal Universitats, Tria educativa y O*NET) y un script calcula los números.</div></li>
+              <li><span class="wk">Hecho</span><div><b>100 estudios en borrador</b> (6 dic): 58 grados, 21 CFGS, 14 CFGM y 7 de ensenyaments artístics.</div></li>
+              <li><span class="wk">Hecho</span><div><b>Notas de corte</b> (7 dic): 270 ofertas de los 58 grados, con plazas, precio y si el centro es público, adscrito o privado.</div></li>
+              <li><span class="wk">S5–S6</span><div><b>Revisión.</b> Cada persona revisa unos 14 estudios: datos, perfil RIASEC, pros y contras.</div></li>
             </ul>
             <dl class="phase-foot">
-              <div><dt>Entregable</dt><dd>Base de datos v1: 20–25 estudios × 18 campos, revisada</dd></div>
+              <div><dt>Entregable</dt><dd>Base de datos v1: unos 100 estudios revisados</dd></div>
               <div><dt>Herramientas</dt><dd>Google Sheets y las fuentes oficiales de «Recursos»</dd></div>
-              <div><dt>Claude</dt><dd>No hace falta</dd></div>
+              <div><dt>Claude</dt><dd>Sí: busca y calcula los datos; el equipo lo comprueba</dd></div>
               <div><dt>Quién</dt><dd>Investigación coordina; todos investigan</dd></div>
             </dl>
           </div>
@@ -1039,14 +1044,14 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
         <article class="phase" id="fase-5">
           <div class="roundel">5</div>
           <div class="phase-body">
-            <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">Navidad · 22 dic – 8 ene</span></div>
-            <p class="goal">TriaBé v1 funcionando, aprovechando que en Navidad podemos quedar días enteros. Para eso, el cuestionario, el algoritmo y la base de datos tienen que estar listos el 18 de diciembre.</p>
+            <div class="phase-top"><h3>Construcción de la web</h3><span class="chip pen">Navidad · 17 dic – 7 ene</span></div>
+            <p class="goal">TriaBé v1 funcionando, aprovechando que en Navidad podemos quedar días enteros. El algoritmo ya está y la base de datos se está revisando; el cuestionario se hace la primera semana.</p>
             <ul class="weeks">
-              <li><span class="wk">22–23 dic</span><div><b>Sesiones A y B.</b> Cuestionario funcionando: portada, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador. Algoritmo conectado: hexágono con el perfil, top 5 con % de afinidad, mundos profesionales y caminos.</div></li>
+              <li><span class="wk">17–23 dic</span><div><b>Sesiones A y B.</b> Cuestionario funcionando: portada, preguntas de una en una con barra de progreso y respuestas guardadas solo en el navegador. Algoritmo conectado: hexágono con el perfil, top 5 con % de afinidad, mundos profesionales y caminos.</div></li>
               <li><span class="wk">28–30 dic</span><div><b>Sesiones C y D.</b> Base de datos dentro (centros, notas de corte, semáforo, camino para llegar y razones de cada recomendación) y acabado (diseño visual, página «Cómo funciona», aviso de privacidad, modo «¿y si…?» e idioma).</div></li>
-              <li><span class="wk">4–8 ene</span><div><b>Pulir y probar entre nosotros.</b> Cada persona hace el test como si fuera de un curso distinto, apuntamos los fallos y los arreglamos. Si sobra tiempo, los extras de «El algoritmo».</div></li>
+              <li><span class="wk">3–7 ene</span><div><b>Pulir, probar y castellano.</b> Cada persona hace el test como si fuera de un curso distinto, apuntamos los fallos y los arreglamos. La versión completa en castellano. Si sobra tiempo, los extras de «El algoritmo».</div></li>
             </ul>
-            <p class="muted small">Fechas aproximadas: dependen de qué días quedemos. Los festivos (24, 25 y 31 de diciembre, 1 y 6 de enero) no cuentan. Cómo organizar un día entero: en «Sesiones con Claude».</p>
+            <p class="muted small">Fechas aproximadas: dependen de qué días quedemos. Del 24 al 26 de diciembre y del 31 al 2 de enero no quedamos. Cómo organizar un día entero: en «Sesiones con Claude».</p>
             <dl class="phase-foot">
               <div><dt>Entregable</dt><dd>Web v1: enlace y copia del archivo en el Drive</dd></div>
               <div><dt>Herramientas</dt><dd>Claude, con la cuenta de un adulto responsable</dd></div>
@@ -1080,7 +1085,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
             <div class="phase-top"><h3>Presentación y lanzamiento</h3><span class="chip pen">S9–S10 · finales de enero – febrero</span></div>
             <p class="goal">Presentar TriaBé en el instituto, publicarlo para todos los cursos antes de la preinscripción de primavera y llevarlo a concursos.</p>
             <ul class="weeks">
-              <li><span class="wk">S9</span><div><b>Demo, póster e inscripciones.</b> Una demo de 5–7 minutos: El problema (datos del informe) → la solución (la web en directo) → cómo funciona → la validación → la privacidad → los siguientes pasos. Sirve igual para el instituto y para los concursos. Con el póster del informe y las inscripciones hechas.</div></li>
+              <li><span class="wk">S9</span><div><b>Demo, póster e inscripciones.</b> Una demo de 5–7 minutos: El problema (datos de la encuesta) → la solución (la web en directo) → cómo funciona → la validación → la privacidad → los siguientes pasos. Sirve igual para el instituto y para los concursos. Con el póster del informe y las inscripciones hechas.</div></li>
               <li><span class="wk">S10</span><div><b>Publicar y presentar.</b> Enlace en el Classroom de todos los cursos e inscripción en los concursos elegidos.</div></li>
               <li><span class="wk">Después</span><div><b>Crecer.</b> Llegar a más de 1.000 usuarios y a otros institutos: ver «Horizonte».</div></li>
             </ul>
@@ -1159,7 +1164,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
           <span class="chip">Piezas A · D</span>
         </div>
       </div>
-      <p class="muted small">Somos cinco: la fundadora y la cofundadora coordinan, y las otras tres personas se reparten Datos y análisis, Investigación y contenidos, y Diseño y comunicación. Los roles dicen quién coordina cada pieza, no quién la hace sola: todos revisan y prueban todo.</p>
+      <p class="muted small">Somos cuatro: la fundadora y la cofundadora coordinan, y las otras dos personas se reparten Datos y análisis, Investigación y contenidos, y Diseño y comunicación. Los roles dicen quién coordina cada pieza, no quién la hace sola: todos revisan y prueban todo.</p>
 
       <div class="grid2">
         <div class="card stack">
@@ -1169,7 +1174,7 @@ Uns alumnes de 4t estan creant TriaBé, una web per ajudar-vos a triar què estu
             <li><time>Al empezar</time><span>Repaso rápido de la semana anterior y de las respuestas de la encuesta.</span></li>
             <li><time>Durante</time><span>Trabajo: un objetivo por reunión.</span></li>
             <li><time>Al acabar</time><span>Apuntar en el Diario del proyecto y repartir la tarea de la semana siguiente.</span></li>
-            <li><time>Después</time><span>Todo en la carpeta del Drive con nombres claros («encuesta-v2», «informe-v1»), nunca solo en el móvil de alguien.</span></li>
+            <li><time>Después</time><span>Todo en el repositorio privado de GitHub (o en el Drive) con nombres claros («encuesta-v2», «informe-v1»), nunca solo en el móvil de alguien. Las decisiones, con su fecha y su motivo.</span></li>
           </ol>
         </div>
         <div class="copybox">
@@ -1655,7 +1660,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
               <summary><b>Metodología</b><span>1 página · cómo lo hicimos</span></summary>
               <div class="stack">
                 <p><strong>Responde a:</strong> a quién (población y muestra), con qué (el cuestionario y sus secciones), cuándo (fechas), cómo se limpiaron los datos (cuántas respuestas se quitaron y por qué), cómo se analizaron (Sheets, tablas dinámicas, k-means), qué se hizo para proteger la privacidad y cómo se usó la IA.</p>
-                <p class="example">«La encuesta se hizo con Google Forms entre el 12 y el 27 de noviembre de 2026. Era anónima y voluntaria, y Orientació la revisó antes de publicarla. Tenía una sección distinta para cada curso y una parte común con 12 preguntas de intereses basadas en el modelo RIASEC. Respondieron [n] de los [N] alumnos del centro (participación del [p] %; margen de error de ±[m] % con un 95 % de confianza). Se descartaron [k] respuestas porque [motivo]. Los datos se analizaron con Google Sheets.»</p>
+                <p class="example">«La encuesta se hizo con Google Forms entre el 12 de noviembre de 2026 y [fecha de cierre]. Era anónima y voluntaria, y Orientació la revisó antes de publicarla. Tenía una sección distinta para cada curso y una parte común con 12 preguntas de intereses basadas en el modelo RIASEC. Respondieron [n] de los [N] alumnos del centro (participación del [p] %; margen de error de ±[m] % con un 95 % de confianza). Se descartaron [k] respuestas porque [motivo]. Los datos se analizaron con Google Sheets.»</p>
               </div>
             </details>
 
@@ -1695,7 +1700,7 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
               <summary><b>Fuentes y anexos</b><span>½ página + lo que haga falta</span></summary>
               <div class="stack">
                 <p><strong>Responde a:</strong> ¿de dónde sale cada dato que no es nuestro? Formato: organismo (año). Título. Web (fecha de consulta). En los anexos va el cuestionario completo y las tablas de datos.</p>
-                <p class="example">«AQU Catalunya (2026). Enquesta d'inserció laboral dels graduats universitaris. https://www.aqu.cat (consulta: 2 de diciembre de 2026).»</p>
+                <p class="example">«Idescat (2025). Inserció laboral dels graduats universitaris. https://www.idescat.cat/pub/?id=ilgu (consulta: 5 de diciembre de 2026).»</p>
                 <p class="muted small">Truco: apuntad la fuente en el momento de usar el dato, no al final.</p>
               </div>
             </details>
@@ -1727,13 +1732,13 @@ print(df.groupby("perfil")[dims].mean().round(1))  # cómo es cada perfil</pre>
 
           <div class="card stack" id="inf-reparto">
             <h3>5 · Reparto y calendario del informe</h3>
-            <p class="muted small">Del cierre de la encuesta a la entrega del 11 de diciembre. Cada persona escribe una parte y otra la revisa.</p>
+            <p class="muted small">Dos semanas desde el cierre de la encuesta (la fecha aún no está decidida: primero va la web). Cada persona escribe una parte y otra la revisa.</p>
             <ol class="agenda">
-              <li><time>S4</time><span><b>30 nov – 4 dic.</b> Datos y análisis: pestaña «limpio», tablas y gráficos. Investigación y contenidos: introducción y fuentes. Diseño y comunicación: plantilla del Doc y primer boceto del póster. Coordinación: metodología.</span></li>
-              <li><time>S5 · L–M</time><span><b>Borradores.</b> Resultados (Datos y análisis), limitaciones (Coordinación) y discusión, que se escribe en grupo en una reunión.</span></li>
-              <li><time>S5 · X</time><span><b>Revisión cruzada.</b> Cada persona revisa una parte que no ha escrito, con la lista de abajo.</span></li>
-              <li><time>S5 · J</time><span><b>Cierre.</b> Resumen, conclusiones y formato. Se revisa que las cifras del resumen coincidan con los resultados.</span></li>
-              <li><time>S5 · V</time><span><b>Viernes 11 de diciembre:</b> entrega a Orientació, con el póster.</span></li>
+              <li><time>Semana 1</time><span><b>Análisis.</b> Datos y análisis: pestaña «limpio», tablas y gráficos. Investigación y contenidos: introducción y fuentes. Diseño y comunicación: plantilla del Doc y primer boceto del póster. Coordinación: metodología.</span></li>
+              <li><time>Sem. 2 · L–M</time><span><b>Borradores.</b> Resultados (Datos y análisis), limitaciones (Coordinación) y discusión, que se escribe en grupo en una reunión.</span></li>
+              <li><time>Sem. 2 · X</time><span><b>Revisión cruzada.</b> Cada persona revisa una parte que no ha escrito, con la lista de abajo.</span></li>
+              <li><time>Sem. 2 · J</time><span><b>Cierre.</b> Resumen, conclusiones y formato. Se revisa que las cifras del resumen coincidan con los resultados.</span></li>
+              <li><time>Sem. 2 · V</time><span><b>Entrega</b> a Orientació, con el póster.</span></li>
             </ol>
           </div>
 
@@ -2326,8 +2331,8 @@ A. Cuestionario completo · B. Tablas de datos</pre>
               <table>
                 <thead><tr><th>Pregunta de la encuesta</th><th>Con qué dato del estudio se compara (0–5)</th></tr></thead>
                 <tbody>
-                  <tr><td>Guanyar molts diners</td><td>Índice de sueldo (AQU y datos de inserción de la FP)</td></tr>
-                  <tr><td>Tenir una feina estable</td><td>Índice de estabilidad (AQU: contratos estables y personas con trabajo)</td></tr>
+                  <tr><td>Guanyar molts diners</td><td>Índice de sueldo (Ministerios de Universidades y de Educación)</td></tr>
+                  <tr><td>Tenir una feina estable</td><td>Índice de estabilidad (Idescat y Ministerio: contratos estables y personas con trabajo)</td></tr>
                   <tr><td>Ajudar la societat</td><td>La dimensión S (Ayudar) del perfil del estudio</td></tr>
                   <tr><td>Crear coses noves</td><td>La dimensión A (Crear) del perfil del estudio</td></tr>
                   <tr><td>Temps lliure · estranger · prop de casa · públic o privat</td><td>No puntúan: son filtros que elige el estudiante o información del resultado</td></tr>
@@ -2398,7 +2403,7 @@ A. Cuestionario completo · B. Tablas de datos</pre>
                 <thead><tr><th>Lo que ven todos</th><th>Qué es</th><th>Cómo se calcula</th><th>Laia</th></tr></thead>
                 <tbody>
                   <tr><td><b>Estudios</b></td><td>Top 5 variado de grados y ciclos, con nota de corte, semáforo y opción sorpresa</td><td>El ranking, con la regla de variedad</td><td>Medicina 93 %, Enfermería 86 %…</td></tr>
-                  <tr><td><b>Mundos profesionales</b></td><td>Las ramas: Salud, Ciencias, Ingeniería y tecnología, Empresa y derecho, Comunicación y artes, Educación y deporte</td><td>Media de los 2 mejores estudios de cada rama</td><td>Salud 90 %, Ciencias 53 %, Educación y deporte 43 %</td></tr>
+                  <tr><td><b>Mundos profesionales</b></td><td>Las ramas: Salud, Ciencias, Ingeniería y tecnología, Empresa y derecho, Comunicación y artes, Educación y deporte, y Hostelería y turismo (la séptima, desde el 5 de diciembre)</td><td>Media de los 2 mejores estudios de cada rama</td><td>Salud 90 %, Ciencias 53 %, Educación y deporte 43 %</td></tr>
                   <tr><td><b>Caminos para llegar</b></td><td>Cada modalidad de Bachillerato y la FP</td><td>Media de los 3 mejores estudios a los que lleva</td><td>Bachillerato de Ciencias y Tecnología 84 %, FP 55 %, Humanidades y Ciencias Sociales 53 %</td></tr>
                 </tbody>
               </table>
@@ -2679,8 +2684,8 @@ EN 2 MINUTOS (para un jurado)
             <tr><td class="mono">camino</td><td>Bachillerato de Ciencias y Tecnología</td><td>Tablas de ponderaciones</td></tr>
             <tr><td class="mono">ponderan</td><td>Biología, Química…</td><td>Tablas de ponderaciones de la PAU</td></tr>
             <tr><td class="mono">R I A S E C</td><td>3 · 3 · 1 · 5 · 1 · 3</td><td>Nosotros: 2–3 personas puntúan y hacemos la media</td></tr>
-            <tr><td class="mono">estabilidad</td><td>5 (de 1 a 5)</td><td>AQU Catalunya: contratos estables y personas con trabajo</td></tr>
-            <tr><td class="mono">sueldo</td><td>2.742 € brutos/mes (media de Salud, 2026)</td><td>AQU Catalunya: encuesta de inserción laboral</td></tr>
+            <tr><td class="mono">estabilidad</td><td>5 (de 1 a 5)</td><td>Idescat y Ministerio: contratos estables y personas con trabajo</td></tr>
+            <tr><td class="mono">sueldo</td><td>3.086 € brutos/mes a los 4 años (Enfermería, toda España)</td><td>Ministerio de Ciencia, Innovación y Universidades: base de cotización ÷ 12</td></tr>
             <tr><td class="mono">salidas</td><td>Enfermero/a de hospital, de atención primaria o escolar</td><td>Web del centro · Tria educativa</td></tr>
             <tr><td class="mono">web</td><td>Enlace a la página oficial del grado o del ciclo</td><td>Web del centro · Canal Universitats · Preinscripció</td></tr>
             <tr><td class="mono">fuente</td><td>enlace + fecha de consulta</td><td>—</td></tr>
@@ -2707,19 +2712,21 @@ EN 2 MINUTOS (para un jurado)
 
       <div class="stack" id="salidas">
         <h3>Salidas laborales y sueldos de referencia</h3>
-        <p>Así quedará esta parte de la base de datos para los 26 estudios del simulador. Los sueldos son datos oficiales publicados. Si no hay dato de una carrera concreta, ponemos el de su rama.</p>
+        <p>Así queda esta parte de la base de datos para los 26 estudios del simulador. Los sueldos son datos oficiales de los Ministerios de Universidades y de Educación: el de cada estudio, no el de su rama.</p>
         <figure class="card stack" style="margin:0">
-          <h4>Sueldo medio de los graduados universitarios por rama</h4>
-          <p class="muted small">Euros brutos al mes · jornada completa · 3–4 años después de acabar · AQU Catalunya, encuesta de 2026</p>
-          <div class="bars" role="img" aria-label="Ingenierías 2.908 euros, Salud 2.742, Ciencias 2.520, Sociales entre 2.019 y 2.925, Humanidades unos 2.100">
-            <div class="bar-row" title="Ingenierías: 2.908 € brutos al mes"><span class="bl">Ingenierías</span><span class="bt"><i style="width:72.7%"></i></span><span class="bv">2.908 €</span></div>
-            <div class="bar-row" title="Salud: 2.742 € brutos al mes"><span class="bl">Salud</span><span class="bt"><i style="width:68.55%"></i></span><span class="bv">2.742 €</span></div>
-            <div class="bar-row" title="Ciencias: 2.520 € brutos al mes"><span class="bl">Ciencias</span><span class="bt"><i style="width:63%"></i></span><span class="bv">2.520 €</span></div>
-            <div class="bar-row" title="Sociales: de 2.019 € a 2.925 € según la carrera"><span class="bl">Sociales</span><span class="bt"><i class="range" style="left:50.475%;width:22.65%"></i></span><span class="bv">2.019–2.925 €</span></div>
-            <div class="bar-row" title="Humanidades: unos 2.100 € brutos al mes"><span class="bl">Humanidades</span><span class="bt"><i style="width:52.5%"></i></span><span class="bv">≈ 2.100 €</span></div>
+          <h4>Sueldo medio de nuestros estudios, por rama</h4>
+          <p class="muted small">Euros brutos al mes · jornada completa · 4 años después de acabar · toda España · Ministerios de Universidades y de Educación · media de los 58 grados y 35 ciclos de la base de datos</p>
+          <div class="bars" role="img" aria-label="Ingeniería e informática 2.912 €, Salud y servicios sociales 2.626 €, Ciencias 2.457 €, Sociales, empresa y derecho 2.376 €, Educación 2.283 €, Artes y humanidades 2.273 €, Ciclos de FP 1.859 €">
+            <div class="bar-row" title="Ingeniería e informática: 2.912 € brutos al mes de media (10 grados)"><span class="bl">Ingeniería e informática</span><span class="bt"><i style="width:72.80%"></i></span><span class="bv">2.912 €</span></div>
+            <div class="bar-row" title="Salud y servicios sociales: 2.626 € brutos al mes de media (10 grados)"><span class="bl">Salud y servicios sociales</span><span class="bt"><i style="width:65.65%"></i></span><span class="bv">2.626 €</span></div>
+            <div class="bar-row" title="Ciencias: 2.457 € brutos al mes de media (10 grados)"><span class="bl">Ciencias</span><span class="bt"><i style="width:61.42%"></i></span><span class="bv">2.457 €</span></div>
+            <div class="bar-row" title="Sociales, empresa y derecho: 2.376 € brutos al mes de media (13 grados)"><span class="bl">Sociales, empresa y derecho</span><span class="bt"><i style="width:59.40%"></i></span><span class="bv">2.376 €</span></div>
+            <div class="bar-row" title="Educación: 2.283 € brutos al mes de media (4 grados)"><span class="bl">Educación</span><span class="bt"><i style="width:57.08%"></i></span><span class="bv">2.283 €</span></div>
+            <div class="bar-row" title="Artes y humanidades: 2.273 € brutos al mes de media (8 grados)"><span class="bl">Artes y humanidades</span><span class="bt"><i style="width:56.83%"></i></span><span class="bv">2.273 €</span></div>
+            <div class="bar-row" title="Ciclos de FP: 1.859 € brutos al mes de media (35 ciclos)"><span class="bl">Ciclos de FP</span><span class="bt"><i style="width:46.48%"></i></span><span class="bv">1.859 €</span></div>
             <div class="bar-axis" aria-hidden="true"><span></span><span class="ticks"><span style="left:0">0</span><span class="t-mid" style="left:25%">1.000</span><span style="left:50%">2.000</span><span class="t-mid" style="left:75%">3.000</span><span style="left:100%">4.000 €</span></span><span></span></div>
           </div>
-          <figcaption class="small" style="color:var(--ink-2)">El más alto de todo el sistema es <b>Medicina y Odontología, 3.784 €</b>; el más bajo, <b>Historia, 1.920 €</b>. De Sociales solo se ha publicado el rango: de Pedagogía (2.019 €) a Economía (2.925 €). Para Humanidades, las cifras publicadas van de 2.080 € a unos 2.130 €.</figcaption>
+          <figcaption class="small" style="color:var(--ink-2)">De los 58 grados, el más alto es <b>Medicina, 3.680 €</b>, y el más bajo, <b>Logopedia, 1.927 €</b>. Dentro de cada rama hay mucha diferencia: en Ciencias, de Ciencias del Mar (2.118 €) a Matemáticas (2.994 €). Veterinaria, CAFE y Piloto no entran en ninguna de estas ramas.</figcaption>
         </figure>
         <div class="table-wrap">
           <table class="jobs-table">
@@ -2728,8 +2735,8 @@ EN 2 MINUTOS (para un jurado)
           </table>
         </div>
         <div class="grid2">
-          <div class="note"><span class="ico">i</span><p><strong>Bruto y neto.</strong> Las carreras dan el sueldo <b>bruto</b> (antes de impuestos y Seguridad Social) a los 3–4 años; la FP da el <b>neto</b> (lo que llega a la cuenta) durante el primer año. Con estos sueldos, el neto suele ser entre un 70 % y un 80 % del bruto.</p></div>
-          <div class="note"><span class="ico">i</span><p><strong>En la Fase 4</strong> buscaremos el dato de cada carrera y universidad en EUC Dades (AQU) y el de cada ciclo en el estudio de inserción de la FP, siempre con su fuente y su año.</p></div>
+          <div class="note"><span class="ico">i</span><p><strong>Bruto y neto.</strong> Todos estos sueldos son <b>brutos</b> (antes de impuestos y Seguridad Social), a los 4 años de acabar. Con estos sueldos, el <b>neto</b> (lo que llega a la cuenta) suele ser entre un 70 % y un 80 % del bruto.</p></div>
+          <div class="note"><span class="ico">i</span><p><strong>Por qué no AQU.</strong> AQU Catalunya pide permiso para publicar sus datos, así que usamos datos abiertos: el % que trabaja de Idescat (solo cuenta a quien trabaja en Cataluña) y el sueldo de los Ministerios (toda España). La web avisa de las dos cosas.</p></div>
         </div>
       </div>
     </section>
@@ -2806,7 +2813,7 @@ EN 2 MINUTOS (para un jurado)
       <div class="grid3">
         <div class="card stack">
           <h3>Concursos</h3>
-          <p>Mirar ya las fechas límite. Si alguno cierra antes de que la web esté lista, presentamos primero el informe de la encuesta, que ya tiene valor por sí solo.</p>
+          <p><b>mSchools Awards:</b> mirar la inscripción a principios de enero (en 2026 fue del 12 de enero al 30 de abril). <b>Exporecerca Jove:</b> probablemente no, porque no deja usar la IA y vamos justos de fechas.</p>
         </div>
         <div class="card stack">
           <h3>Más de 1.000 usuarios</h3>
@@ -2851,7 +2858,9 @@ EN 2 MINUTOS (para un jurado)
             <li><a href="https://accesuniversitat.gencat.cat/" target="_blank" rel="noopener">Accés a la Universitat</a><span>Portal oficial de la PAU, la preinscripción y las asignaciones.</span></li>
             <li><a href="https://triaeducativa.gencat.cat/ca/" target="_blank" rel="noopener">Tria educativa</a><span>Qué se puede estudiar después de la ESO: Bachillerato y FP.</span></li>
             <li><a href="https://preinscripcio.gencat.cat/ca/" target="_blank" rel="noopener">Preinscripció</a><span>Oferta de centros de Bachillerato y FP, y buscador de centros.</span></li>
-            <li><a href="https://www.aqu.cat/" target="_blank" rel="noopener">AQU Catalunya</a><span>Estudios de inserción laboral: trabajo y sueldo de los titulados de cada rama.</span></li>
+            <li><a href="https://www.idescat.cat/pub/?id=ilgu&amp;n=21328" target="_blank" rel="noopener">Idescat · Inserció laboral dels graduats</a><span>% que trabaja y tipo de contrato de cada grado, 3 años después de acabar.</span></li>
+            <li><a href="https://estadisticas.ciencia.gob.es/jaxiPx/Tabla.htm?path=/Universitaria/AFIL/GRADO_BCM/l0/&amp;file=px_afil_grado_bcm_campo_sexo_tot.px&amp;L=0" target="_blank" rel="noopener">Ministerio de Universidades · Afiliación</a><span>Sueldo de los graduados por campo de estudio (base de cotización).</span></li>
+            <li><a href="https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/estadisticas/laborales/insercion.html" target="_blank" rel="noopener">Ministerio de Educación · Inserción de la FP</a><span>% que trabaja y sueldo de cada ciclo de FP.</span></li>
             <li><a href="https://educacio.gencat.cat/ca/departament/estadistiques/insercio-laboral/" target="_blank" rel="noopener">Inserción laboral de la FP</a><span>Trabajo y sueldo de quienes acaban un ciclo en Cataluña (Departament d'Educació i FP).</span></li>
             <li><a href="https://www.ciencia.gob.es/qedu.html" target="_blank" rel="noopener">QEDU (Ministerio)</a><span>Grados de toda España: notas de corte, precios e inserción laboral.</span></li>
           </ul>
@@ -2911,8 +2920,8 @@ EN 2 MINUTOS (para un jurado)
         <details class="faq"><summary>¿Y si no da tiempo a todo?</summary><div><p>Cada fase deja algo útil. Aunque la web se retrasara, el informe y la base de datos ya son resultados que se pueden presentar. Y febrero queda de margen antes de la preinscripción de primavera.</p></div></details>
       </div>
       <footer class="foot">
-        <p>Guía del equipo TriaBé · Institut El Joncar · versión 4 · 19 de noviembre de 2026</p>
-        <p>Notas de corte del simulador: Generalitat de Catalunya, Canal Universitats, 1ª asignación de junio de 2026. Sueldos: AQU Catalunya (encuesta de inserción laboral 2026) y Departament d'Educació i FP (inserción laboral de la FP 2024). Perfiles RIASEC, asignaturas clave e índices de sueldo y estabilidad del simulador: estimaciones del equipo.</p>
+        <p>Guía del equipo TriaBé · Institut El Joncar · versión 5 · 7 de diciembre de 2026</p>
+        <p>Notas de corte del simulador: Generalitat de Catalunya, Canal Universitats, 1ª asignación de junio de 2026. Sueldos: Ministerio de Ciencia, Innovación y Universidades (grados) y Ministerio de Educación, Formación Profesional y Deportes (FP), base de cotización ÷ 12, toda España. Perfiles RIASEC, asignaturas clave e índices de sueldo y estabilidad del simulador: estimaciones del equipo.</p>
       </footer>
     </section>
 
@@ -3266,17 +3275,34 @@ const ESTUDIOS = [
   { n: 'CFGS Laboratorio Clínico y Biomédico', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [4, 4, 1, 2, 1, 4], s: 2, via: V_GS },
   { n: 'CFGS Enseñanza y Animación Sociodeportiva', c: 'Institutos públicos', city: 'Barcelona', tipo: 'fp', pub: true, near: true, corte: null, p: [5, 1, 2, 5, 4, 1], s: 1, via: V_GS }
 ];
-/* Salidas de ejemplo y sueldo de referencia (datos oficiales publicados) */
+/* Salidas de ejemplo y sueldo de cada estudio (Ministerios de Universidades y de Educación, toda España) */
 const SUELDO = {
-  med: { t: '3.784 €', d: 'brutos/mes · Medicina y Odontología (AQU 2026)' },
-  fis: { t: '2.710 €', d: 'brutos/mes · Física y Matemáticas (AQU 2026)' },
-  eng: { t: '2.908 €', d: 'brutos/mes · media de Ingenierías (AQU 2026)' },
-  sal: { t: '2.742 €', d: 'brutos/mes · media de Salud (AQU 2026)' },
-  cie: { t: '2.520 €', d: 'brutos/mes · media de Ciencias (AQU 2026)' },
-  soc: { t: '2.019–2.925 €', d: 'brutos/mes · rango de Sociales (AQU 2026)' },
-  hum: { t: '≈ 2.100 €', d: 'brutos/mes · media de Humanidades (AQU 2026)' },
-  gs: { t: 'Menos de 1.500 €', d: 'netos/mes la mayoría, el primer año (FP Cataluña 2024)' },
-  gm: { t: 'Menos de 1.500 €', d: 'netos/mes la mayoría, el primer año (FP Cataluña 2024)' }
+  'Medicina': { t: '3.680 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Enfermería': { t: '3.086 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Psicología': { t: '2.252 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Biotecnología': { t: '2.429 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Física': { t: '2.571 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Veterinaria': { t: '2.336 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Ciencias Ambientales': { t: '2.226 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Ingeniería Informática': { t: '3.070 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Ciencia e Ingeniería de Datos': { t: '2.988 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España · Estadística, el más parecido)' },
+  'Arquitectura': { t: '2.455 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Ciencias de la Actividad Física y del Deporte': { t: '2.284 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Administración y Dirección de Empresas': { t: '2.556 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Derecho': { t: '2.582 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Periodismo': { t: '2.179 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Comunicación Audiovisual': { t: '2.106 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Diseño': { t: '2.177 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España · graduados en Diseño)' },
+  'Diseño e Innovación': { t: '2.177 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España · graduados en Diseño)' },
+  'Educación Primaria': { t: '2.641 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'Educación Social': { t: '2.159 €', d: 'brutos/mes a los 4 años (Ministerio de Universidades, toda España)' },
+  'CFGM Sistemas Microinformáticos y Redes': { t: '1.706 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGM Cuidados Auxiliares de Enfermería': { t: '1.731 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGM Actividades Comerciales': { t: '1.615 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGS Desarrollo de Aplicaciones Web': { t: '2.294 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGS Animaciones 3D, Juegos y Entornos Interactivos': { t: '1.776 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGS Laboratorio Clínico y Biomédico': { t: '1.553 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' },
+  'CFGS Enseñanza y Animación Sociodeportiva': { t: '1.445 €', d: 'brutos/mes a los 4 años (Ministerio de Educación, toda España)' }
 };
 const SALIDAS = {
   'Medicina': { su: 'med', sal: ['Médico/a de familia', 'Médico/a especialista (tras el MIR)', 'Investigación biomédica'] },
@@ -3307,7 +3333,7 @@ const SALIDAS = {
   'CFGS Enseñanza y Animación Sociodeportiva': { su: 'gs', sal: ['Monitor/a o coordinador/a deportivo/a', 'Ocio y tiempo libre', 'Hoteles y campamentos'] }
 };
 ESTUDIOS.forEach(e => Object.assign(e, SALIDAS[e.n]));
-const jobsLine = e => '<div class="jobs"><b>Salidas:</b> ' + e.sal.join(' · ') + '<br><b>Sueldo de referencia:</b> ' + SUELDO[e.su].t + ' <span class="muted">' + SUELDO[e.su].d + '</span></div>';
+const jobsLine = e => '<div class="jobs"><b>Salidas:</b> ' + e.sal.join(' · ') + '<br><b>Sueldo de referencia:</b> ' + SUELDO[e.n].t + ' <span class="muted">' + SUELDO[e.n].d + '</span></div>';
 const jobsBody = $('#jobsBody');
 [['Grados universitarios', 'grado'], ['Formación Profesional', 'fp']].forEach(([title, tipo]) => {
   const head = document.createElement('tr');
@@ -3316,7 +3342,7 @@ const jobsBody = $('#jobsBody');
   jobsBody.appendChild(head);
   ESTUDIOS.filter(e => e.tipo === tipo).forEach(e => {
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td><b>' + e.n + '</b><div class="muted small">' + e.c + '</div></td><td>' + e.sal.join(' · ') + '</td><td class="pay"><b>' + SUELDO[e.su].t + '</b><div class="muted small">' + SUELDO[e.su].d.split(' (')[0] + '</div></td>';
+    tr.innerHTML = '<td><b>' + e.n + '</b><div class="muted small">' + e.c + '</div></td><td>' + e.sal.join(' · ') + '</td><td class="pay"><b>' + SUELDO[e.n].t + '</b><div class="muted small">' + SUELDO[e.n].d.split(' (')[0] + '</div></td>';
     jobsBody.appendChild(tr);
   });
 });
