@@ -457,6 +457,8 @@ svg.fig{overflow:visible}.tr:not(.hi):not(.cp) svg.fig{transform:translateY(40px
 /* el logo grande es una copia del de la cabecera: al encogerse, encaja con él */
 .isi .logo{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap}
 .introI .dalt .logo{visibility:hidden}
+/* sobre el círculo blanco, el botón blanco no se veía */
+.introI .salta_{background:#E6EBFF}
 </style>
 <style>
 /* El menú y la cabecera */
@@ -3208,11 +3210,11 @@ const TINTA="#17153B",BLAU=getComputedStyle(document.documentElement).getPropert
 /* las tres fronteras: las franjas que pasan y, la última, el color que se queda */
 const FRANJA=[[AZ.a,AZ.b,AZ.c,AZ.b],[AZ.c,AZ.d,AZ.e,AZ.f],[AZ.e,AZ.d,AZ.c,PAPER]];
 const I=$(".intro_");I.classList.add("isi");I.setAttribute("aria-hidden","true");
-I.innerHTML=`<svg class="fxI fons"><g>${FRANJA.map((f,k)=>f.map(c=>`<path fill="${c}"/>`).join("")).join("")}</g><g></g></svg>
+I.innerHTML=`<svg class="fxI fons"><g>${FRANJA.map((f,k)=>f.map(c=>`<path fill="${c}"/>`).join("")+(k?"":`<circle fill="#fff"/>`)).join("")}</g><g></g></svg>
 <div class="monI"><div class="capaI" data-c="1"></div><div class="capaI" data-c="2"></div><div class="capaI" data-c="3"></div><div class="capaI" data-c="0"></div><div class="capaI" data-c="5"></div><div class="capaI finalI"><div class="capaI" data-c="4"></div><div class="caixaI"><div></div></div></div></div>
 <svg class="fxI"></svg>`;
 const dv=document.createElementNS(NS,"svg");dv.setAttribute("class","fxI davantI");dv.setAttribute("aria-hidden","true");s.append(dv);
-const CP=[...I.querySelectorAll(".fons path")],GF=$(".fons g"),GO=GF.nextElementSibling,MON=$(".monI"),FINAL=$(".finalI"),FX=[I.querySelectorAll(".fxI")[1],dv],K=k=>I.querySelector(`[data-c="${k}"]`),CAIXA=$(".caixaI");
+const CP=[...I.querySelectorAll(".fons path")],GF=$(".fons g"),GO=GF.nextElementSibling,CER=GF.querySelector("circle"),MON=$(".monI"),FINAL=$(".finalI"),FX=[I.querySelectorAll(".fxI")[1],dv],K=k=>I.querySelector(`[data-c="${k}"]`),CAIXA=$(".caixaI");
 const real=$(".dalt .logo"),LG=real.cloneNode(true);LG.removeAttribute("href");I.append(LG);
 
 /* ---- Utilidades de tiempo ---- */
@@ -3396,6 +3398,8 @@ function pinta(t){const m=M,{W,H,V,w,O}=m,c=mira(t,m),ph=on(t,m);
  const mat=`matrix(${TM},${o0.x.toFixed(2)},${o0.y.toFixed(2)})`;MON.style.transform=mat;GF.setAttribute("transform",mat);GO.setAttribute("transform",mat);
  franges(t,m,c).forEach((d,i)=>{if(CP[i].v!==d){CP[i].v=d;CP[i].setAttribute("d",d)}});
  const f=m.f;
+ /* el círculo blanco de «no t'agrada?»: sale con el golpe, detrás de Dubi, y solo se ve la mitad de arriba. Las franjas siguientes lo tapan */
+ {const v=t>T.d1-.06&&t<T.d2+.4;veu(CER,v);if(v){CER.setAttribute("cx",n1(m.X[2]));CER.setAttribute("cy",n1(V));CER.setAttribute("r",n1((V-m.G+1.6*w)*pop(tr(t,T.d1-.06,T.d1+.42),1.1)))}}
  /* ---- «I si»: lo escribe la pelota ---- */
  const v0=t>=T.I-.2&&t<T.d1;veu(K(0),v0);if(v0)f[1].I.forEach((l,i)=>puja(el[0][i],l,t,i?T.si-.14+(i-1)*.05:T.I-.14,{k:1,ky:1-.15*cop(t,i?T.si:T.I,5,9)},.36));
  /* ---- 1 · t'equivoques? La pelota le da la vuelta a la «q»; Dubi la pone bien ---- */
